@@ -2,7 +2,7 @@
 	(version 20251024)
 	(generator "kicad_symbol_editor")
 	(generator_version "10.0")
-	(symbol "_1"
+	(symbol "ESP32_S3_WROOM_MOD"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -61,7 +61,7 @@
 				)
 			)
 		)
-		(symbol "_1_0_1"
+		(symbol "ESP32_S3_WROOM_MOD_0_1"
 			(rectangle
 				(start -11.43 25.4)
 				(end 11.43 -25.4)
@@ -107,7 +107,7 @@
 				)
 			)
 		)
-		(symbol "_1_1_1"
+		(symbol "ESP32_S3_WROOM_MOD_1_1"
 			(text "OTG\n"
 				(at -3.81 -23.114 0)
 				(effects
@@ -133,7 +133,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 24.13 180)
+				(at -13.97 24.13 0)
 				(length 2.54)
 				(name "3.3"
 					(effects
@@ -151,7 +151,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 21.59 180)
+				(at -13.97 21.59 0)
 				(length 2.54)
 				(name "EN"
 					(effects
@@ -169,7 +169,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 19.05 180)
+				(at -13.97 19.05 0)
 				(length 2.54)
 				(name "4"
 					(effects
@@ -187,7 +187,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 16.51 180)
+				(at -13.97 16.51 0)
 				(length 2.54)
 				(name "5"
 					(effects
@@ -205,7 +205,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 13.97 180)
+				(at -13.97 13.97 0)
 				(length 2.54)
 				(name "6"
 					(effects
@@ -223,7 +223,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 11.43 180)
+				(at -13.97 11.43 0)
 				(length 2.54)
 				(name "7"
 					(effects
@@ -241,7 +241,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 8.89 180)
+				(at -13.97 8.89 0)
 				(length 2.54)
 				(name "15"
 					(effects
@@ -259,7 +259,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 6.35 180)
+				(at -13.97 6.35 0)
 				(length 2.54)
 				(name "16"
 					(effects
@@ -277,7 +277,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 3.81 180)
+				(at -13.97 3.81 0)
 				(length 2.54)
 				(name "17"
 					(effects
@@ -295,7 +295,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 1.27 180)
+				(at -13.97 1.27 0)
 				(length 2.54)
 				(name "18"
 					(effects
@@ -313,7 +313,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 -1.27 180)
+				(at -13.97 -1.27 0)
 				(length 2.54)
 				(name "8"
 					(effects
@@ -331,7 +331,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 -3.81 180)
+				(at -13.97 -3.81 0)
 				(length 2.54)
 				(name "3"
 					(effects
@@ -349,7 +349,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 -6.35 180)
+				(at -13.97 -6.35 0)
 				(length 2.54)
 				(name "46"
 					(effects
@@ -367,7 +367,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 -8.89 180)
+				(at -13.97 -8.89 0)
 				(length 2.54)
 				(name "9"
 					(effects
@@ -385,7 +385,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 -11.43 180)
+				(at -13.97 -11.43 0)
 				(length 2.54)
 				(name "10"
 					(effects
@@ -403,7 +403,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 -13.97 180)
+				(at -13.97 -13.97 0)
 				(length 2.54)
 				(name "11"
 					(effects
@@ -421,7 +421,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 -16.51 180)
+				(at -13.97 -16.51 0)
 				(length 2.54)
 				(name "12"
 					(effects
@@ -439,7 +439,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 -19.05 180)
+				(at -13.97 -19.05 0)
 				(length 2.54)
 				(name "13"
 					(effects
@@ -457,7 +457,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 -21.59 180)
+				(at -13.97 -21.59 0)
 				(length 2.54)
 				(name "14"
 					(effects
@@ -475,7 +475,7 @@
 				)
 			)
 			(pin input line
-				(at -11.43 -24.13 180)
+				(at -13.97 -24.13 0)
 				(length 2.54)
 				(name "5V"
 					(effects
@@ -493,7 +493,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 24.13 0)
+				(at 13.97 24.13 180)
 				(length 2.54)
 				(name "TX"
 					(effects
@@ -511,7 +511,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 21.59 0)
+				(at 13.97 21.59 180)
 				(length 2.54)
 				(name "RX"
 					(effects
@@ -529,7 +529,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 19.05 0)
+				(at 13.97 19.05 180)
 				(length 2.54)
 				(name "1"
 					(effects
@@ -547,7 +547,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 16.51 0)
+				(at 13.97 16.51 180)
 				(length 2.54)
 				(name "2"
 					(effects
@@ -565,7 +565,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 13.97 0)
+				(at 13.97 13.97 180)
 				(length 2.54)
 				(name "42"
 					(effects
@@ -583,7 +583,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 11.43 0)
+				(at 13.97 11.43 180)
 				(length 2.54)
 				(name "41"
 					(effects
@@ -601,7 +601,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 8.89 0)
+				(at 13.97 8.89 180)
 				(length 2.54)
 				(name "40"
 					(effects
@@ -619,7 +619,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 6.35 0)
+				(at 13.97 6.35 180)
 				(length 2.54)
 				(name "39"
 					(effects
@@ -637,7 +637,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 3.81 0)
+				(at 13.97 3.81 180)
 				(length 2.54)
 				(name "38"
 					(effects
@@ -655,7 +655,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 1.27 0)
+				(at 13.97 1.27 180)
 				(length 2.54)
 				(name "37"
 					(effects
@@ -673,7 +673,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 -1.27 0)
+				(at 13.97 -1.27 180)
 				(length 2.54)
 				(name "36"
 					(effects
@@ -691,7 +691,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 -3.81 0)
+				(at 13.97 -3.81 180)
 				(length 2.54)
 				(name "35"
 					(effects
@@ -709,7 +709,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 -6.35 0)
+				(at 13.97 -6.35 180)
 				(length 2.54)
 				(name "0"
 					(effects
@@ -727,7 +727,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 -8.89 0)
+				(at 13.97 -8.89 180)
 				(length 2.54)
 				(name "45"
 					(effects
@@ -745,7 +745,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 -11.43 0)
+				(at 13.97 -11.43 180)
 				(length 2.54)
 				(name "48"
 					(effects
@@ -763,7 +763,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 -13.97 0)
+				(at 13.97 -13.97 180)
 				(length 2.54)
 				(name "47"
 					(effects
@@ -781,7 +781,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 -16.51 0)
+				(at 13.97 -16.51 180)
 				(length 2.54)
 				(name "21"
 					(effects
@@ -799,7 +799,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 -19.05 0)
+				(at 13.97 -19.05 180)
 				(length 2.54)
 				(name "20"
 					(effects
@@ -817,7 +817,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 -21.59 0)
+				(at 13.97 -21.59 180)
 				(length 2.54)
 				(name "19"
 					(effects
@@ -835,7 +835,7 @@
 				)
 			)
 			(pin input line
-				(at 11.43 -24.13 0)
+				(at 13.97 -24.13 180)
 				(length 2.54)
 				(name "GND"
 					(effects
