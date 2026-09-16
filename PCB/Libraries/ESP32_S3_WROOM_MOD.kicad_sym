@@ -132,7 +132,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin power_in line
 				(at -13.97 24.13 0)
 				(length 2.54)
 				(name "3.3"
@@ -150,7 +150,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 21.59 0)
 				(length 2.54)
 				(name "EN"
@@ -168,7 +168,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 19.05 0)
 				(length 2.54)
 				(name "4"
@@ -186,7 +186,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 16.51 0)
 				(length 2.54)
 				(name "5"
@@ -204,7 +204,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 13.97 0)
 				(length 2.54)
 				(name "6"
@@ -222,7 +222,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 11.43 0)
 				(length 2.54)
 				(name "7"
@@ -240,7 +240,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 8.89 0)
 				(length 2.54)
 				(name "15"
@@ -258,7 +258,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 6.35 0)
 				(length 2.54)
 				(name "16"
@@ -276,7 +276,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 3.81 0)
 				(length 2.54)
 				(name "17"
@@ -294,7 +294,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 1.27 0)
 				(length 2.54)
 				(name "18"
@@ -312,7 +312,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 -1.27 0)
 				(length 2.54)
 				(name "8"
@@ -330,7 +330,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 -3.81 0)
 				(length 2.54)
 				(name "3"
@@ -348,7 +348,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 -6.35 0)
 				(length 2.54)
 				(name "46"
@@ -366,7 +366,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 -8.89 0)
 				(length 2.54)
 				(name "9"
@@ -384,7 +384,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 -11.43 0)
 				(length 2.54)
 				(name "10"
@@ -402,7 +402,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 -13.97 0)
 				(length 2.54)
 				(name "11"
@@ -420,7 +420,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 -16.51 0)
 				(length 2.54)
 				(name "12"
@@ -438,7 +438,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 -19.05 0)
 				(length 2.54)
 				(name "13"
@@ -456,7 +456,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -13.97 -21.59 0)
 				(length 2.54)
 				(name "14"
@@ -474,7 +474,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin power_in line
 				(at -13.97 -24.13 0)
 				(length 2.54)
 				(name "5V"
@@ -492,7 +492,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 24.13 180)
 				(length 2.54)
 				(name "TX"
@@ -510,7 +510,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 21.59 180)
 				(length 2.54)
 				(name "RX"
@@ -528,7 +528,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 19.05 180)
 				(length 2.54)
 				(name "1"
@@ -546,7 +546,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 16.51 180)
 				(length 2.54)
 				(name "2"
@@ -564,7 +564,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 13.97 180)
 				(length 2.54)
 				(name "42"
@@ -582,7 +582,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 11.43 180)
 				(length 2.54)
 				(name "41"
@@ -600,7 +600,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 8.89 180)
 				(length 2.54)
 				(name "40"
@@ -618,7 +618,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 6.35 180)
 				(length 2.54)
 				(name "39"
@@ -636,7 +636,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 3.81 180)
 				(length 2.54)
 				(name "38"
@@ -654,7 +654,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 1.27 180)
 				(length 2.54)
 				(name "37"
@@ -672,7 +672,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 -1.27 180)
 				(length 2.54)
 				(name "36"
@@ -690,7 +690,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 -3.81 180)
 				(length 2.54)
 				(name "35"
@@ -708,7 +708,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 -6.35 180)
 				(length 2.54)
 				(name "0"
@@ -726,7 +726,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 -8.89 180)
 				(length 2.54)
 				(name "45"
@@ -744,7 +744,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 -11.43 180)
 				(length 2.54)
 				(name "48"
@@ -762,7 +762,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 -13.97 180)
 				(length 2.54)
 				(name "47"
@@ -780,7 +780,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 -16.51 180)
 				(length 2.54)
 				(name "21"
@@ -798,7 +798,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 -19.05 180)
 				(length 2.54)
 				(name "20"
@@ -816,7 +816,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 13.97 -21.59 180)
 				(length 2.54)
 				(name "19"
@@ -834,7 +834,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin power_in line
 				(at 13.97 -24.13 180)
 				(length 2.54)
 				(name "GND"
