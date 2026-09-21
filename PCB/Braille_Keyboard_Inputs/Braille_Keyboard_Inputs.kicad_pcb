@@ -3828,13 +3828,13 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "cf2e3855-7531-4fea-a000-e3f99550798a")
-		(at 39.92 74 90)
+		(at 34.63 123.925 90)
 		(descr "Through hole straight pin header, 1x20, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x20 2.54mm single row")
 		(property "Reference" "J2"
 			(at 0 -2.38 90)
 			(layer "F.SilkS")
-			(uuid "62a3b510-7d6b-40e0-b8a9-60f8af6e5ea8")
+			(uuid "00e9a1ad-9a17-49e1-91e3-1bc757c76a4c")
 			(effects
 				(font
 					(size 1 1)
@@ -3845,7 +3845,7 @@
 		(property "Value" "Conn_01x20_Pin"
 			(at 0 50.64 90)
 			(layer "F.Fab")
-			(uuid "4804c438-a234-4b47-b66d-8cab7e6a651c")
+			(uuid "7ef8be8b-446c-47f3-aea2-1861948aa445")
 			(effects
 				(font
 					(size 1 1)
@@ -3857,7 +3857,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3803d64a-ea2a-49eb-963c-9826a5b6a813")
+			(uuid "9620473e-a382-4c7b-86a4-44dd44b4a904")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3868,7 +3868,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d6a3e37c-0314-40fd-b34d-75d933e36f98")
+			(uuid "a93fa86e-a04e-49cf-b7de-f890ae4e84b9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4257,7 +4257,7 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "e2722cac-e443-4b9d-9b36-89bb6e2f75f3")
-		(at 40.1 98 90)
+		(at 34.702371 149.143707 90)
 		(descr "Through hole straight pin header, 1x20, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x20 2.54mm single row")
 		(property "Reference" "J1"
@@ -4972,26 +4972,15 @@
 		)
 	)
 	(gr_rect
-		(start 38.5 72.5)
-		(end 89.5 99.5)
+		(start 33.5 122.5)
+		(end 84.33 150.53)
 		(stroke
-			(width 0.2)
+			(width 0.1)
 			(type default)
 		)
 		(fill no)
-		(layer "F.Cu")
-		(uuid "4c70e429-ed96-457c-ae21-be2f8bde2c5b")
-	)
-	(gr_rect
-		(start 51.5 115)
-		(end 78.5 166)
-		(stroke
-			(width 0.2)
-			(type default)
-		)
-		(fill no)
-		(layer "F.Cu")
-		(uuid "06ec25c2-7e3c-4b73-8656-bde097afb7c9")
+		(layer "F.SilkS")
+		(uuid "84a0384a-cabb-4631-b1e2-f633270eb10d")
 	)
 	(embedded_fonts no)
 )
