@@ -154,13 +154,13 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "0fc9ec00-942f-43db-87a1-400937c97194")
-		(at 79.1 53.55)
+		(at 104.65 57.42)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH3"
 			(at 0 -9 0)
 			(layer "F.SilkS")
-			(uuid "f8e860ae-b961-469c-a32b-b5e77004b29e")
+			(uuid "00228183-77df-4970-8de4-3c308e9b54d9")
 			(effects
 				(font
 					(size 1 1)
@@ -171,7 +171,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "250862c1-0ba8-4bda-a58a-85239827bb51")
+			(uuid "adc00985-abc7-46bb-acb4-1eecfa2794ba")
 			(effects
 				(font
 					(size 1 1)
@@ -183,7 +183,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "8b129d92-8407-498a-bbde-63df93a4aee0")
+			(uuid "c750b911-8226-4b9d-9919-3addfd5559a2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -194,7 +194,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7b1c4d1a-2c76-43e4-8d65-164628036224")
+			(uuid "0f008b48-4ce6-4db7-9819-3859b0603bda")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -442,13 +442,13 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "164ee7bd-34bd-4c64-b8dc-feb0a8ffc4e4")
-		(at 182.35 54.2)
+		(at 226.25 57.97)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH6"
 			(at 0 -9 0)
 			(layer "F.SilkS")
-			(uuid "80bc5cb9-38a4-41f3-83ce-fe0e8819167d")
+			(uuid "85c34dfa-2496-4f6e-8955-e895341ccdfb")
 			(effects
 				(font
 					(size 1 1)
@@ -459,7 +459,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "8fc216eb-7f13-4a5a-b5fb-437e1119a319")
+			(uuid "cc9c26f1-4969-4cdb-8cb6-3427a45e23d4")
 			(effects
 				(font
 					(size 1 1)
@@ -471,7 +471,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "67390cc9-5b76-4f60-834d-6f95bff07eab")
+			(uuid "ea567a12-ac4d-4d56-ad0b-59151ab55a12")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -482,7 +482,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1d4723d3-4bf4-4ec2-b0c5-7dcbda27f3f5")
+			(uuid "9aa9d4d5-5136-47f4-8c65-ad92452692c2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -730,13 +730,13 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "3feed902-e611-43a7-9896-17e6aa004b07")
-		(at 289.81 119.25 -90)
+		(at 267.98 77.45 -90)
 		(descr "Through hole straight pin header, 1x20, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x20 2.54mm single row")
 		(property "Reference" "J4"
 			(at 0 -2.38 90)
 			(layer "F.SilkS")
-			(uuid "6b265508-3f7e-4f9e-ae4d-54ef677e38a6")
+			(uuid "9365c361-0b9f-45e2-a795-f6c934fdef62")
 			(effects
 				(font
 					(size 1 1)
@@ -747,7 +747,7 @@
 		(property "Value" "Conn_01x20_Pin"
 			(at 0 50.64 90)
 			(layer "F.Fab")
-			(uuid "cf71cc75-f9d6-4699-8f30-9c1ddf2e085f")
+			(uuid "63ca7a94-1539-4a60-9643-933feb3fec2a")
 			(effects
 				(font
 					(size 1 1)
@@ -759,7 +759,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "5bfbde1d-a01e-411d-8a71-8b64200c8232")
+			(uuid "2dfafb65-1702-40ca-b9d1-c617276339da")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -770,7 +770,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "084304aa-762e-436e-8838-6785c8d1b2e3")
+			(uuid "5d98702b-f9c9-4b7f-b3fc-ea451c653cbb")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1159,13 +1159,13 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "5cc1feb3-911f-4f58-a9c0-abcce8dfb9e2")
-		(at 166.9 54.2)
+		(at 210.7 57.97)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH5"
 			(at 0 -9 0)
 			(layer "F.SilkS")
-			(uuid "8bbdba57-1791-4f52-88e7-5a0d9530b0a7")
+			(uuid "63ad5911-0055-4409-9375-134ea9fa0f8b")
 			(effects
 				(font
 					(size 1 1)
@@ -1176,7 +1176,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "64d42bb5-a788-4bcb-b0a8-153f1d190585")
+			(uuid "08305fed-4d50-40f1-bf0d-7465c8935c1e")
 			(effects
 				(font
 					(size 1 1)
@@ -1188,7 +1188,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b23d12a8-8d04-473a-907a-07417c333f5f")
+			(uuid "d22b30ed-e208-4c23-972d-608147f197c7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1199,7 +1199,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e1d85e5a-48b7-45b2-ad77-51493b3d6f3e")
+			(uuid "52e399cd-0854-4bf3-97ad-2d1d4b5230d0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1444,16 +1444,16 @@
 			)
 		)
 	)
-	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
+	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1V2_4.00u"
 		(layer "F.Cu")
 		(uuid "5f5cd765-f92b-4712-9322-728c4d67426f")
-		(at 128.45 99.95)
-		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
-		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
+		(at 149.84 105.21)
+		(descr "Kailh Choc keyswitch V1V2 CPG1350 V1 CPG1353 V2 Keycap 4.00u")
+		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 CPG1353 V2 Cutout Keycap 4.00u")
 		(property "Reference" "CH10"
 			(at 0 -9 0)
 			(layer "F.SilkS")
-			(uuid "f9869ac5-a46d-4ac9-bf83-fafa83aabc7a")
+			(uuid "b9ca8be1-052d-4e62-8e60-c24b113c93e1")
 			(effects
 				(font
 					(size 1 1)
@@ -1464,7 +1464,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "0e768c49-6ca9-4610-9299-352ddd6a34c0")
+			(uuid "f0b85fdb-a583-4d2a-b218-844ce99e158b")
 			(effects
 				(font
 					(size 1 1)
@@ -1476,7 +1476,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "150243c1-92d9-4c46-94d5-5b9635572e06")
+			(uuid "30108ad0-d0cb-470f-8a57-9bc151c22432")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1487,7 +1487,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "bc94679e-b7e0-4dc9-8d09-b6b1b5d58ffb")
+			(uuid "4c1cdaca-e5c7-4c66-8a23-17ec1a845681")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1544,6 +1544,46 @@
 			)
 			(layer "F.SilkS")
 			(uuid "ca5bb77c-341a-430f-a21c-bcb6afcba9ee")
+		)
+		(fp_line
+			(start -36 -8.5)
+			(end -36 8.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "Dwgs.User")
+			(uuid "048ca860-9726-4416-9d76-7b55d25d0fd3")
+		)
+		(fp_line
+			(start -36 8.5)
+			(end 36 8.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "Dwgs.User")
+			(uuid "5ff948f0-75d6-4c64-9ecf-fe0a6075ce7d")
+		)
+		(fp_line
+			(start 36 -8.5)
+			(end -36 -8.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "Dwgs.User")
+			(uuid "832f2c10-d76b-484a-b38a-7c182007e174")
+		)
+		(fp_line
+			(start 36 8.5)
+			(end 36 -8.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "Dwgs.User")
+			(uuid "59309ffd-5de3-44a7-8e38-6e62cee510e6")
 		)
 		(fp_line
 			(start -7.25 -7.25)
@@ -1683,10 +1723,18 @@
 			(layers "*.Cu" "*.Mask")
 			(uuid "32999082-0e8b-4c9c-b7bf-baba71ffd460")
 		)
+		(pad "" thru_hole circle
+			(at -5 5.15)
+			(size 2.6 2.6)
+			(drill 1.6)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "0918dc74-60cb-43f6-b71e-58a827ce12f9")
+		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 3.45 3.45)
-			(drill 3.45)
+			(size 5.05 5.05)
+			(drill 5.05)
 			(layers "*.Cu" "*.Mask")
 			(uuid "0d2e7bbe-7886-466b-b014-0646a7d36bcd")
 		)
@@ -1735,13 +1783,13 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "61747abd-1c9d-4c4b-978e-f077019b3c9b")
-		(at 112.9 99.95)
+		(at 104.14 104.96)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH9"
 			(at 0 -9 0)
 			(layer "F.SilkS")
-			(uuid "90479307-3c42-4a71-a561-acee9f10ae3f")
+			(uuid "2d5864fa-8083-46d1-b039-4faa3816bd5b")
 			(effects
 				(font
 					(size 1 1)
@@ -1752,7 +1800,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "c44e298a-2f76-475d-810c-52c92420ffe6")
+			(uuid "e086c990-34d9-46a0-9da3-b2d54cb19bbb")
 			(effects
 				(font
 					(size 1 1)
@@ -1764,7 +1812,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "89eafaa1-3716-475b-a4cc-72e9f3399438")
+			(uuid "cecb70ee-ef91-40c9-ac00-7040a0ca806d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1775,7 +1823,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3fe66ae5-aa7b-445a-90f3-f851a1374731")
+			(uuid "b46b0117-11af-4111-9085-f0495430689b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2023,13 +2071,13 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "63ce7f1f-e6f2-439f-ad15-64753bb3d8d0")
-		(at 197.9 54.2)
+		(at 241.8 57.97)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH7"
 			(at 0 -9 0)
 			(layer "F.SilkS")
-			(uuid "b7910e55-048b-47bf-9243-3e7782730d00")
+			(uuid "34447921-77e8-48f0-9345-49f9c997a800")
 			(effects
 				(font
 					(size 1 1)
@@ -2040,7 +2088,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "203ebcca-820c-4bb0-8fe4-30b88294c941")
+			(uuid "b51bd338-d7e0-4651-81a9-2825af14d68c")
 			(effects
 				(font
 					(size 1 1)
@@ -2052,7 +2100,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "2ccbc69b-ec17-4fe9-b08a-94cb10fddb3a")
+			(uuid "37a23773-39d2-4fd1-aa7d-4026db753fe1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2063,7 +2111,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c29f8c1a-bba5-4f7b-9fc5-18e8a5bf7545")
+			(uuid "b15e13be-0cfa-4612-9202-b1ce985d393b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2311,13 +2359,13 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "7945ce42-3dc4-4af0-9199-bc8ac0cf3512")
-		(at 144 99.95)
+		(at 195.59 104.86)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH11"
 			(at 0 -9 0)
 			(layer "F.SilkS")
-			(uuid "8876f2e9-4989-455a-867a-cc32027ad218")
+			(uuid "a6569797-81c5-4b0d-a1e9-24795342882b")
 			(effects
 				(font
 					(size 1 1)
@@ -2328,7 +2376,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "7acfd206-651a-4fe5-a0d2-90d2a1ed2e4f")
+			(uuid "2a20add1-6f24-4bc0-8ec6-5ecaf527b19c")
 			(effects
 				(font
 					(size 1 1)
@@ -2340,7 +2388,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9926a24a-25e9-4206-9984-b5ff71e0578a")
+			(uuid "0a6f6052-f042-4816-ab4f-d493052eb68d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2351,7 +2399,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ff9e7728-3356-46ec-b594-11b88071cbb9")
+			(uuid "75d616ed-4714-4689-9c57-9bc35c696967")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2599,13 +2647,13 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "92b3157c-4b34-4d8c-9581-6ba64d8583bb")
-		(at 94.65 53.55)
+		(at 58 57.42)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH4"
 			(at 0 -9 0)
 			(layer "F.SilkS")
-			(uuid "08eb1409-f35f-46c2-9a0f-9138fc19c8f8")
+			(uuid "acb38f62-721c-4f36-8c55-b1a0809ad1c4")
 			(effects
 				(font
 					(size 1 1)
@@ -2616,7 +2664,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "9a5aa6d4-f96a-42d5-b801-09b55897030c")
+			(uuid "59ec6df9-8a1c-4ef9-82fb-3d4447a9cb79")
 			(effects
 				(font
 					(size 1 1)
@@ -2628,7 +2676,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "fbef7113-c022-4242-95da-0d72ba4c567b")
+			(uuid "5ab1e5b4-b167-4a4b-ae5b-0945ae40618f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2639,7 +2687,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "200c406e-3002-44b9-8a57-3c1f35a9aefe")
+			(uuid "8ae3f175-37f7-4b27-b55d-8fe4f18df5c1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2887,13 +2935,13 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "9ef0a811-c21c-4d3d-b66c-4a350d604da8")
-		(at 213.45 54.2)
+		(at 195.25 57.97)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH8"
 			(at 0 -9 0)
 			(layer "F.SilkS")
-			(uuid "ba9fa1bd-de65-4795-a91c-e8603cb4f027")
+			(uuid "8fe89f55-b338-4bca-849f-21a28ad0d017")
 			(effects
 				(font
 					(size 1 1)
@@ -2904,7 +2952,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "deafb889-2943-436d-ba9c-ab190eece833")
+			(uuid "3016e3f8-2cb3-43ee-8d45-c712c7a66032")
 			(effects
 				(font
 					(size 1 1)
@@ -2916,7 +2964,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ae556bb1-3889-4489-9d43-bc3954fb6402")
+			(uuid "b2136c46-91d6-453e-b72e-539fa735c44d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2927,7 +2975,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "74fbded5-4d0d-4167-b687-d5ef858346fb")
+			(uuid "b6f90043-8fb4-4f41-a56b-28bfb4c3bd3d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3175,13 +3223,13 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "aa664052-b71a-4b6e-9ffe-882f22a5025e")
-		(at 289.81 123.84 -90)
+		(at 267.98 102.95 -90)
 		(descr "Through hole straight pin header, 1x20, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x20 2.54mm single row")
 		(property "Reference" "J3"
 			(at 0 -2.38 90)
 			(layer "F.SilkS")
-			(uuid "ec80062c-e86b-46fc-a74a-e1c27bac2c68")
+			(uuid "824234fd-ac45-44eb-9ec4-217f6452d8ea")
 			(effects
 				(font
 					(size 1 1)
@@ -3192,7 +3240,7 @@
 		(property "Value" "Conn_01x20_Pin"
 			(at 0 50.64 90)
 			(layer "F.Fab")
-			(uuid "4a1d97cd-ebfc-4671-863c-20f40eeb3636")
+			(uuid "1265ab13-3f64-4a71-b208-cc69a96bc735")
 			(effects
 				(font
 					(size 1 1)
@@ -3204,7 +3252,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c7b46531-399a-4aa0-85cf-86585017f434")
+			(uuid "b8aee016-e413-4e8f-9368-b575ea07f3db")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3215,7 +3263,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "569076b4-d896-41a8-aecf-f1016994bb31")
+			(uuid "9860acf0-b1fc-4513-b54d-e3b9b536463f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3604,13 +3652,13 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "bdff4e68-2fd9-4e5d-b510-7d3f744d584c")
-		(at 48 53.55)
+		(at 73.55 57.42)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH1"
 			(at 0 -9 0)
 			(layer "F.SilkS")
-			(uuid "75e0a29a-bd03-489c-9185-f6d8078ca393")
+			(uuid "03bda757-61a1-40dc-9896-8e4b84f1f48f")
 			(effects
 				(font
 					(size 1 1)
@@ -3621,7 +3669,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "56fbd84d-0c97-4763-a789-b6353cad7fd3")
+			(uuid "1c8929a1-4ebb-41aa-9345-b10d1a737f79")
 			(effects
 				(font
 					(size 1 1)
@@ -3633,7 +3681,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "41bc110c-3c8d-42e8-98bc-7c74af24b9f9")
+			(uuid "6968f3c3-afba-49da-a06e-9f37e7a8f976")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3644,7 +3692,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "2c0298e0-7958-44e3-87d3-b36a465a55bd")
+			(uuid "8933eff9-1fce-43b8-9b0a-7e426456d483")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3892,13 +3940,13 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "cf2e3855-7531-4fea-a000-e3f99550798a")
-		(at 43.88 78.075 90)
+		(at 36.885 108.03 90)
 		(descr "Through hole straight pin header, 1x20, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x20 2.54mm single row")
 		(property "Reference" "J2"
 			(at 0 -2.38 90)
 			(layer "F.SilkS")
-			(uuid "00e9a1ad-9a17-49e1-91e3-1bc757c76a4c")
+			(uuid "37859b6e-16de-47c3-8a64-97a84c8d7f1e")
 			(effects
 				(font
 					(size 1 1)
@@ -3909,7 +3957,7 @@
 		(property "Value" "Conn_01x20_Pin"
 			(at 0 50.64 90)
 			(layer "F.Fab")
-			(uuid "7ef8be8b-446c-47f3-aea2-1861948aa445")
+			(uuid "37c8ef51-10a1-4eb4-94f3-6717e6ef1edd")
 			(effects
 				(font
 					(size 1 1)
@@ -3921,7 +3969,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9620473e-a382-4c7b-86a4-44dd44b4a904")
+			(uuid "b579008a-e9e4-49fa-b230-0a91ca28a784")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3932,7 +3980,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a93fa86e-a04e-49cf-b7de-f890ae4e84b9")
+			(uuid "6b0ba3cf-179d-4348-bb7d-2fcbf4109ac6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4321,13 +4369,13 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "e2722cac-e443-4b9d-9b36-89bb6e2f75f3")
-		(at 43.952371 103.293707 90)
+		(at 35.56 81.28 90)
 		(descr "Through hole straight pin header, 1x20, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x20 2.54mm single row")
 		(property "Reference" "J1"
 			(at 0 -2.38 90)
 			(layer "F.SilkS")
-			(uuid "ea4de720-ec30-427b-982c-3769c3b42b76")
+			(uuid "801bda12-21e8-4b95-96f0-9991849663e4")
 			(effects
 				(font
 					(size 1 1)
@@ -4338,7 +4386,7 @@
 		(property "Value" "Conn_01x20_Pin"
 			(at 0 50.64 90)
 			(layer "F.Fab")
-			(uuid "d94aa941-14c4-4b74-9b36-436a15c64b31")
+			(uuid "5989eb89-046d-4b0d-aa0d-7c77f1823887")
 			(effects
 				(font
 					(size 1 1)
@@ -4350,7 +4398,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "714b4a8b-1cf9-4639-982d-460e4af511fb")
+			(uuid "357addd4-b135-4643-bc30-307f151091ca")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4361,7 +4409,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "45ffc309-ed55-413e-b1da-e565a2ca7ec7")
+			(uuid "45b7da28-814d-4dde-97b2-89ace7f042e9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4750,13 +4798,13 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "fada2e78-fa33-44b6-bf6b-2c162007cc18")
-		(at 63.55 53.55)
+		(at 89.1 57.42)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH2"
 			(at 0 -9 0)
 			(layer "F.SilkS")
-			(uuid "a110c049-ba8c-41be-8d5b-8a801236764f")
+			(uuid "640a32eb-dc12-49a2-a332-6873bf33ceeb")
 			(effects
 				(font
 					(size 1 1)
@@ -4767,7 +4815,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "e1d50826-2c52-4af8-abf3-748b604191e5")
+			(uuid "86b59aa5-d0c1-4055-9901-f23b3e23deb9")
 			(effects
 				(font
 					(size 1 1)
@@ -4779,7 +4827,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f3ff9fed-fe95-4367-b3bb-eeba07741166")
+			(uuid "381bf2ce-6fde-4b3d-a24b-3f8d79b86ba0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4790,7 +4838,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d867c4b0-20fe-4b44-84b6-62d233a127b2")
+			(uuid "a1a16c70-d6d2-4ee8-a40d-a63ebb74b2ee")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5036,8 +5084,8 @@
 		)
 	)
 	(gr_rect
-		(start 42.75 76.65)
-		(end 93.58 104.68)
+		(start 36.89 82.58)
+		(end 87.72 110.61)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -5045,6 +5093,17 @@
 		(fill no)
 		(layer "F.SilkS")
 		(uuid "84a0384a-cabb-4631-b1e2-f633270eb10d")
+	)
+	(gr_rect
+		(start 218.44 76.2)
+		(end 269.27 104.23)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "368f0a6b-05a3-4059-8ecd-aab1ac3d91c4")
 	)
 	(embedded_fonts no)
 )
