@@ -1,0 +1,18 @@
+Verification test
+- Web Test
+	- guest
+	- Login
+	- registration 
+- Hardware Test
+	do these work without wireless connection
+	- audio feedback
+	- tactile feedback	
+
+- WiFi or BLE Communication
+	- Device -> App
+	- App -> Device
+	- Error Handling messages, where do they go
+	- can we receive text at all?
+
+- Character Conversion Test
+	- Are the keyinputs  mapped correctly
