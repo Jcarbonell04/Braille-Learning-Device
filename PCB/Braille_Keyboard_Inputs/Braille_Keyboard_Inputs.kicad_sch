@@ -2355,6 +2355,16 @@
 		)
 		(uuid "81807102-543c-4e9b-b158-d78c00c18f99")
 	)
+	(text "Pin headers"
+		(exclude_from_sim no)
+		(at 225.552 81.026 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "896be166-746f-4c9c-9882-bb993069489b")
+	)
 	(text "ESP32-S3-WROOM MODULE"
 		(exclude_from_sim no)
 		(at 59.69 81.026 0)
@@ -4225,7 +4235,7 @@
 			)
 		)
 	)
-	(global_label "GPIO_9"
+	(global_label "GPIO_21"
 		(shape input)
 		(at 181.61 49.53 180)
 		(fields_autoplaced yes)
@@ -4237,7 +4247,7 @@
 		)
 		(uuid "1ccaa1a7-cd3b-42cc-9418-0fd548b3377b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 171.9724 49.53 0)
+			(at 170.7629 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4297,7 +4307,7 @@
 			)
 		)
 	)
-	(global_label "GPIO_11"
+	(global_label "GPIO_42"
 		(shape input)
 		(at 227.33 49.53 180)
 		(fields_autoplaced yes)
@@ -4609,7 +4619,7 @@
 			)
 		)
 	)
-	(global_label "GPIO_8"
+	(global_label "GPIO_47"
 		(shape input)
 		(at 158.75 49.53 180)
 		(fields_autoplaced yes)
@@ -4621,7 +4631,7 @@
 		)
 		(uuid "3e360729-175c-4f73-bc3b-b94cb555bf96")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 149.1124 49.53 0)
+			(at 147.9029 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4777,7 +4787,7 @@
 			)
 		)
 	)
-	(global_label "GPIO_10"
+	(global_label "GPIO_41"
 		(shape input)
 		(at 204.47 49.53 180)
 		(fields_autoplaced yes)
