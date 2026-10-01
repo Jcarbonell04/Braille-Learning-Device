@@ -1,6 +1,6 @@
 (fp_lib_table
 	(version 7)
 	(lib (name "Switch_Keyboard_Kailh") (type "KiCad") (uri "C:/Users/Jcarbonell3/Documents/GitHub/Braille-Learning-Device/PCB/Libraries/Switches/Switch_Keyboard_Kailh.pretty") (options "") (descr ""))
-	(lib (name "Switch_Keyboard_Kailh") (type "KiCad") (uri "C:/Users/Jcarbonell3/Documents/GitHub/Braille-Learning-Device/PCB/Libraries/Switches/Switch_Keyboard_Kailh.pretty") (options "") (descr ""))
 	(lib (name "ESP32_S3_WROOM_FREENOVE") (type "KiCad") (uri "C:/Users/Jcarbonell3/Documents/GitHub/Braille-Learning-Device/PCB/Libraries/ESP32_S3_WROOM_FREENOVE.pretty") (options "") (descr ""))
+	(lib (name "ESP32_S3_WROOM_MOD_NEW") (type "KiCad") (uri "C:/Users/jcarb/OneDrive/Documents/GitHub/Braille-Learning-Device/PCB/Libraries/ESP32_S3_WROOM_MOD_NEW.pretty") (options "") (descr ""))
 )
