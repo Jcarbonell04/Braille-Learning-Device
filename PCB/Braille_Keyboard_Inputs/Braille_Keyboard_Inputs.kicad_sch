@@ -5822,7 +5822,8 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x20")
-		(at 233.68 115.57 180)
+		(at 233.68 113.03 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5832,7 +5833,7 @@
 		(dnp yes)
 		(uuid "35c766a6-6137-4cf0-9ea5-1a89acb2e64e")
 		(property "Reference" "J2"
-			(at 233.172 83.82 0)
+			(at 233.172 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5842,7 +5843,7 @@
 			)
 		)
 		(property "Value" "Conn_01x20"
-			(at 237.744 86.106 0)
+			(at 237.744 142.494 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5852,7 +5853,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical"
-			(at 233.68 115.57 0)
+			(at 233.68 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5863,7 +5864,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 233.68 115.57 0)
+			(at 233.68 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5874,7 +5875,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x20, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 233.68 115.57 0)
+			(at 233.68 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7220,7 +7221,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ESP32_S3_WROOM_MOD_NEW:ESP32_S3_WROOM"
+		(property "Footprint" "ESP32_S3_WROOM_FREENOVE:ESP32_S3_WROOM_MOD"
 			(at 53.34 96.52 0)
 			(hide yes)
 			(show_name no)
