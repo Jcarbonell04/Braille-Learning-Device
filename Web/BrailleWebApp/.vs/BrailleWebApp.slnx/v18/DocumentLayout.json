@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\onedrive\\desktop\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\wroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\wroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\onedrive\\desktop\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\onedrive\\desktop\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\braillewebapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\braillewebapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\wroot\\index.html",
+              "RelativeDocumentMoniker": "BrailleWebApp\\wroot\\index.html",
+              "ToolTip": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\wroot\\index.html",
+              "RelativeToolTip": "BrailleWebApp\\wroot\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-10-07T16:49:46.719Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BrailleWebApp",
+              "DocumentMoniker": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj",
+              "RelativeDocumentMoniker": "BrailleWebApp\\BrailleWebApp.csproj",
+              "ToolTip": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj*",
+              "RelativeToolTip": "BrailleWebApp\\BrailleWebApp.csproj*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-10-07T16:44:44.721Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Program.cs",
+              "RelativeDocumentMoniker": "BrailleWebApp\\Program.cs",
+              "ToolTip": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Program.cs",
+              "RelativeToolTip": "BrailleWebApp\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T16:42:36.225Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
