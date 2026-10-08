@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\onedrive\\desktop\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\wroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\wroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\onedrive\\desktop\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\onedrive\\desktop\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\onedrive\\desktop\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\onedrive\\desktop\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\braillewebapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{E3AD040E-E7AA-4D10-B769-7BF1216ADA31}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\braillewebapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\onedrive\\desktop\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -27,41 +27,39 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "index.html",
-              "DocumentMoniker": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\wroot\\index.html",
-              "RelativeDocumentMoniker": "BrailleWebApp\\wroot\\index.html",
-              "ToolTip": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\wroot\\index.html",
-              "RelativeToolTip": "BrailleWebApp\\wroot\\index.html",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-10-07T16:49:46.719Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "BrailleWebApp",
-              "DocumentMoniker": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj",
-              "RelativeDocumentMoniker": "BrailleWebApp\\BrailleWebApp.csproj",
-              "ToolTip": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj*",
-              "RelativeToolTip": "BrailleWebApp\\BrailleWebApp.csproj*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-10-07T16:44:44.721Z",
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "BrailleWebApp\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\appsettings.Development.json",
+              "RelativeToolTip": "BrailleWebApp\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-08T17:09:56.766Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\appsettings.json",
+              "RelativeDocumentMoniker": "BrailleWebApp\\appsettings.json",
+              "ToolTip": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\appsettings.json",
+              "RelativeToolTip": "BrailleWebApp\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-08T16:37:33.066Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Program.cs",
               "RelativeDocumentMoniker": "BrailleWebApp\\Program.cs",
               "ToolTip": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Program.cs",
               "RelativeToolTip": "BrailleWebApp\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAmAAAAAAAAAA==",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAABAAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-07T16:42:36.225Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-07T16:42:36.225Z"
             }
           ]
         }
