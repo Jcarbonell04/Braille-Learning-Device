@@ -1,19 +1,42 @@
+
+// Name: Samuel Aklamanu
+// Project: Braille Learning Web App
+
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Register controllers
+builder.Services.AddControllers();
+
+// Register CORS services
+builder.Services.AddCors();
+
+// Build the application
 var app = builder.Build();
 
-// 1. Enable default file mapping (e.g., maps "/" to "/index.html")
-app.UseDefaultFiles(); 
+// Configure CORS
+app.UseCors(x => x
+    .AllowAnyMethod()
+    .AllowAnyHeader()
+    .SetIsOriginAllowed(origin => true));
 
-// 2. Enable serving the actual static files from wwwroot
+// Serve index.html when visiting "/"
+app.UseDefaultFiles();
+
+// Serve HTML, CSS, JavaScript, and other files from wwwroot
 app.UseStaticFiles();
 
-string connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+// Map controller endpoints
+app.MapControllers();
 
-app.MapGet("/", () => "Hello World!");
+// Get the connection string from appsettings.json
+string connectionString =
+    builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException(
+        "DefaultConnection is missing from appsettings.json");
 
-
+// Test the Supabase database connection
 app.MapGet("/test-db", async () =>
 {
     try
@@ -23,12 +46,16 @@ app.MapGet("/test-db", async () =>
 
         await connection.OpenAsync();
 
-        return "Connected to Supabase!";
+        return Results.Ok("Connected to Supabase!");
     }
-    catch (Exception ex)
+    catch (NpgsqlException)
     {
-        return $"Database error: {ex.Message}";
+        // Avoid exposing database details to users
+        return Results.Problem(
+            "Could not connect to the database.",
+            statusCode: 500);
     }
 });
 
+// Run the application
 app.Run();

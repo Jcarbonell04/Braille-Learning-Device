@@ -4,4 +4,4 @@ https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/periph
 
 
 password for superbase
-^Ms_hsVRZfxLC5VofrPx
+rHwwMsXwXGch0XGk

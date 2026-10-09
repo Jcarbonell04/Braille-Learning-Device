@@ -72,3 +72,4 @@ C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebA
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net8.0\BrailleWebApp.pdb
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net8.0\BrailleWebApp.genruntimeconfig.cache
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net8.0\ref\BrailleWebApp.dll
+C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Debug\net8.0\BrailleWebApp.staticwebassets.runtime.json
