@@ -10050,7 +10050,7 @@
 				)
 			)
 		)
-		(property "Value" "YELLOW"
+		(property "Value" "RED"
 			(at 54.864 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
