@@ -119,7 +119,6 @@
 		)
 		(capping no)
 		(filling no)
-		(zone_defaults)
 		(pcbplotparams
 			(layerselection 0x00000000_00000000_55555555_5755f5ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
@@ -1943,13 +1942,13 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1_2.50u"
 		(layer "F.Cu")
 		(uuid "5f5cd765-f92b-4712-9322-728c4d67426f")
-		(at 152.52 115.66)
+		(at 152.5 117.12)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1 Keycap 2.50u")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout Keycap 2.50u")
 		(property "Reference" "CH10"
 			(at -4.93 -6.32 0)
 			(layer "F.SilkS")
-			(uuid "02ed85a8-f63a-4b10-8e83-13c52e7d9979")
+			(uuid "eda3f8ab-af35-49f1-8471-e29e4168fac3")
 			(effects
 				(font
 					(size 1 1)
@@ -1960,7 +1959,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "fa52cb23-a7c6-4a25-bbab-8f7aa6f311c9")
+			(uuid "982a84d7-96e5-4688-883e-21f6d63d124f")
 			(effects
 				(font
 					(size 1 1)
@@ -1972,7 +1971,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "360f965a-96c0-4751-b2a3-6d35a6399db4")
+			(uuid "2967ae94-c3e7-484a-9dac-04b44d2930c2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1983,7 +1982,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "83202658-3cfc-4bc0-815c-d33f84878ec9")
+			(uuid "1ebb936e-640a-424b-9bd7-dcb74e073cbc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2271,7 +2270,7 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "61747abd-1c9d-4c4b-978e-f077019b3c9b")
-		(at 119.52 115.66)
+		(at 119.52 117)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH9"
@@ -4455,7 +4454,7 @@
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "7945ce42-3dc4-4af0-9199-bc8ac0cf3512")
-		(at 185.52 115.66)
+		(at 185.52 116.66)
 		(descr "Kailh Choc keyswitch V1 CPG1350 V1")
 		(tags "Kailh Choc Keyswitch Switch CPG1350 V1 Cutout")
 		(property "Reference" "CH11"
@@ -5080,7 +5079,7 @@
 		(property "Reference" "CH4"
 			(at -5.47 -6.29 0)
 			(layer "F.SilkS")
-			(uuid "c43c5e0a-dcd6-44b4-a8fe-901a1e6dad53")
+			(uuid "09186d9b-6a80-4e55-b8ae-d4e6bf2dc2e8")
 			(effects
 				(font
 					(size 1 1)
@@ -5091,7 +5090,7 @@
 		(property "Value" "choc_v1_SW_solder"
 			(at 0 9 0)
 			(layer "F.Fab")
-			(uuid "89a22a1d-e384-4f81-9058-98b2bff15772")
+			(uuid "830b615a-9a31-45de-828b-84378733d18e")
 			(effects
 				(font
 					(size 1 1)
@@ -5103,7 +5102,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "bea1662d-078c-428d-a177-0174c8a15d9c")
+			(uuid "b568b1c2-c880-4999-bf1b-697a6f7fe499")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5114,7 +5113,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "5086d843-380e-4ff3-8e39-ef618bd7ce38")
+			(uuid "8b2e759d-6031-4691-9248-bd2d05436290")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10719,7 +10718,7 @@
 		(property "Reference" "J1"
 			(at 0 2.38 0)
 			(layer "B.SilkS")
-			(uuid "e6620a30-9694-4248-8f23-1208aad6ac45")
+			(uuid "39e5bc60-38e0-4287-896b-1dec6744a066")
 			(effects
 				(font
 					(size 1 1)
@@ -10732,7 +10731,7 @@
 			(at 0.691932 -50.365476 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "bca06c6b-25bf-44eb-8edb-752b118f982c")
+			(uuid "d79d1deb-ddf7-4d54-a51a-df4ca811e892")
 			(effects
 				(font
 					(size 1 1)
@@ -10745,7 +10744,7 @@
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "cdd36b5d-0996-49e7-be0e-93c747cb432b")
+			(uuid "4b3a25d0-ec39-4e4f-89cb-e4295ad40bd8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10757,7 +10756,7 @@
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "366b9f2e-8e97-4852-85cc-ccbce727a0f0")
+			(uuid "c1831ab4-5005-421d-8f6b-7cdec7a76482")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12049,7 +12048,7 @@
 			(unlocked yes)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "ea5c6ee2-dee6-4df3-a435-06abc5c84419")
+			(uuid "7b4bd4ae-7477-4cef-9de2-032ebdb748e1")
 			(effects
 				(font
 					(size 1 1)
@@ -12063,7 +12062,7 @@
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "0bc39314-dad2-4afc-a0ca-cdb27341aebf")
+			(uuid "91a6c699-73f5-45b7-aa8c-56b5ae3b9fe2")
 			(effects
 				(font
 					(size 1 1)
@@ -12077,7 +12076,7 @@
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "eebaad87-f8a0-4570-911d-da2bb24faece")
+			(uuid "ad30c491-832f-495c-af8d-1243e37d6fb1")
 			(effects
 				(font
 					(size 1 1)
@@ -12091,7 +12090,7 @@
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "1a7f35c9-b354-4b11-a0c0-07f17b53e645")
+			(uuid "94e17fa0-ef81-47e0-aebd-91f126090e95")
 			(effects
 				(font
 					(size 1 1)
@@ -12960,8 +12959,8 @@
 		(embedded_fonts no)
 	)
 	(gr_rect
-		(start 137.88666 50.81)
-		(end 166.90666 101.68)
+		(start 137.97 50.81)
+		(end 166.71 101.68)
 		(stroke
 			(width 0.2)
 			(type default)
@@ -13001,6 +13000,16 @@
 		)
 		(layer "Dwgs.User")
 		(uuid "bcdddfea-2901-4749-9879-9374c80dc407")
+	)
+	(gr_line
+		(start 243.84 50.8)
+		(end 60.96 127)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "0b0c195e-63e1-47d2-9e16-a95e235e6f63")
 	)
 	(gr_arc
 		(start 61.1 53.98)
@@ -13261,14 +13270,6 @@
 		(layer "F.Cu")
 		(net "GNDREF")
 		(uuid "26a9807c-e7b2-444e-81fe-a36f207ff3fc")
-	)
-	(segment
-		(start 157.5 111.84)
-		(end 157.52 111.86)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "GNDREF")
-		(uuid "30bae1b8-629d-4b56-a473-1244f9d7a09a")
 	)
 	(segment
 		(start 127.385 55.555)
@@ -13627,68 +13628,60 @@
 		(uuid "bbd31e98-f760-4012-b393-e962df50a8b9")
 	)
 	(segment
-		(start 135.75666 57.190932)
-		(end 139.35666 57.190932)
+		(start 144.22 111.22)
+		(end 152.5 111.22)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_13")
-		(uuid "111401ae-bbbc-4e2d-9e84-b35972a0dcb0")
+		(uuid "3ad8cf42-cd4f-4f07-a0d1-4617d7b545f1")
 	)
 	(segment
-		(start 141.95666 59.790932)
-		(end 139.36666 57.200932)
+		(start 135.75666 57.23)
+		(end 139.36666 57.23)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_13")
-		(uuid "3a70c381-2391-4bcd-b6c8-c9293481971f")
+		(uuid "967e6b5b-47bd-460c-b57c-452573df7752")
 	)
 	(segment
-		(start 141.95666 107.500932)
-		(end 144.215728 109.76)
+		(start 139.36666 57.23)
+		(end 142 59.86334)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_13")
-		(uuid "54977e74-1b46-4c7d-8b32-8542953fd714")
+		(uuid "c3c249f7-f736-4fd4-a0e7-b58df9935f75")
 	)
 	(segment
-		(start 141.95666 107.500932)
-		(end 141.95666 59.790932)
+		(start 142 109)
+		(end 144.22 111.22)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_13")
-		(uuid "9a974dd7-9cbe-48a3-8c42-e3e58f50d330")
+		(uuid "d5b7b7d3-73c5-4046-8ad7-3b380f6a9d74")
 	)
 	(segment
-		(start 139.35666 57.190932)
-		(end 139.36666 57.200932)
+		(start 142 59.86334)
+		(end 142 109)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_13")
-		(uuid "e7cdfe14-da97-4df6-9263-15176555d4db")
+		(uuid "e7c8c37c-9b33-42aa-84e1-8c1a9487d10c")
 	)
 	(segment
-		(start 144.215728 109.76)
-		(end 152.52 109.76)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "GPIO_13")
-		(uuid "f46104d8-551f-43e6-87aa-1b319b31f18b")
-	)
-	(segment
-		(start 132.697592 109.76)
-		(end 141.31666 101.140932)
+		(start 141.31666 101.140932)
+		(end 141.31666 61.690932)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_12")
-		(uuid "1af0033e-9472-4c8b-8d75-b10a11a52195")
+		(uuid "13326cf0-d100-4b3c-96bb-5130064a5005")
 	)
 	(segment
-		(start 141.31666 61.690932)
-		(end 139.35666 59.730932)
+		(start 131.357592 111.1)
+		(end 131.457592 111)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_12")
-		(uuid "6e4849de-3cfb-419f-b031-db337b0bb429")
+		(uuid "2be65838-b208-41cc-8ca1-98e67595bc3f")
 	)
 	(segment
 		(start 136.206083 59.725932)
@@ -13699,28 +13692,36 @@
 		(uuid "7e6cbe2e-1ac1-4bef-82aa-6679828eec77")
 	)
 	(segment
+		(start 131.457592 111)
+		(end 141.31666 101.140932)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "GPIO_12")
+		(uuid "9960a60e-9630-40c3-a72b-d4f3abd843ee")
+	)
+	(segment
+		(start 141.31666 61.690932)
+		(end 139.35666 59.730932)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "GPIO_12")
+		(uuid "ab07f0a6-f8fb-4cec-985a-5d1e74e40d1c")
+	)
+	(segment
 		(start 139.35666 59.730932)
 		(end 135.75666 59.730932)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_12")
-		(uuid "93e77b5c-a4ff-44e5-9b41-7aea0f8fae1f")
+		(uuid "bf63043d-98c7-4c27-8d43-81d3e4d492c1")
 	)
 	(segment
-		(start 141.31666 101.140932)
-		(end 141.31666 61.690932)
+		(start 119.52 111.1)
+		(end 131.357592 111.1)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_12")
-		(uuid "d01314be-bf3f-4679-b3dc-6885cfb3ace7")
-	)
-	(segment
-		(start 119.52 109.76)
-		(end 132.697592 109.76)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "GPIO_12")
-		(uuid "fdd21d38-8b77-433d-9710-50d14984a0c9")
+		(uuid "e302af8e-7118-4e84-b382-a7ee2668c282")
 	)
 	(segment
 		(start 165.18666 87.710932)
@@ -13960,12 +13961,12 @@
 		(uuid "bb2a5d73-80eb-428d-a8e9-af6f0d766998")
 	)
 	(segment
-		(start 170.295728 109.76)
-		(end 142.64666 82.110932)
+		(start 139.35666 54.650932)
+		(end 135.75666 54.650932)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_14")
-		(uuid "04ee4034-fc82-4b7b-8abc-a4b638fdf3df")
+		(uuid "1a33c409-c186-40ec-844a-34204dc55d56")
 	)
 	(segment
 		(start 136.206083 54.645932)
@@ -13976,36 +13977,36 @@
 		(uuid "27cd31ac-63fc-4cb0-93d8-2514ea852d7b")
 	)
 	(segment
+		(start 185.52 110.76)
+		(end 171.40666 110.76)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "GPIO_14")
+		(uuid "2edb5d4e-e488-485d-b75b-76193df479f3")
+	)
+	(segment
 		(start 142.64666 57.940932)
 		(end 139.35666 54.650932)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_14")
-		(uuid "35d54d5b-c363-4be7-b6fa-a3a0567ff7c8")
+		(uuid "47b7321e-f4d4-4837-acd0-49156f5cfa53")
 	)
 	(segment
-		(start 142.64666 82.110932)
+		(start 171.40666 110.76)
+		(end 142.64666 82)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "GPIO_14")
+		(uuid "5382c1ce-81c2-481b-aa6a-88a0c20ebe5d")
+	)
+	(segment
+		(start 142.64666 82)
 		(end 142.64666 57.940932)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GPIO_14")
-		(uuid "44ba0888-941c-4d3b-a935-403a5346b471")
-	)
-	(segment
-		(start 185.52 109.76)
-		(end 170.295728 109.76)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "GPIO_14")
-		(uuid "5e33a20f-0f2c-40f8-bffe-97571db9455a")
-	)
-	(segment
-		(start 139.35666 54.650932)
-		(end 135.75666 54.650932)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "GPIO_14")
-		(uuid "dc84cdd7-0da8-432e-b942-da0a5b08cbb0")
+		(uuid "de0c762d-a79d-4477-950a-3c4d71e45548")
 	)
 	(segment
 		(start 123.125 52.535)
