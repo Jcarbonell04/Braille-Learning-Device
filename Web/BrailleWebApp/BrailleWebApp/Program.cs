@@ -10,16 +10,18 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 // Register CORS services
-builder.Services.AddCors();
+//builder.Services.AddCors();
 
 // Build the application
 var app = builder.Build();
 
 // Configure CORS
+
 app.UseCors(x => x
     .AllowAnyMethod()
     .AllowAnyHeader()
     .SetIsOriginAllowed(origin => true));
+
 
 // Serve index.html when visiting "/"
 app.UseDefaultFiles();
@@ -50,10 +52,8 @@ app.MapGet("/test-db", async () =>
     }
     catch (NpgsqlException)
     {
-        // Avoid exposing database details to users
-        return Results.Problem(
-            "Could not connect to the database.",
-            statusCode: 500);
+        
+        return Results.Problem("Could not connect to the database.",statusCode: 500);
     }
 });
 
