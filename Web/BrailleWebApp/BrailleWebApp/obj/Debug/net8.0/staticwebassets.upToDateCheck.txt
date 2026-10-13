@@ -1,3 +1,3 @@
+wwwroot\code.js
 wwwroot\index.html
 wwwroot\style.css
-wwwroot\code.js
