@@ -3819,7 +3819,7 @@
 		)
 		(uuid "0a034865-9d94-4ef1-b818-62a7a2b180ad")
 	)
-	(text "Min Capacity for R_PROG = 5.2kΩ is 461.4mA\nRequires 3.7V 500 - 600mAh LiPo battery"
+	(text "Min Capacity for R_PROG = 5.2kΩ:\nI_BAT = 1100/5.2kΩ = 211mA\nIdeal Capacity = 211mA x 5 = 1055mAh\nRequires 3.7V Nominal 800 - 1200mAh LiPo battery\nV_FLOAT = 4.7V"
 		(exclude_from_sim no)
 		(at 116.586 168.91 0)
 		(effects
@@ -3898,6 +3898,16 @@
 			)
 		)
 		(uuid "f9c5f409-d35f-4b41-bfaa-59acf3c35cad")
+	)
+	(text "switch does nothing when plugged in,\nonly useful when unplugged"
+		(exclude_from_sim no)
+		(at 125.73 146.812 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "fc08a240-ad34-4d1e-b44a-b5170faadb43")
 	)
 	(junction
 		(at 170.18 39.37)
@@ -9038,10 +9048,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
-		(fields_autoplaced yes)
 		(uuid "68e22291-2c65-4137-b88f-f0df7ed84550")
 		(property "Reference" "S1"
-			(at 124.46 146.05 0)
+			(at 113.284 159.004 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9051,7 +9060,7 @@
 			)
 		)
 		(property "Value" "SLW-864574-5A-RA-N-D"
-			(at 124.46 148.59 0)
+			(at 124.968 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
