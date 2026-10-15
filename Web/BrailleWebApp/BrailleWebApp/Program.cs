@@ -3,14 +3,18 @@
 // Project: Braille Learning Web App
 
 using Npgsql;
+using BrailleWebApp.Data;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Register controllers
 builder.Services.AddControllers();
 
+builder.Services.AddScoped<DatabaseService>();
+
 // Register CORS services
-//builder.Services.AddCors();
+builder.Services.AddCors();
 
 // Build the application
 var app = builder.Build();
@@ -56,6 +60,27 @@ app.MapGet("/test-db", async () =>
         return Results.Problem("Could not connect to the database.",statusCode: 500);
     }
 });
+
+// Get users from Supabase
+
+app.MapGet("/users", async (DatabaseService db) =>
+{
+    try
+    {
+        var users = await db.GetUsersAsync();
+        return Results.Ok(users);
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"ERROR IN /users: {ex}");
+
+        return Results.Problem(
+            detail: ex.ToString(),
+            statusCode: 500);
+    }
+});
+
+
 
 // Run the application
 app.Run();
