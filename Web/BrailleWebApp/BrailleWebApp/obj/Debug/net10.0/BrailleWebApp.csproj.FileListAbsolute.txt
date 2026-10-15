@@ -22,8 +22,6 @@ C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebA
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\scopedcss\bundle\BrailleWebApp.styles.css
-C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\vs3drak6tx-{0}-v884a344nw-v884a344nw.gz
-C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\wk53bnctks-{0}-j28k2go5nt-j28k2go5nt.gz
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\m6syrev6ke-{0}-5ipweew5fc-5ipweew5fc.gz
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\staticwebassets.build.json
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\staticwebassets.build.json.cache
@@ -37,3 +35,5 @@ C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebA
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\BrailleWebApp.pdb
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\BrailleWebApp.genruntimeconfig.cache
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\ref\BrailleWebApp.dll
+C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\wk53bnctks-{0}-m6qolq5qrt-m6qolq5qrt.gz
+C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\vs3drak6tx-{0}-oy6x2brkms-oy6x2brkms.gz

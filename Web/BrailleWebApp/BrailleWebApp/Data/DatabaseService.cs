@@ -25,6 +25,7 @@ namespace BrailleWebApp.Data
             return true;
         }
 
+
         public async Task<List<string>> GetUsersAsync()
         {
             var users = new List<string>();
@@ -35,7 +36,7 @@ namespace BrailleWebApp.Data
             await connection.OpenAsync();
 
             const string sql =
-                """SELECT "UserName" FROM public."Users" ORDER BY "UserName" """;
+                """SELECT "UserName" FROM public."User" ORDER BY "UserName" """;
 
             await using var command =
                 new NpgsqlCommand(sql, connection);
@@ -50,6 +51,7 @@ namespace BrailleWebApp.Data
 
             return users;
         }
+
         public async Task AddTestUserAsync()
         {
             await using var connection =
