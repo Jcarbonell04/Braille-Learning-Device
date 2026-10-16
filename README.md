@@ -3,113 +3,107 @@ The typical cost of a refreshable braille display and keyboard can easily be $1,
 
 ## Schedule
 
-### Week 1:
+### Week 1
 - [x] Course Introduction
 - [x] Complete Project Inception exercise
 
-### Week 2:
+### Week 2
+- [X] Submit Project Proposal
+- [X] Present Project Proposal
+- [x] Research Braille keyboard layouts and refreshable Braille display designs
+- [x] Research system requirements and hardware architecture
+- [x] Select ESP32-S3 as the microcontroller platform
 
-- [ ] Submit Project Proposal
-- [ ] Present Project Proposal
-- [ ] Research Braille keyboard layouts and refreshable Braille display designs
-- [ ] Finalize system requirements and hardware architecture
-- [ ] Procure proof-of-life components
-
-### Week 3:
-
-- [ ] Design Braille keyboard circuit
+### Week 3
+- [x] Design Braille keyboard circuit in KiCad
 - [ ] Design refreshable Braille cell circuit
-- [ ] Select and order buttons, switches, haptic/tactile components, and other hardware
-- [ ] Select and order components for the refreshable Braille cell
+- [x] Select Keyboard Switches
+- [x] Research and select components for the keyboard PCB
+- [ ] Finalize component selection for the refreshable Braille cell
 
-### Week 4:
-
+### Week 4
 - [ ] Submit Verification Test
-- [ ] Set up ESP32-S3 development environment
+- [X] Set up ESP32-S3 development environment
 - [ ] Assemble proof-of-life components
 - [ ] Implement Braille keyboard button input scanning
 - [ ] Implement Braille dot mapping
 - [ ] Convert Braille key combinations into characters
 
-### Week 5:
-
-- [ ] Implement communication with the Braille cell
+### Week 5
+- [ ] Implement communication between the ESP32-S3 and the Braille cell
 - [ ] Display Braille characters on the refreshable cell
-- [ ] Test individual Braille cell positions and character patterns
+- [ ] Test individual Braille dot positions and character patterns
 - [ ] Submit Verification Test
 
-### Week 6:
-
+### Week 6
+- [x] Complete initial keyboard PCB design in KiCad
+- [x] Research PCB manufacturing options and prepare JLCPCB fabrication files
+- [x] Create a separate KiCad file for the faceplate design
+- [x] Select Wi-Fi with an HTTP/REST API as the planned device-to-web-app communication method
+- [x] Select the TP4056-42-ESOP8 charging IC for the battery charging circuit
+- [ ] Finalize faceplate dimensions and keycap clearances
+- [ ] Finalize battery selection, connector compatibility, and polarity
+- [ ] Review and finalize PCB design before manufacturing
 - [ ] Assemble keyboard hardware prototype
 - [ ] Test keyboard input hardware
-- [ ] Test refreshable Braille cell hardware
-- [ ] Debug hardware and firmware communication
-- [ ] Add USB/Bluetooth/Wi-Fi communication
-- [ ] Account for Fall Break
+- [ ] Assemble and test proof-of-life components
+- [ ] Begin hardware and firmware integration
 
-### Week 7:
-
+### Week 7
 - [ ] Send typed Braille characters to the web application
 - [ ] Receive text from the web application
 - [ ] Update the Braille cell from received text
-- [ ] Test bidirectional communication between device and computer
+- [ ] Test bidirectional communication between the device and computer
 
-### Week 8:
-
+### Week 8
 - [ ] Test and debug features added in Week 7
 - [ ] Begin web application development
 - [ ] Develop web application layout and navigation
 
-### Week 9:
-
+### Week 9
 - [ ] Submit Progress Report
 - [ ] Develop web application user interface
 - [ ] Add typing practice interface
 - [ ] Track typed Braille characters
-- [ ] Detect incorrect and correct characters
+- [ ] Detect correct and incorrect characters
 
-### Week 10: 
-
+### Week 10
 - [ ] Add Braille typing exercises
 - [ ] Generate and display words or sentences for practice
-- [ ] Provide typing accuracy and progress information
+- [ ] Calculate and display typing accuracy and progress
+- [ ] Implement WPM tracking
 - [ ] Connect web application to the Braille device
 
-### Week 11:
-
+### Week 11
 - [ ] Receive Braille keyboard input in the web application
 - [ ] Send text to the Braille display
 - [ ] Display incoming text on the Braille cell
 
-### Week 12:
-
-- [ ] Add web application user commands/settings
+### Week 12
+- [ ] Add web application user commands and settings
 - [ ] Add device navigation using Braille keyboard controls
-- [ ] Move forward/backward through text
-- [ ] Clear/reset the Braille display
-- [ ] Test complete typing-practice workflow
+- [ ] Move forward and backward through text
+- [ ] Clear or reset the Braille display
+- [ ] Test the complete typing-practice workflow
 
-### Week 13:
-
-- [ ] Improve accessibility and usability of web application
-- [ ] Add device/app error handling
+### Week 13
+- [ ] Improve accessibility and usability of the web application
+- [ ] Add device and application error handling
 - [ ] Add communication error handling and reconnection
-- [ ] Finalize enclosure/PCB hardware design
+- [ ] Finalize enclosure and PCB designs
 - [ ] Assemble final prototype
 
-### Week 14:
-
+### Week 14
 - [ ] Test complete system integration
-- [ ] Test Braille keyboard → ESP32 → web application
-- [ ] Test web application → ESP32 → Braille cell
+- [ ] Test Braille keyboard → ESP32-S3 → web application
+- [ ] Test web application → ESP32-S3 → Braille cell
 - [ ] Perform usability and accessibility testing
 - [ ] Prototype grading
 
-### Week 15:
-
+### Week 15
 - [ ] Submit Final Technical Report
 - [ ] Rehearse final presentation
-- [ ] Final presentation
-- [ ] Project demonstration
+- [ ] Deliver final presentation
+- [ ] Demonstrate the completed project
 
-Target completion: Dec 16 2026
+**Target completion:** December 16, 2026
