@@ -8471,7 +8471,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3cba729a-29de-4b97-a5a8-dc083528509c")
-		(property "Reference" "U3"
+		(property "Reference" "U2"
 			(at 73.406 156.718 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8556,7 +8556,7 @@
 		(instances
 			(project "Braille_Keyboard_Inputs"
 				(path "/4bab8f1b-7314-4046-bcc7-a3a5934542ce"
-					(reference "U3")
+					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -8650,7 +8650,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "49db6faf-cd85-40ad-822b-4e687ec3effd")
 		(property "Reference" "J3"
 			(at 94.996 143.51 90)
@@ -8674,7 +8674,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_EH_S2B-EH_1x02_P2.50mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal"
 			(at 97.79 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -10585,7 +10585,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ab8ee935-d8b7-48eb-92f0-bd353e670b1f")
-		(property "Reference" "U4"
+		(property "Reference" "U3"
 			(at 156.21 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10650,7 +10650,7 @@
 		(instances
 			(project "Braille_Keyboard_Inputs"
 				(path "/4bab8f1b-7314-4046-bcc7-a3a5934542ce"
-					(reference "U4")
+					(reference "U3")
 					(unit 1)
 				)
 			)
@@ -11463,7 +11463,7 @@
 		(in_pos_files yes)
 		(dnp yes)
 		(uuid "d7c1151a-3d79-4c52-87cf-3b9a788a9993")
-		(property "Reference" "U2"
+		(property "Reference" "U1"
 			(at 59.69 84.074 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11639,7 +11639,7 @@
 		(instances
 			(project "Braille_Keyboard_Inputs"
 				(path "/4bab8f1b-7314-4046-bcc7-a3a5934542ce"
-					(reference "U2")
+					(reference "U1")
 					(unit 1)
 				)
 			)
