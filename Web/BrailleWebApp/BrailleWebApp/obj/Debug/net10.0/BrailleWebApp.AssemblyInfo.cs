@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BrailleWebApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+263d88d18eeecc9721a3f06986c990c934f53715")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6208a7f979c1e1d1dca4016b4785b3f0353b7564")]
 [assembly: System.Reflection.AssemblyProductAttribute("BrailleWebApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BrailleWebApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

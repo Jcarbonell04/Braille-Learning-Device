@@ -15,10 +15,8 @@ function login()
 function register()
 {
     console.log('register button hass been clicked');
-    // email regax to test for valid emails before sending to sever
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
-
-  
+   // email regax to test for valid emails before sending to sever
+   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
 
     let userName = $('#Username').val();
     let firstName = $('#FirstName').val();
@@ -27,10 +25,10 @@ function register()
     let email = $('#Email').val();
     let password = $('#password').val();
 
-    if (userName === "")
+    if (userName === "" || userName.length > 7 )
     {
         $('#Username').focus()
-        console.log("username can't be empty")
+        console.log("Username must be at least 7 characters")
     }
 
     if (firstName === "")
@@ -49,10 +47,19 @@ function register()
         $('#DOB').focus()
         console.log("Date of birth can't be empty")
     }
+
+    /*
     if (email === "")
     {
         $('#Email').focus()
         console.log("email can't be empty")
+    }
+    */
+
+    if (!emailRegex.test(email))
+    {
+        $('#Email').focus()
+        console.log("Invalid email! Enter an email that includes '@' and '.'");
     }
 
     if (password === "")
