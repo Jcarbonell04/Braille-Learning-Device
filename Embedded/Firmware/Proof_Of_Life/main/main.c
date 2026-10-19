@@ -3,7 +3,7 @@
 #include "freertos/task.h"
 #include "driver/gpio.h"
 
-#define DEBOUNCE_TIME_MS 30
+#define DEBOUNCE_TIME_MS 100
 
 #define RED_BUTTON GPIO_NUM_4
 #define YELLOW_BUTTON GPIO_NUM_5
@@ -79,19 +79,19 @@ void app_main(void)
                     break;
 
                 case 3:
-                    printf("Orange (Red + Yellow)\n");
+                    printf("Orange\n");
                     break;
 
                 case 5:
-                    printf("Magenta (Red + Blue)\n");
+                    printf("Purple\n");
                     break;
 
                 case 6:
-                    printf("Green (Yellow + Blue)\n");
+                    printf("Green\n");
                     break;
 
                 case 7:
-                    printf("White (Red + Yellow + Blue)\n");
+                    printf("White\n");
                     break;
             }
         }
