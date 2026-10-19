@@ -2,31 +2,34 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "driver/gpio.h"
-#include "esp_log.h"
 
-#define GPIOLEDINT GPIO_NUM_2
-#define GPIOLEDEXT GPIO_NUM_3
+#define DEBOUNCE_TIME_MS 30
 
+#define RED_BUTTON GPIO_NUM_4
+#define YELLOW_BUTTON GPIO_NUM_5
+#define BLUE_BUTTON GPIO_NUM_6
 void app_main(void)
 {
-   gpio_reset_pin(GPIOLEDINT);
-   gpio_set_direction(GPIOLEDINT, GPIO_MODE_OUTPUT);
+    gpio_num_t buttons[] = {
+        GPIO_NUM_4,
+        GPIO_NUM_5,
+        GPIO_NUM_6
+    };
 
-   gpio_reset_pin(GPIOLEDEXT);
-   gpio_set_direction(GPIOLEDEXT, GPIO_MODE_OUTPUT);
+    for (int i = 0; i < 3; i++)
+    {
+        gpio_reset_pin(buttons[i]);
+        gpio_set_direction(buttons[i], GPIO_MODE_INPUT);
+        gpio_set_pull_mode(buttons[i], GPIO_PULLUP_ONLY);
+    }
 
-   //ESP_LoGI("app_main", "GPIO Pins Confirgured");
+    while (1)
+    {
+        printf("GPIO4=%d | GPIO5=%d | GPIO6=%d\n",
+               gpio_get_level(GPIO_NUM_4),
+               gpio_get_level(GPIO_NUM_5),
+               gpio_get_level(GPIO_NUM_6));
 
-   for(;;)
-   {
-     vTaskDelay(pdMS_TO_TICKS(500));
-     gpio_set_level(GPIOLEDINT, 1);
-     //ESP_LoGI("app_main", "User Led On");
-
-     vTaskDelay(pdMS_TO_TICKS(500));
-     gpio_set_level(GPIOLEDINT, 0);
-     //ESP_LoGI("app_main", "User Led off");
-     gpio_set_level(GPIOLEDINT, 1);
-   }
-
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
 }
