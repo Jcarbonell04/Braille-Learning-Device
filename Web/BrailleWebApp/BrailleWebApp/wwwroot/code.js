@@ -1,3 +1,4 @@
+let baseUrl = "https://localhost:7088";
 $(() =>
 {
     console.log('on page load')
@@ -25,47 +26,52 @@ function register()
     let email = $('#Email').val();
     let password = $('#password').val();
 
-    if (userName === "" || userName.length > 7 )
-    {
-        $('#Username').focus()
-        console.log("Username must be at least 7 characters")
-    }
-
-    if (firstName === "")
+    if (firstName.trim() === "")
     {
         $('#FirstName').focus()
         console.log("first name can't be empty")
+        return
     }
 
-    if (lastName === "")
+    if (lastName.trim() === "")
     {
         $('#LastName').focus()
         console.log("last name can't be empty")
+        return
     }
     if (!DOB)
     {
         $('#DOB').focus()
         console.log("Date of birth can't be empty")
+        return
     }
 
-    /*
-    if (email === "")
-    {
-        $('#Email').focus()
-        console.log("email can't be empty")
-    }
-    */
+    
 
-    if (!emailRegex.test(email))
+    let emailError = validateEmail(email)
+    if (emailError !== null)
     {
         $('#Email').focus()
         console.log("Invalid email! Enter an email that includes '@' and '.'");
+        return
     }
 
-    if (password === "")
+    let usernameError = validateUsername(userName);
+
+    if (usernameError !== null)
     {
-        $('#password').focus()
-        console.log("password can't be empty")
+        $('#Username').focus();
+        console.log(usernameError);
+        return;
+    }
+
+    let passwordError = checkPasswordStrength(password);
+
+    if (passwordError !== null)
+    {
+        $('#password').focus();
+        console.log(passwordError);
+        return;
     }
 
     let data =
@@ -79,12 +85,30 @@ function register()
 
     }
 
-
-
-
+    MakeAjaxCall(baseUrl + "/register", "POST", data, "JSON", RegisterionSucess, errorHandler);
    
 }
 
+
+function RegisterionSucess(serverdata, serverStatus)
+{
+    console.log(serverdata);
+    console.log(serverStatus);
+}
+
+
+/*************************************************
+ * Function: errorHandler()
+ * Purpose : Handles AJAX errors
+ * Inputs  : ajaxStatus, errorThrown
+ * Outputs : Logs error to console
+ *************************************************/
+function errorHandler(ajaxStatus, errorThrown)
+{
+    //console.error("AJAX Error:", ajaxStatus, errorThrown);
+    console.log(ajaxStatus);
+    console.log(errorThrown);
+}
 
 /*******************************************
  * Function: checkPasswordStrength
@@ -117,7 +141,8 @@ function checkPasswordStrength(password)
     if (!hasLowercase)
         return "Password must contain at least one lowercase letter.";
 
-    return "Password is valid!";
+    // No validation errors
+    return null;
 }
 
 /*******************************************
@@ -148,10 +173,32 @@ function validateUsername(username)
     if (username.endsWith('.') || username.endsWith('_')) 
     return "Username cannot end with a dot or underscore.";
     
-
-    return "Valid username.";
+    // No validation errors
+    return null;
 }
 
+function validateEmail(email)
+{
+    // Check if the email is empty
+    if (!email || email.trim() === "")
+    {
+        return "Email is required.";
+    }
+
+    // Remove whitespace from the beginning and end
+    email = email.trim();
+
+    // Check the basic email format
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!pattern.test(email))
+    {
+        return "Please enter a valid email address.";
+    }
+
+    // No validation errors
+    return null;
+}
 
 /*******************************************
  * Function: MakeAjaxCall
@@ -165,19 +212,33 @@ function validateUsername(username)
  *    errorHandler - Callback function on error
  * Output  : None
  *******************************************/
-function MakeAjaxCall(serverURL, reqMethod, clientData, severRepnseType,  success, errorHandler) 
-{
-  console.log("Inside MakeAjax Call function");
 
-  // Create an object for AJAX options
-  let ajaxOptions = {};
-  ajaxOptions['url'] = serverURL;  // Set the server URL
-  ajaxOptions['type'] = reqMethod;  // Set the request method (e.g., POST)
-  ajaxOptions['data'] = clientData;  // Set the data to send with the request
-  ajaxOptions['dataType'] = severRepnseType;  // Set expected response data type (JSON)
-  ajaxOptions['success'] =  success;  // Define the success callback function
-  ajaxOptions['error'] = errorHandler;  // Define the error callback function
+function MakeAjaxCall(serverURL, reqMethod, clientData, severRepnseType, success, errorHandler) {
+    console.log("Inside MakeAjaxCall function");
 
-  // Perform the AJAX request
-  $.ajax(ajaxOptions);
+    // Create an object for AJAX options
+    let ajaxOptions = {};
+
+    ajaxOptions['url'] = serverURL;
+
+    // Set the HTTP method (e.g., POST)
+    ajaxOptions['type'] = reqMethod;
+
+    // Tell the server that the request body contains JSON
+    ajaxOptions['contentType'] = "application/json; charset=utf-8";
+
+    // Convert the JavaScript object into a JSON string
+    ajaxOptions['data'] = JSON.stringify(clientData);
+
+    // Specify the expected response format
+    ajaxOptions['dataType'] = severRepnseType;
+
+    // Set the success callback
+    ajaxOptions['success'] = success;
+
+    // Set the error callback
+    ajaxOptions['error'] = errorHandler;
+
+    // Perform the AJAX request
+    $.ajax(ajaxOptions);
 }
