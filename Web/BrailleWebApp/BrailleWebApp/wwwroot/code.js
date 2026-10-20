@@ -1,6 +1,5 @@
 let baseUrl = "https://localhost:7088";
-$(() =>
-{
+$(() => {
     console.log('on page load')
 
     $('#Loginbttn').on('click', login)
@@ -8,16 +7,14 @@ $(() =>
 
 });
 
-function login()
-{
+function login() {
     console.log('log in button has been preesed');
 }
 
-function register()
-{
+function register() {
     console.log('register button hass been clicked');
-   // email regax to test for valid emails before sending to sever
-   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+    // email regax to test for valid emails before sending to sever
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     let userName = $('#Username').val();
     let firstName = $('#FirstName').val();
@@ -25,6 +22,19 @@ function register()
     let DOB = $('#DOB').val();
     let email = $('#Email').val();
     let password = $('#password').val();
+
+    console.log(DOB);
+
+    /*
+    let usernameError = validateUsername(userName);
+
+    if (usernameError !== null)
+    {
+        $('#Username').focus();
+        console.log(usernameError);
+        return;
+    }
+
 
     if (firstName.trim() === "")
     {
@@ -56,15 +66,6 @@ function register()
         return
     }
 
-    let usernameError = validateUsername(userName);
-
-    if (usernameError !== null)
-    {
-        $('#Username').focus();
-        console.log(usernameError);
-        return;
-    }
-
     let passwordError = checkPasswordStrength(password);
 
     if (passwordError !== null)
@@ -73,25 +74,25 @@ function register()
         console.log(passwordError);
         return;
     }
+    */
 
     let data =
     {
         UserName: userName,
         FirstName: firstName,
         LastName: lastName,
-        DOB: DOB,
+        DOB: DOB || null,
         Email: email,
-        Password: password  
+        Password: password
 
     }
 
     MakeAjaxCall(baseUrl + "/register", "POST", data, "JSON", RegisterionSucess, errorHandler);
-   
+
 }
 
 
-function RegisterionSucess(serverdata, serverStatus)
-{
+function RegisterionSucess(serverdata, serverStatus) {
     console.log(serverdata);
     console.log(serverStatus);
 }
@@ -103,11 +104,47 @@ function RegisterionSucess(serverdata, serverStatus)
  * Inputs  : ajaxStatus, errorThrown
  * Outputs : Logs error to console
  *************************************************/
+/*
 function errorHandler(ajaxStatus, errorThrown)
 {
     //console.error("AJAX Error:", ajaxStatus, errorThrown);
     console.log(ajaxStatus);
-    console.log(errorThrown);
+    console.log(errorThrown.Message);
+}
+
+
+function errorHandler(ajaxStatus, errorThrown)
+{
+    console.log("HTTP Status:", ajaxStatus.status);
+    console.log("Error:", errorThrown);
+
+    // Read the error message returned by the C# API.
+    if (ajaxStatus.responseJSON && ajaxStatus.responseJSON.message)
+    console.log("Validation Error:",ajaxStatus.responseJSON.message);
+    
+    else
+    console.log("Response:", ajaxStatus.responseText);
+    
+}
+*/
+
+
+function errorHandler(jqXHR, textStatus, errorThrown) {
+    console.log("Inside err");
+    console.log("HTTP Status:", jqXHR.status);
+    console.log("Text Status:", textStatus);
+    console.log("Error Thrown:", errorThrown);
+    console.log("Response Text:", jqXHR.responseText);
+
+
+    // Check whether the server returned a JSON response.
+    if (jqXHR.responseJSON && jqXHR.responseJSON.message)
+
+        console.log("Error:", jqXHR.responseJSON.message);
+
+    else
+        console.error("AJAX error:", textStatus, errorThrown);
+
 }
 
 /*******************************************
@@ -116,10 +153,8 @@ function errorHandler(ajaxStatus, errorThrown)
  * Inputs  : password string 
  * Output  : 
  *******************************************/
-function checkPasswordStrength(password)
-{
-    if (password.length < 8)
-    {
+function checkPasswordStrength(password) {
+    if (password.length < 8) {
         return "Password must be at least 8 characters long.";
     }
 
@@ -127,8 +162,7 @@ function checkPasswordStrength(password)
     let hasUppercase = false;
     let hasLowercase = false;
 
-    for (let char of password)
-    {
+    for (let char of password) {
         if (char >= '0' && char <= '9') hasDigit = true;
         else if (char === char.toUpperCase() && char !== char.toLowerCase()) hasUppercase = true;
         else if (char === char.toLowerCase() && char !== char.toUpperCase()) hasLowercase = true;
@@ -151,37 +185,34 @@ function checkPasswordStrength(password)
  * Inputs  : 
  * Output  : 
  *******************************************/
-function validateUsername(username)
-{
-    if (username.length < 3)
-     return "Username is too short.";
-   
-    if (username.length > 16) 
-     return "Username is too long.";
-    
+function validateUsername(username) {
+    if (username.length < 7)
+        return "Username must be at least 7 characters long.";
+
+    if (username.length > 16)
+        return "Username is too long.";
+
 
     // Regex to check valid characters: letters, numbers, dots, underscores
     const pattern = /^[a-zA-Z0-9._]+$/;
     if (!pattern.test(username))
-    return "Username contains invalid characters. Only letters, numbers, dots, and underscores are allowed.";
-    
+        return "Username contains invalid characters. Only letters, numbers, dots, and underscores are allowed.";
+
 
     // Check that it doesn't start or end with a dot or underscore
-    if (username.startsWith('.') || username.startsWith('_')) 
-    return "Username cannot start with a dot or underscore.";
-    
-    if (username.endsWith('.') || username.endsWith('_')) 
-    return "Username cannot end with a dot or underscore.";
-    
+    if (username.startsWith('.') || username.startsWith('_'))
+        return "Username cannot start with a dot or underscore.";
+
+    if (username.endsWith('.') || username.endsWith('_'))
+        return "Username cannot end with a dot or underscore.";
+
     // No validation errors
     return null;
 }
 
-function validateEmail(email)
-{
+function validateEmail(email) {
     // Check if the email is empty
-    if (!email || email.trim() === "")
-    {
+    if (!email || email.trim() === "") {
         return "Email is required.";
     }
 
@@ -191,8 +222,7 @@ function validateEmail(email)
     // Check the basic email format
     const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!pattern.test(email))
-    {
+    if (!pattern.test(email)) {
         return "Please enter a valid email address.";
     }
 

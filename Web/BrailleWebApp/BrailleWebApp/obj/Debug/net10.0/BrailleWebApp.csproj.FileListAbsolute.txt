@@ -36,4 +36,4 @@ C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebA
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\BrailleWebApp.genruntimeconfig.cache
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\ref\BrailleWebApp.dll
 C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\wk53bnctks-{0}-ldowz05j04-ldowz05j04.gz
-C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\vs3drak6tx-{0}-mdhdjrgiar-mdhdjrgiar.gz
+C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\vs3drak6tx-{0}-630iww67ot-630iww67ot.gz

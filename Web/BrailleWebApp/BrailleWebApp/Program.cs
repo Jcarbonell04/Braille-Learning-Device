@@ -2,6 +2,7 @@
 // Name: Samuel Aklamanu
 // Project: Braille Learning Web App
 
+using BrailleWebApp;
 using BrailleWebApp.Data;
 using Microsoft.Win32;
 using Npgsql;
@@ -87,55 +88,91 @@ app.MapGet("/users", async (DatabaseService db) =>
 
 app.MapPost("/register", (RegistrationData rd) =>
 {
+
+    
     Console.WriteLine("Inside registration");
 
+    
+
+
+    // Check that required text fields are provided.
+    if (string.IsNullOrWhiteSpace(rd.UserName))
+        return Results.BadRequest(new { message = "Username can't be empty." });
+
+    if (string.IsNullOrWhiteSpace(rd.FirstName))
+        return Results.BadRequest(new { message = "First name can't be empty." });
+
+    if (string.IsNullOrWhiteSpace(rd.LastName))
+        return Results.BadRequest(new { message = "Last name can't be empty." });
+
+    if (string.IsNullOrWhiteSpace(rd.Email))
+        return Results.BadRequest(new { message = "Email can't be empty." });
+
+    if (string.IsNullOrWhiteSpace(rd.Password))
+        return Results.BadRequest(new { message = "Password can't be empty." });
+
+    // Trim whitespace from text fields.
     string userName = rd.UserName.Trim();
     string firstName = rd.FirstName.Trim();
     string lastName = rd.LastName.Trim();
     string email = rd.Email.Trim();
-    DateOnly Dob = rd.DOB;
     string password = rd.Password;
 
+  
 
-    if (string.IsNullOrWhiteSpace(firstName))
-        return Results.BadRequest(new { message = "FirstName can't be empty." });
-
-
-    if (string.IsNullOrWhiteSpace(lastName))
-        return Results.BadRequest(new { message = "LastName can't be empty." });
-
-   
-
-
+    // Validate the password.
     string? passwordError = ValidatePassword(password);
 
     if (passwordError != null)
-    {
         return Results.BadRequest(new { message = passwordError });
-    }
-  
 
+    // Validate the username.
     string? usernameError = ValidateUsername(userName);
 
-    // Reject the request if validation fails
     if (usernameError != null)
+        return Results.BadRequest(new { message = usernameError });
+
+    // Validate the email.
+    string? emailError = ValidateEmail(email);
+
+    if (emailError != null)
+        return Results.BadRequest(new { message = emailError });
+
+    if (rd.DOB == null)
     {
         return Results.BadRequest(new
         {
-            message = usernameError
+            message = "Date of birth is required."
         });
     }
 
-    string? emailError = ValidateEmail(email);
-    if (emailError != null)
+    // Get the non-nullable DateOnly value.
+    DateOnly dob = rd.DOB.Value;
+
+    // Ensure the date of birth is in the past.
+    if (dob >= DateOnly.FromDateTime(DateTime.Today))
     {
-        return Results.BadRequest(new { message = emailError });
+        return Results.BadRequest(new
+        {
+            message = "Date of birth must be in the past."
+        });
     }
 
 
-    return Results.Ok(new{ Message = "Input validated successfully."});
 
+
+    // Hash the password before storing it in the database.
+    string passwordHash = PasswordHasher.HashPassword(password);
+
+    // TODO: Save the validated registration data to your database.
+    // Store passwordHash, never the original password.
+
+    return Results.Ok(new
+    {
+        message = "Input validated successfully."
+    });
 });
+
 
 // Run the application
 app.Run();
@@ -189,16 +226,11 @@ static string? ValidatePassword(string? password)
     }
 
     // Check minimum length
-    if (password.Length < 12)
+    if (password.Length < 8)
     {
-        return "Password must be at least 12 characters long.";
+        return "Password must be at least 8 characters long.";
     }
 
-    // Check maximum length
-    if (password.Length > 14)
-    {
-        return "Password cannot exceed 14 characters.";
-    }
 
     // Require at least one uppercase letter
     if (!Regex.IsMatch(password, "[A-Z]"))
@@ -254,4 +286,5 @@ static string? ValidateEmail(string? email)
 
 
 
-record class RegistrationData(string UserName, string FirstName, string LastName, DateOnly DOB, string Email, string Password);
+record class RegistrationData(string UserName, string FirstName, string LastName, DateOnly? DOB, string Email, string Password);
+
