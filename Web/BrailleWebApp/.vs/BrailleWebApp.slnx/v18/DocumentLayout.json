@@ -42,8 +42,7 @@
               "RelativeToolTip": "BrailleWebApp\\PasswordHasher.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-20T12:29:18.969Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-20T12:29:18.969Z"
             },
             {
               "$type": "Document",
@@ -53,7 +52,7 @@
               "RelativeDocumentMoniker": "BrailleWebApp\\wwwroot\\code.js",
               "ToolTip": "C:\\Users\\aseye\\OneDrive\\Desktop\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\wwwroot\\code.js",
               "RelativeToolTip": "BrailleWebApp\\wwwroot\\code.js",
-              "ViewState": "AgIAADsAAAAAAAAAAAAAAFMAAAAYAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFMAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-10-09T16:57:15.872Z",
               "EditorCaption": ""
@@ -68,8 +67,7 @@
               "RelativeToolTip": "BrailleWebApp\\Program.cs",
               "ViewState": "AgIAAN0AAAAAAAAAAAAIwOgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-19T16:37:02.973Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-19T16:37:02.973Z"
             },
             {
               "$type": "Document",
@@ -81,8 +79,7 @@
               "RelativeToolTip": "BrailleWebApp\\Model\\User.cs",
               "ViewState": "AgIAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-14T17:50:45.524Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-14T17:50:45.524Z"
             },
             {
               "$type": "Document",
@@ -94,8 +91,7 @@
               "RelativeToolTip": "BrailleWebApp\\wwwroot\\index.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAABEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-10-09T16:28:22.443Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-09T16:28:22.443Z"
             }
           ]
         }
