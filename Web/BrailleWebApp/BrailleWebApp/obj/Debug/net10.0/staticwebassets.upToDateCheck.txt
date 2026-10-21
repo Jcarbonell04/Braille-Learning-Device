@@ -1,6 +1,6 @@
-wwwroot\style.css
-wwwroot\index.html
 wwwroot\code.js
-C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\code.js
-C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\style.css
-C:\Users\aseye\OneDrive\Desktop\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\index.html
+wwwroot\index.html
+wwwroot\style.css
+C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\index.html
+C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\style.css
+C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\code.js

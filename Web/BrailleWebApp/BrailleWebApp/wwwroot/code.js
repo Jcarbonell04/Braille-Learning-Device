@@ -7,11 +7,13 @@ $(() => {
 
 });
 
-function login() {
+function login()
+{
     console.log('log in button has been preesed');
 }
 
-function register() {
+function register()
+{
     console.log('register button hass been clicked');
     // email regax to test for valid emails before sending to sever
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -22,10 +24,6 @@ function register() {
     let DOB = $('#DOB').val();
     let email = $('#Email').val();
     let password = $('#password').val();
-
-    console.log(DOB);
-
-    /*
     let usernameError = validateUsername(userName);
 
     if (usernameError !== null)
@@ -56,6 +54,28 @@ function register() {
         return
     }
 
+    // Calculate the user's age.
+    const birthDate = new Date(DOB + "T00:00:00");
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    const birthdayNotOccurred = today.getMonth() < birthDate.getMonth() ||
+        (today.getMonth() === birthDate.getMonth() &&
+        today.getDate() < birthDate.getDate());
+
+    if (birthdayNotOccurred)
+    {
+        age--;
+    }
+
+    // Reject future dates.
+    if (Number.isNaN(birthDate.getTime()) || age < 0) {
+        $('#DOB').focus();
+        console.log("Enter a valid date of birth in the past");
+        return;
+    }
+
     
 
     let emailError = validateEmail(email)
@@ -74,7 +94,26 @@ function register() {
         console.log(passwordError);
         return;
     }
-    */
+
+    if (age < 18)
+    {
+        // Pass registration details to the parent information page.
+        // Avoid putting the password in browser storage.
+        // sessionStorage.setItem(
+        //     "registrationData",
+        //     JSON.stringify({
+        //         UserName: userName,
+        //         FirstName: firstName,
+        //         LastName: lastName,
+        //         DOB: DOB,
+        //         Email: email
+        //     })
+        // );
+        // Keep the password in memory only for this page transition.
+        // Prefer a server-side registration session for production.
+        window.location.href = "parent-registration.html";
+        return;
+    }
 
     let data =
     {
@@ -92,7 +131,8 @@ function register() {
 }
 
 
-function RegisterionSucess(serverdata, serverStatus) {
+function RegisterionSucess(serverdata, serverStatus)
+{
     console.log(serverdata);
     console.log(serverStatus);
 }
@@ -129,7 +169,8 @@ function errorHandler(ajaxStatus, errorThrown)
 */
 
 
-function errorHandler(jqXHR, textStatus, errorThrown) {
+function errorHandler(jqXHR, textStatus, errorThrown)
+{
     console.log("Inside err");
     console.log("HTTP Status:", jqXHR.status);
     console.log("Text Status:", textStatus);
@@ -153,16 +194,18 @@ function errorHandler(jqXHR, textStatus, errorThrown) {
  * Inputs  : password string 
  * Output  : 
  *******************************************/
-function checkPasswordStrength(password) {
-    if (password.length < 8) {
-        return "Password must be at least 8 characters long.";
-    }
+function checkPasswordStrength(password)
+{
+    if (password.length < 8)
+    return "Password must be at least 8 characters long.";
+   
 
     let hasDigit = false;
     let hasUppercase = false;
     let hasLowercase = false;
 
-    for (let char of password) {
+    for (let char of password)
+    {
         if (char >= '0' && char <= '9') hasDigit = true;
         else if (char === char.toUpperCase() && char !== char.toLowerCase()) hasUppercase = true;
         else if (char === char.toLowerCase() && char !== char.toUpperCase()) hasLowercase = true;
@@ -185,14 +228,10 @@ function checkPasswordStrength(password) {
  * Inputs  : 
  * Output  : 
  *******************************************/
-function validateUsername(username) {
+function validateUsername(username)
+{
     if (username.length < 7)
         return "Username must be at least 7 characters long.";
-
-    if (username.length > 16)
-        return "Username is too long.";
-
-
     // Regex to check valid characters: letters, numbers, dots, underscores
     const pattern = /^[a-zA-Z0-9._]+$/;
     if (!pattern.test(username))
@@ -210,11 +249,12 @@ function validateUsername(username) {
     return null;
 }
 
-function validateEmail(email) {
+function validateEmail(email)
+{
     // Check if the email is empty
-    if (!email || email.trim() === "") {
-        return "Email is required.";
-    }
+    if (!email || email.trim() === "")
+    return "Email is required.";
+    
 
     // Remove whitespace from the beginning and end
     email = email.trim();
@@ -222,9 +262,9 @@ function validateEmail(email) {
     // Check the basic email format
     const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!pattern.test(email)) {
-        return "Please enter a valid email address.";
-    }
+    if (!pattern.test(email))
+     return "Please enter a valid email address.";
+    
 
     // No validation errors
     return null;
@@ -243,7 +283,8 @@ function validateEmail(email) {
  * Output  : None
  *******************************************/
 
-function MakeAjaxCall(serverURL, reqMethod, clientData, severRepnseType, success, errorHandler) {
+function MakeAjaxCall(serverURL, reqMethod, clientData, severRepnseType, success, errorHandler)
+{
     console.log("Inside MakeAjaxCall function");
 
     // Create an object for AJAX options
