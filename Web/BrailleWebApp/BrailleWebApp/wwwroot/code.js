@@ -70,7 +70,8 @@ function register()
     }
 
     // Reject future dates.
-    if (Number.isNaN(birthDate.getTime()) || age < 0) {
+    if (Number.isNaN(birthDate.getTime()) || age < 0)
+    {
         $('#DOB').focus();
         console.log("Enter a valid date of birth in the past");
         return;
@@ -95,25 +96,25 @@ function register()
         return;
     }
 
-    if (age < 18)
-    {
-        // Pass registration details to the parent information page.
-        // Avoid putting the password in browser storage.
-        // sessionStorage.setItem(
-        //     "registrationData",
-        //     JSON.stringify({
-        //         UserName: userName,
-        //         FirstName: firstName,
-        //         LastName: lastName,
-        //         DOB: DOB,
-        //         Email: email
-        //     })
-        // );
-        // Keep the password in memory only for this page transition.
-        // Prefer a server-side registration session for production.
-        window.location.href = "parent-registration.html";
-        return;
-    }
+    // if (age < 18)
+    // {
+    //     Pass registration details to the parent information page.
+    //     Avoid putting the password in browser storage.
+    //     sessionStorage.setItem(
+    //         "registrationData",
+    //         JSON.stringify({
+    //             UserName: userName,
+    //             FirstName: firstName,
+    //             LastName: lastName,
+    //             DOB: DOB,
+    //             Email: email
+    //         })
+    //     );
+    //     Keep the password in memory only for this page transition.
+    //     Prefer a server-side registration session for production.
+    //     window.location.href = "parent-registration.html";
+    //     return;
+    // }
 
     let data =
     {

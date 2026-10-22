@@ -116,18 +116,6 @@ app.MapPost("/register", async (RegistrationData rd,DatabaseService databaseServ
         return Results.BadRequest(new { message = emailError });
 
 
-    // Check whether the username already exists.
-    if (await databaseService.UsernameExistsAsync(userName))
-    {
-        return Results.Conflict(new{message = "Username is already taken."});
-    }
-
-    // Check whether the email already exists.
-    if (await databaseService.EmailExistsAsync(email))
-    {
-        return Results.Conflict(new{message = "Email is already registered."});
-    }
-
 
 
     if (rd.DOB == null)
@@ -140,7 +128,21 @@ app.MapPost("/register", async (RegistrationData rd,DatabaseService databaseServ
     // Ensure the date of birth is in the past.
     if (dob >= DateOnly.FromDateTime(DateTime.Today))
      return Results.BadRequest(new{ message = "Date of birth must be in the past."});
-    
+
+
+
+    //// Check whether the username already exists.
+    //if (await databaseService.UsernameExistsAsync(userName))
+    //{
+    //    return Results.Conflict(new { message = "Username is already taken." });
+    //}
+
+    //// Check whether the email already exists.
+    //if (await databaseService.EmailExistsAsync(email))
+    //{
+    //    return Results.Conflict(new { message = "Email is already registered." });
+    //}
+
 
     // Hash the password before storing it in the database.
     string passwordHash = PasswordHasher.HashPassword(password);
@@ -167,10 +169,12 @@ app.MapPost("/register", async (RegistrationData rd,DatabaseService databaseServ
         FirstName = firstName,
         LastName = lastName,
         Email = email,
-        DateofBirth = dob,
+        DateOfBirth = dob,
         PasswordHash = passwordHash,
         UserType = "Student",
-        CreatedAt = DateTime.UtcNow
+        ParentId = 1
+        //CreatedAt = DateTime.UtcNow,
+        
     };
 
     try

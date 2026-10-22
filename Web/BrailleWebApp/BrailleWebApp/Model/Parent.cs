@@ -8,9 +8,9 @@
 
         public string ParentEmail {  get; set; } = string.Empty;
 
-        public User? User { get; set; } 
+        //public User? User { get; set; } 
 
-        public ICollection <User> Students { get; set; } = new List<User> ();
+       // public ICollection <User> Students { get; set; } = new List<User> ();
 
 
     }

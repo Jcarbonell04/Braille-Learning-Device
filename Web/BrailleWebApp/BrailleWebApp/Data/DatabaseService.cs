@@ -40,17 +40,17 @@ namespace BrailleWebApp.Data
         }
 
         // Checks whether the username already exists.
-        public async Task<bool> UsernameExistsAsync(string userName)
-        {
-            return await _db.Users
-                .AnyAsync(user => user.UserName == userName);
-        }
+        //public async Task<bool> UsernameExistsAsync(string userName)
+        //{
+        //    return await _db.Users
+        //        .AnyAsync(user => user.UserName == userName);
+        //}
 
         // Checks whether the email already exists.
-        public async Task<bool> EmailExistsAsync(string email)
-        {
-            return await _db.Users
-                .AnyAsync(user => user.Email == email);
-        }
+        //public async Task<bool> EmailExistsAsync(string email)
+        //{
+        //    return await _db.Users
+        //        .AnyAsync(user => user.Email == email);
+        //}
     }
 }
