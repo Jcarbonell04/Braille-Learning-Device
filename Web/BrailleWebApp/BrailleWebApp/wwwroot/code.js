@@ -4,6 +4,7 @@ $(() => {
 
     $('#Loginbttn').on('click', login)
     $('#registerbttn').on('click', register)
+    $('#DOB').on('change', VerifyDOB());
 
 });
 
@@ -17,7 +18,6 @@ function register()
     console.log('register button hass been clicked');
     // email regax to test for valid emails before sending to sever
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
     let userName = $('#Username').val();
     let firstName = $('#FirstName').val();
     let lastName = $('#LastName').val();
@@ -62,13 +62,28 @@ function register()
 
     const birthdayNotOccurred = today.getMonth() < birthDate.getMonth() ||
         (today.getMonth() === birthDate.getMonth() &&
-        today.getDate() < birthDate.getDate());
+            today.getDate() < birthDate.getDate());
 
     if (birthdayNotOccurred)
     {
         age--;
     }
 
+    // Reject invalid dates and future dates.
+    if (Number.isNaN(birthDate.getTime()) || birthDate >= new Date(today.getFullYear(), today.getMonth(), today.getDate()))
+    {
+        $('#DOB').focus();
+        console.log("Enter a valid date of birth in the past.");
+        return;
+    }
+
+    // Ensure the user's age is between 12 and 90 inclusive.
+    if (age < 12 || age > 90)
+    {
+        $('#DOB').focus();
+        console.log("You must be between 12 and 90 years old to register.");
+        return;
+    }
     // Reject future dates.
     if (Number.isNaN(birthDate.getTime()) || age < 0)
     {
@@ -78,7 +93,6 @@ function register()
     }
 
     
-
     let emailError = validateEmail(email)
     if (emailError !== null)
     {
@@ -95,27 +109,6 @@ function register()
         console.log(passwordError);
         return;
     }
-
-    // if (age < 18)
-    // {
-    //     Pass registration details to the parent information page.
-    //     Avoid putting the password in browser storage.
-    //     sessionStorage.setItem(
-    //         "registrationData",
-    //         JSON.stringify({
-    //             UserName: userName,
-    //             FirstName: firstName,
-    //             LastName: lastName,
-    //             DOB: DOB,
-    //             Email: email
-    //         })
-    //     );
-    //     Keep the password in memory only for this page transition.
-    //     Prefer a server-side registration session for production.
-    //     window.location.href = "parent-registration.html";
-    //     return;
-    // }
-
     let data =
     {
         UserName: userName,
@@ -131,7 +124,6 @@ function register()
 
 }
 
-
 function RegisterionSucess(serverdata, serverStatus)
 {
     console.log(serverdata);
@@ -145,31 +137,6 @@ function RegisterionSucess(serverdata, serverStatus)
  * Inputs  : ajaxStatus, errorThrown
  * Outputs : Logs error to console
  *************************************************/
-/*
-function errorHandler(ajaxStatus, errorThrown)
-{
-    //console.error("AJAX Error:", ajaxStatus, errorThrown);
-    console.log(ajaxStatus);
-    console.log(errorThrown.Message);
-}
-
-
-function errorHandler(ajaxStatus, errorThrown)
-{
-    console.log("HTTP Status:", ajaxStatus.status);
-    console.log("Error:", errorThrown);
-
-    // Read the error message returned by the C# API.
-    if (ajaxStatus.responseJSON && ajaxStatus.responseJSON.message)
-    console.log("Validation Error:",ajaxStatus.responseJSON.message);
-    
-    else
-    console.log("Response:", ajaxStatus.responseText);
-    
-}
-*/
-
-
 function errorHandler(jqXHR, textStatus, errorThrown)
 {
     console.log("Inside err");
@@ -195,29 +162,32 @@ function errorHandler(jqXHR, textStatus, errorThrown)
  * Inputs  : password string 
  * Output  : 
  *******************************************/
+
 function checkPasswordStrength(password)
 {
+    // Check if the password is empty
+    if (!password)
+        return "Password is required.";
+
+    // Check minimum length
     if (password.length < 8)
-    return "Password must be at least 8 characters long.";
-   
+        return "Password must be at least 8 characters long.";
 
-    let hasDigit = false;
-    let hasUppercase = false;
-    let hasLowercase = false;
+    // Require at least one uppercase letter
+    if (!/[A-Z]/.test(password))
+        return "Password must contain an uppercase letter.";
 
-    for (let char of password)
-    {
-        if (char >= '0' && char <= '9') hasDigit = true;
-        else if (char === char.toUpperCase() && char !== char.toLowerCase()) hasUppercase = true;
-        else if (char === char.toLowerCase() && char !== char.toUpperCase()) hasLowercase = true;
-    }
+    // Require at least one lowercase letter
+    if (!/[a-z]/.test(password))
+        return "Password must contain a lowercase letter.";
 
-    if (!hasDigit)
-        return "Password must contain at least one number.";
-    if (!hasUppercase)
-        return "Password must contain at least one uppercase letter.";
-    if (!hasLowercase)
-        return "Password must contain at least one lowercase letter.";
+    // Require at least one number
+    if (!/[0-9]/.test(password))
+        return "Password must contain a number.";
+
+    // Require at least one special character
+    if (!/[^a-zA-Z0-9]/.test(password))
+        return "Password must contain a special character.";
 
     // No validation errors
     return null;
@@ -229,33 +199,42 @@ function checkPasswordStrength(password)
  * Inputs  : 
  * Output  : 
  *******************************************/
+
 function validateUsername(username)
 {
+    // Check if the username is empty
+    if (!username || username.trim() === "")
+        return "Username is required.";
+
+    // Remove whitespace from the beginning and end
+    username = username.trim();
+
+    // Check minimum length
     if (username.length < 7)
         return "Username must be at least 7 characters long.";
-    // Regex to check valid characters: letters, numbers, dots, underscores
+
+    // Allow only ASCII letters, numbers, dots, and underscores
     const pattern = /^[a-zA-Z0-9._]+$/;
+
     if (!pattern.test(username))
-        return "Username contains invalid characters. Only letters, numbers, dots, and underscores are allowed.";
+        return "Username can only contain letters, numbers, dots, and underscores.";
 
-
-    // Check that it doesn't start or end with a dot or underscore
-    if (username.startsWith('.') || username.startsWith('_'))
-        return "Username cannot start with a dot or underscore.";
-
-    if (username.endsWith('.') || username.endsWith('_'))
-        return "Username cannot end with a dot or underscore.";
+    // Cannot start or end with a dot or underscore
+    if (username.startsWith('.') || username.startsWith('_') ||
+        username.endsWith('.') || username.endsWith('_'))
+        return "Username cannot start or end with a dot or underscore.";
 
     // No validation errors
     return null;
 }
 
+
+
 function validateEmail(email)
 {
     // Check if the email is empty
     if (!email || email.trim() === "")
-    return "Email is required.";
-    
+        return "Email is required.";
 
     // Remove whitespace from the beginning and end
     email = email.trim();
@@ -264,12 +243,51 @@ function validateEmail(email)
     const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!pattern.test(email))
-     return "Please enter a valid email address.";
-    
+        return "Please enter a valid email address.";
 
     // No validation errors
     return null;
 }
+
+function VerifyDOB()
+{
+    console.log('inside VerifyDOB function')
+     const DOB = $('#DOB').val();
+
+    if (!DOB)
+    {
+        $('#parentSection').hide();
+        return;
+    }
+
+    const birthDate = new Date(DOB + "T00:00:00");
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    const birthdayNotOccurred =
+        today.getMonth() < birthDate.getMonth() ||
+        (today.getMonth() === birthDate.getMonth() &&
+            today.getDate() < birthDate.getDate());
+
+    if (birthdayNotOccurred) {
+        age--;
+    }
+
+    if (age >= 12 && age < 18) {
+        $('#parentSection').show();
+
+        $('#parentName').prop('required', true);
+        $('#parentEmail').prop('required', true);
+    }
+    else {
+        $('#parentSection').hide();
+
+        $('#parentName').prop('required', false).val('');
+        $('#parentEmail').prop('required', false).val('');
+    }
+}
+
 
 /*******************************************
  * Function: MakeAjaxCall

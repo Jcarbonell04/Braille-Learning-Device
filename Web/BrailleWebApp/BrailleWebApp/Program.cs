@@ -2,42 +2,29 @@
 // Name: Samuel Aklamanu
 // Project: Braille Learning Web App
 
+
 using BrailleWebApp;
 using BrailleWebApp.Data;
+using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using System.Text.RegularExpressions;
-using Microsoft.EntityFrameworkCore;
-
 
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Register controller services.
 builder.Services.AddControllers();
 
-// Get the database connection string.
-string connectionString =
-    builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException(
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+         ?? throw new InvalidOperationException(
         "DefaultConnection is missing from appsettings.json");
 
-// Register Entity Framework Core with PostgreSQL.
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(connectionString));
+builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 
-// Register DatabaseService.
-builder.Services.AddScoped<DatabaseService>();
-
-// Register CORS services.
+//Register CORS services.
 builder.Services.AddCors();
-
 var app = builder.Build();
 
 // Configure CORS.
-app.UseCors(x => x
-    .AllowAnyMethod()
-    .AllowAnyHeader()
-    .SetIsOriginAllowed(origin => true));
+app.UseCors(x => x.AllowAnyMethod().AllowAnyHeader().SetIsOriginAllowed(origin => true));
 
 // Serve index.html when visiting "/".
 app.UseDefaultFiles();
@@ -48,29 +35,30 @@ app.UseStaticFiles();
 // Map controller endpoints.
 app.MapControllers();
 
-// Test the Supabase database connection
-app.MapGet("/test-db", async () =>
+app.MapGet("/test-db", async (AppDbContext db) =>
 {
     try
     {
-        await using var connection =
-            new NpgsqlConnection(connectionString);
+        bool connected = await db.Database.CanConnectAsync();
 
-        await connection.OpenAsync();
+        if (connected)
+            return Results.Ok("Connected to Supabase!");
 
-        return Results.Ok("Connected to Supabase!");
+        return Results.Problem("Could not connect to the database.", statusCode: 500);
     }
-    catch (NpgsqlException)
+    catch (Exception ex)
     {
-        
-        return Results.Problem("Could not connect to the database.",statusCode: 500);
+        app.Logger.LogError(ex, "Database connection test failed.");
+
+        return Results.Problem("Database connection failed. Check the application logs.", statusCode: 500);
     }
 });
 
-app.MapPost("/register", async (RegistrationData rd,DatabaseService databaseService) =>
+
+app.MapPost("/register", async (RegistrationData rd, AppDbContext db) =>
 {
 
-    
+
     Console.WriteLine("Inside registration");
     // Check that required text fields are provided.
     if (string.IsNullOrWhiteSpace(rd.UserName))
@@ -95,7 +83,7 @@ app.MapPost("/register", async (RegistrationData rd,DatabaseService databaseServ
     string email = rd.Email.Trim();
     string password = rd.Password;
 
-  
+
 
     // Validate the password.
     string? passwordError = ValidatePassword(password);
@@ -116,54 +104,55 @@ app.MapPost("/register", async (RegistrationData rd,DatabaseService databaseServ
         return Results.BadRequest(new { message = emailError });
 
 
-
-
     if (rd.DOB == null)
-     return Results.BadRequest(new{ message = "Date of birth is required."});
-    
+        return Results.BadRequest(new { message = "Date of birth is required." });
 
     // Get the non-nullable DateOnly value.
     DateOnly dob = rd.DOB.Value;
 
     // Ensure the date of birth is in the past.
     if (dob >= DateOnly.FromDateTime(DateTime.Today))
-     return Results.BadRequest(new{ message = "Date of birth must be in the past."});
-
-
-
-    //// Check whether the username already exists.
-    //if (await databaseService.UsernameExistsAsync(userName))
-    //{
-    //    return Results.Conflict(new { message = "Username is already taken." });
-    //}
-
-    //// Check whether the email already exists.
-    //if (await databaseService.EmailExistsAsync(email))
-    //{
-    //    return Results.Conflict(new { message = "Email is already registered." });
-    //}
+        return Results.BadRequest(new { message = "Date of birth must be in the past." });
 
 
     // Hash the password before storing it in the database.
     string passwordHash = PasswordHasher.HashPassword(password);
 
+    // Calculate the user's age.
+    DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+    int age = today.Year - dob.Year;
 
-    //// Calculate the user's age.
-    //DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+    // Adjust the age if the birthday has not occurred yet this year.
+    if (dob > today.AddYears(-age))
+        age--;
 
-    //int age = today.Year - dob.Year;
+    // Ensure the user's age is between 12 and 90 inclusive.
+    if (age < 12 || age > 90)
+    {
+        return Results.BadRequest(new
+        {
+            message = "You must be between 12 and 90 years old to register."
+        });
+    }
 
-    //// Adjust the age if the birthday has not occurred yet this year.
-    //if (dob > today.AddYears(-age))
-    //{
-    //    age--;
-    //}
+    // Access the scaffolded User entity without relying
+    // on whether the DbSet property is named User or Users.
+    var users = db.Set<BrailleWebApp.Models.User>();
 
-    //// Assign the user type based on age.
-    //string userType = age < 18 ? "Student" : "Individual";
+    // Check for duplicate usernames.
+    if (await users.AnyAsync(u => u.UserName.ToLower() == userName.ToLower()))
+    {
+        return Results.Conflict(new { message = "Username is already taken." });
+    }
 
 
-    var user = new BrailleWebApp.Model.User
+    // Check for duplicate email addresses.
+    if (await users.AnyAsync(u => u.Email.ToLower() == email.ToLower()))
+    {
+        return Results.Conflict(new { message = "Email is already registered." });
+    }
+
+    var user = new BrailleWebApp.Models.User
     {
         UserName = userName,
         FirstName = firstName,
@@ -171,113 +160,99 @@ app.MapPost("/register", async (RegistrationData rd,DatabaseService databaseServ
         Email = email,
         DateOfBirth = dob,
         PasswordHash = passwordHash,
-        UserType = "Student",
+        // UserType = "Student",
         ParentId = 1
-        //CreatedAt = DateTime.UtcNow,
-        
+
     };
+
 
     try
     {
-        // Save the user to Supabase through EF Core.
-        await databaseService.RegisterUserAsync(user);
+        users.Add(user);
+        await db.SaveChangesAsync();
 
-        return Results.Ok(new{message = "Registration successful."});
+        return Results.Ok(new { message = "Registration successful." });
     }
     catch (DbUpdateException ex)
     {
-        Console.WriteLine($"Database update failed: {ex.Message}");
+        app.Logger.LogError(ex, "Registration database error.");
 
-        return Results.Problem(
-            detail: "Registration could not be completed. Check whether the username or email is already registered.",
-            statusCode: StatusCodes.Status409Conflict);
+        return Results.Problem(detail: "Registration could not be completed.", statusCode: StatusCodes.Status500InternalServerError);
     }
 
 
 
-   
 });
 
 
-// Run the application
+//// Run the application
 app.Run();
 
 static string? ValidateUsername(string? username)
 {
     // Check if the username is empty
     if (string.IsNullOrWhiteSpace(username))
-    return "Username is required.";
-    
+        return "Username is required.";
 
     // Remove whitespace from the beginning and end
     username = username.Trim();
 
     // Check minimum length
     if (username.Length < 7)
-    return "Username must be at least 7 characters long.";
-    
+        return "Username must be at least 7 characters long.";
+
     // Allow only ASCII letters, numbers, dots, and underscores
     if (!Regex.IsMatch(username, @"^[a-zA-Z0-9._]+$"))
-    return "Username can only contain letters, numbers, dots, and underscores.";
-    
+        return "Username can only contain letters, numbers, dots, and underscores.";
 
     // Cannot start or end with a dot or underscore
-    if (username.StartsWith('.') || username.StartsWith('_') ||username.EndsWith('.') || username.EndsWith('_'))
-     return "Username cannot start or end with a dot or underscore.";
-    
-
-    // Valid username
-    return null;
-}
-
-static string? ValidatePassword(string? password)
-{
-    // Check if the password is empty
-    if (string.IsNullOrEmpty(password))
-    return "Password is required.";
-    
-
-    // Check minimum length
-    if (password.Length < 8)
-     return "Password must be at least 8 characters long.";
-   
-
-
-    // Require at least one uppercase letter
-    if (!Regex.IsMatch(password, "[A-Z]"))
-    {
-        return "Password must contain an uppercase letter.";
-    }
-
-    // Require at least one lowercase letter
-    if (!Regex.IsMatch(password, "[a-z]"))
-    {
-        return "Password must contain a lowercase letter.";
-    }
-
-    // Require at least one number
-    if (!Regex.IsMatch(password, "[0-9]"))
-    {
-        return "Password must contain a number.";
-    }
-
-    // Require at least one special character
-    if (!Regex.IsMatch(password, "[^a-zA-Z0-9]"))
-    {
-        return "Password must contain a special character.";
-    }
+    if (username.StartsWith('.') || username.StartsWith('_') ||
+        username.EndsWith('.') || username.EndsWith('_'))
+        return "Username cannot start or end with a dot or underscore.";
 
     // No validation errors
     return null;
 }
 
+
+static string? ValidatePassword(string? password)
+{
+    // Check if the password is empty
+    if (string.IsNullOrEmpty(password))
+        return "Password is required.";
+
+    // Check minimum length
+    if (password.Length < 8)
+        return "Password must be at least 8 characters long.";
+
+    // Require at least one uppercase letter
+    if (!Regex.IsMatch(password, "[A-Z]"))
+        return "Password must contain an uppercase letter.";
+
+    // Require at least one lowercase letter
+    if (!Regex.IsMatch(password, "[a-z]"))
+        return "Password must contain a lowercase letter.";
+
+    // Require at least one number
+    if (!Regex.IsMatch(password, "[0-9]"))
+        return "Password must contain a number.";
+
+    // Require at least one special character
+    if (!Regex.IsMatch(password, "[^a-zA-Z0-9]"))
+        return "Password must contain a special character.";
+
+    // No validation errors
+    return null;
+}
+
+
+
+
 static string? ValidateEmail(string? email)
 {
     // Check if the email is empty
     if (string.IsNullOrWhiteSpace(email))
-    {
         return "Email is required.";
-    }
 
     // Remove whitespace from the beginning and end
     email = email.Trim();
@@ -286,15 +261,11 @@ static string? ValidateEmail(string? email)
     string pattern = @"^[^\s@]+@[^\s@]+\.[^\s@]+$";
 
     if (!Regex.IsMatch(email, pattern))
-    {
         return "Please enter a valid email address.";
-    }
 
     // No validation errors
     return null;
 }
-
-
 
 
 record class RegistrationData(string UserName, string FirstName, string LastName, DateOnly? DOB, string Email, string Password);

@@ -1,0 +1,27 @@
+## Table `User`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `UserId` | `int8` | Primary Identity |
+| `UserName` | `text` |  |
+| `FirstName` | `text` |  Nullable |
+| `LastName` | `text` |  Nullable |
+| `DateOfBirth` | `date` |  Nullable |
+| `UserType` | `text` |  Nullable |
+| `ParentId` | `int8` |  Unique |
+| `CreatedAt` | `timestamp` |  Nullable |
+| `Password` | `text` |  Unique |
+| `Email` | `text` |  Unique |
+
+## Table `Parent`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `ParentId` | `int8` | Primary Identity |
+| `ParentName` | `text` |  |
+| `ParentEmail` | `text` |  Nullable |
+

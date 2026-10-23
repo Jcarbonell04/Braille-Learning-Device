@@ -1,0 +1,23 @@
+-- WARNING: This schema is for context only and is not meant to be run.
+-- Table order and constraints may not be valid for execution.
+
+CREATE TABLE public.User (
+  UserId bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  UserName text NOT NULL,
+  FirstName text,
+  LastName text,
+  DateOfBirth date,
+  UserType text DEFAULT 'Student'::text,
+  ParentId bigint NOT NULL UNIQUE,
+  CreatedAt timestamp without time zone,
+  Password text NOT NULL UNIQUE,
+  Email text NOT NULL UNIQUE,
+  CONSTRAINT User_pkey PRIMARY KEY (UserId)
+);
+CREATE TABLE public.Parent (
+  ParentId bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  ParentName text NOT NULL,
+  ParentEmail text,
+  CONSTRAINT Parent_pkey PRIMARY KEY (ParentId),
+  CONSTRAINT Parents_ParentId_fkey FOREIGN KEY (ParentId) REFERENCES public.User(ParentId)
+);

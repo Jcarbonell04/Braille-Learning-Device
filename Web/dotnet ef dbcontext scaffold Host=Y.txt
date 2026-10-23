@@ -1,0 +1,1 @@
+dotnet ef dbcontext scaffold "Name=ConnectionStrings:DefaultConnection" Npgsql.EntityFrameworkCore.PostgreSQL --context AppDbContext --context-dir Data --output-dir Models --no-onconfiguring --schema public --table User --table Parent --force
