@@ -159,6 +159,6 @@ C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\B
 C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\wk53bnctks-{0}-o853j4lfab-o853j4lfab.gz
+C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\vs3drak6tx-{0}-nf0ypv2m11-nf0ypv2m11.gz
 C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
-C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\wk53bnctks-{0}-8l71an2y2e-8l71an2y2e.gz
-C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\vs3drak6tx-{0}-wjp5ycc2fr-wjp5ycc2fr.gz

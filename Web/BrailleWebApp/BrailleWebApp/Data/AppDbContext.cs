@@ -56,7 +56,9 @@ public partial class AppDbContext : DbContext
 
             entity.HasIndex(e => e.PasswordHash, "User_Password_key").IsUnique();
 
-            entity.Property(e => e.CreatedAt).HasColumnType("timestamp without time zone");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("now()")
+                .HasColumnType("timestamp without time zone");
             entity.Property(e => e.UserType).HasDefaultValueSql("''::text");
 
             entity.HasOne(d => d.Parent).WithMany(p => p.Users)

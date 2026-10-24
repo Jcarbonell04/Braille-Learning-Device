@@ -55,12 +55,12 @@ app.MapGet("/test-db", async (AppDbContext db) =>
 });
 
 
+
 app.MapPost("/register", async (RegistrationData rd, AppDbContext db) =>
 {
-
-
     Console.WriteLine("Inside registration");
-    // Check that required text fields are provided.
+
+    // 1. Validate required user fields.
     if (string.IsNullOrWhiteSpace(rd.UserName))
         return Results.BadRequest(new { message = "Username can't be empty." });
 
@@ -76,82 +76,140 @@ app.MapPost("/register", async (RegistrationData rd, AppDbContext db) =>
     if (string.IsNullOrWhiteSpace(rd.Password))
         return Results.BadRequest(new { message = "Password can't be empty." });
 
-    // Trim whitespace from text fields.
+    // 2. Trim user text fields.
     string userName = rd.UserName.Trim();
     string firstName = rd.FirstName.Trim();
     string lastName = rd.LastName.Trim();
     string email = rd.Email.Trim();
     string password = rd.Password;
 
-
-
-    // Validate the password.
-    string? passwordError = ValidatePassword(password);
-
-    if (passwordError != null)
-        return Results.BadRequest(new { message = passwordError });
-
-    // Validate the username.
+    // 3. Validate username, email, and password.
     string? usernameError = ValidateUsername(userName);
 
     if (usernameError != null)
         return Results.BadRequest(new { message = usernameError });
 
-    // Validate the email.
     string? emailError = ValidateEmail(email);
 
     if (emailError != null)
         return Results.BadRequest(new { message = emailError });
 
+    string? passwordError = ValidatePassword(password);
 
+    if (passwordError != null)
+        return Results.BadRequest(new { message = passwordError });
+
+    // 4. Validate date of birth.
     if (rd.DOB == null)
         return Results.BadRequest(new { message = "Date of birth is required." });
 
-    // Get the non-nullable DateOnly value.
     DateOnly dob = rd.DOB.Value;
-
-    // Ensure the date of birth is in the past.
-    if (dob >= DateOnly.FromDateTime(DateTime.Today))
-        return Results.BadRequest(new { message = "Date of birth must be in the past." });
-
-
-    // Hash the password before storing it in the database.
-    string passwordHash = PasswordHasher.HashPassword(password);
-
-    // Calculate the user's age.
     DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+
+    if (dob >= today)
+        return Results.BadRequest(new
+        {
+            message = "Date of birth must be in the past."
+        });
+
+    // 5. Calculate age.
     int age = today.Year - dob.Year;
 
-    // Adjust the age if the birthday has not occurred yet this year.
     if (dob > today.AddYears(-age))
         age--;
 
-    // Ensure the user's age is between 12 and 90 inclusive.
+    // 6. Allow ages 12 through 90.
     if (age < 12 || age > 90)
-    {
         return Results.BadRequest(new
         {
             message = "You must be between 12 and 90 years old to register."
         });
+
+    // 7. Determine the user type on the server.
+    string userType = age < 18 ? "Student" : "Adult";
+
+    // 8. Validate parent information for users under 18.
+    string? parentName = rd.ParentName?.Trim();
+    string? parentEmail = rd.ParentEmail?.Trim();
+
+    if (age < 18)
+    {
+        if (string.IsNullOrWhiteSpace(parentName))
+            return Results.BadRequest(new
+            {
+                message = "Parent name is required for users under 18."
+            });
+
+        if (string.IsNullOrWhiteSpace(parentEmail))
+            return Results.BadRequest(new
+            {
+                message = "Parent email is required for users under 18."
+            });
+
+        string? parentEmailError = ValidateEmail(parentEmail);
+
+        if (parentEmailError != null)
+            return Results.BadRequest(new
+            {
+                message = "Please enter a valid parent email address."
+            });
+    }
+    else
+    {
+        // Adults do not require parent information.
+        parentName = null;
+        parentEmail = null;
     }
 
-    // Access the scaffolded User entity without relying
-    // on whether the DbSet property is named User or Users.
+    // 9. Get the database collections.
     var users = db.Set<BrailleWebApp.Models.User>();
+    var parents = db.Set<BrailleWebApp.Models.Parent>();
 
-    // Check for duplicate usernames.
-    if (await users.AnyAsync(u => u.UserName.ToLower() == userName.ToLower()))
+    // 10. Check for duplicate usernames.
+    if (await users.AnyAsync(u =>
+        u.UserName.ToLower() == userName.ToLower()))
     {
-        return Results.Conflict(new { message = "Username is already taken." });
+        return Results.Conflict(new
+        {
+            message = "Username is already taken."
+        });
     }
 
-
-    // Check for duplicate email addresses.
-    if (await users.AnyAsync(u => u.Email.ToLower() == email.ToLower()))
+    // 11. Check for duplicate user email addresses.
+    if (await users.AnyAsync(u =>
+        u.Email.ToLower() == email.ToLower()))
     {
-        return Results.Conflict(new { message = "Email is already registered." });
+        return Results.Conflict(new
+        {
+            message = "Email is already registered."
+        });
     }
 
+    // 12. Find or create a parent for users under 18.
+    BrailleWebApp.Models.Parent? parent = null;
+
+    if (age < 18)
+    {
+        parent = await parents.FirstOrDefaultAsync(p =>
+            p.ParentEmail.ToLower() == parentEmail!.ToLower());
+
+        if (parent == null)
+        {
+            parent = new BrailleWebApp.Models.Parent
+            {
+                ParentName = parentName!,
+                ParentEmail = parentEmail!
+            };
+
+            // Add the parent without saving yet.
+            parents.Add(parent);
+        }
+    }
+
+    // 13. Hash the password only after validation succeeds.
+    string passwordHash = PasswordHasher.HashPassword(password);
+
+    // 14. Create the user.
     var user = new BrailleWebApp.Models.User
     {
         UserName = userName,
@@ -160,32 +218,38 @@ app.MapPost("/register", async (RegistrationData rd, AppDbContext db) =>
         Email = email,
         DateOfBirth = dob,
         PasswordHash = passwordHash,
-        // UserType = "Student",
-        ParentId = 1
+        UserType = userType,
 
+        // EF Core sets the foreign key through the relationship.
+        Parent = parent
     };
 
-
+    // 15. Save the parent and user together.
     try
     {
         users.Add(user);
         await db.SaveChangesAsync();
 
-        return Results.Ok(new { message = "Registration successful." });
+        return Results.Ok(new
+        {
+            message = "Registration successful.",
+            userType = userType
+        });
     }
     catch (DbUpdateException ex)
     {
         app.Logger.LogError(ex, "Registration database error.");
 
-        return Results.Problem(detail: "Registration could not be completed.", statusCode: StatusCodes.Status500InternalServerError);
+        return Results.Problem(
+            detail: "Registration could not be completed.",
+            statusCode: StatusCodes.Status500InternalServerError
+        );
     }
-
-
-
 });
 
 
-//// Run the application
+
+// Run the application
 app.Run();
 
 static string? ValidateUsername(string? username)
@@ -268,5 +332,5 @@ static string? ValidateEmail(string? email)
 }
 
 
-record class RegistrationData(string UserName, string FirstName, string LastName, DateOnly? DOB, string Email, string Password);
+record class RegistrationData(string UserName, string FirstName, string LastName, DateOnly? DOB, string Email, string Password, string ParentName, string ParentEmail);
 
