@@ -12,8 +12,6 @@ public partial class AppDbContext : DbContext
     {
     }
 
-    public virtual DbSet<Parent> Parents { get; set; }
-
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -36,35 +34,17 @@ public partial class AppDbContext : DbContext
             .HasPostgresExtension("extensions", "uuid-ossp")
             .HasPostgresExtension("vault", "supabase_vault");
 
-        modelBuilder.Entity<Parent>(entity =>
-        {
-            entity.HasKey(e => e.ParentId).HasName("Parent_pkey");
-
-            entity.ToTable("Parent");
-
-            entity.Property(e => e.ParentEmail).HasMaxLength(255);
-            entity.Property(e => e.ParentName).HasMaxLength(100);
-        });
-
         modelBuilder.Entity<User>(entity =>
         {
             entity.HasKey(e => e.UserId).HasName("User_pkey");
 
             entity.ToTable("User");
 
-            entity.HasIndex(e => e.Email, "User_Email_key").IsUnique();
-
             entity.HasIndex(e => e.PasswordHash, "User_Password_key").IsUnique();
 
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnType("timestamp without time zone");
-            entity.Property(e => e.UserType).HasDefaultValueSql("''::text");
-
-            entity.HasOne(d => d.Parent).WithMany(p => p.Users)
-                .HasForeignKey(d => d.ParentId)
-                .OnDelete(DeleteBehavior.SetNull)
-                .HasConstraintName("FK_User_Parent");
         });
 
         OnModelCreatingPartial(modelBuilder);

@@ -5,9 +5,11 @@
 
 using BrailleWebApp;
 using BrailleWebApp.Data;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
-using Npgsql;
+using System.Security.Claims;
 using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Authentication;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,10 +21,43 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 
+builder.Services
+    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "BrailleAuth";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SecurePolicy =
+            CookieSecurePolicy.Always;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+        options.SlidingExpiration = true;
+
+        // Return 401 instead of redirecting AJAX requests.
+        options.Events.OnRedirectToLogin = context =>
+        {
+            context.Response.StatusCode = 401;
+            return Task.CompletedTask;
+        };
+
+        options.Events.OnRedirectToAccessDenied = context =>
+        {
+            context.Response.StatusCode = 403;
+            return Task.CompletedTask;
+        };
+    });
+
+builder.Services.AddAuthorization();
+
+
+
 //Register CORS services.
 builder.Services.AddCors();
 var app = builder.Build();
 
+app.UseAuthentication();
+app.UseAuthorization();
 // Configure CORS.
 app.UseCors(x => x.AllowAnyMethod().AllowAnyHeader().SetIsOriginAllowed(origin => true));
 
@@ -44,13 +79,13 @@ app.MapGet("/test-db", async (AppDbContext db) =>
         if (connected)
             return Results.Ok("Connected to Supabase!");
 
-        return Results.Problem("Could not connect to the database.", statusCode: 500);
+        return Results.Problem("Could not connect to the database", statusCode: 500);
     }
     catch (Exception ex)
     {
-        app.Logger.LogError(ex, "Database connection test failed.");
+        app.Logger.LogError(ex, "Database connection test failed");
 
-        return Results.Problem("Database connection failed. Check the application logs.", statusCode: 500);
+        return Results.Problem("Database connection failed. Check the application logs", statusCode: 500);
     }
 });
 
@@ -60,193 +95,114 @@ app.MapPost("/register", async (RegistrationData rd, AppDbContext db) =>
 {
     Console.WriteLine("Inside registration");
 
-    // 1. Validate required user fields.
+    // Validate required user fields.
     if (string.IsNullOrWhiteSpace(rd.UserName))
-        return Results.BadRequest(new { message = "Username can't be empty." });
+        return Results.BadRequest(new { message = "Username can't be empty" });
 
     if (string.IsNullOrWhiteSpace(rd.FirstName))
-        return Results.BadRequest(new { message = "First name can't be empty." });
+        return Results.BadRequest(new { message = "First name can't be empty" });
 
     if (string.IsNullOrWhiteSpace(rd.LastName))
-        return Results.BadRequest(new { message = "Last name can't be empty." });
-
-    if (string.IsNullOrWhiteSpace(rd.Email))
-        return Results.BadRequest(new { message = "Email can't be empty." });
-
+        return Results.BadRequest(new { message = "Last name can't be empty" });
     if (string.IsNullOrWhiteSpace(rd.Password))
-        return Results.BadRequest(new { message = "Password can't be empty." });
+        return Results.BadRequest(new { message = "Password can't be empty" });
 
-    // 2. Trim user text fields.
+    // Trim user text fields.
     string userName = rd.UserName.Trim();
     string firstName = rd.FirstName.Trim();
     string lastName = rd.LastName.Trim();
-    string email = rd.Email.Trim();
     string password = rd.Password;
 
-    // 3. Validate username, email, and password.
+    //  Validate username, email, and password.
     string? usernameError = ValidateUsername(userName);
 
     if (usernameError != null)
         return Results.BadRequest(new { message = usernameError });
-
-    string? emailError = ValidateEmail(email);
-
-    if (emailError != null)
-        return Results.BadRequest(new { message = emailError });
 
     string? passwordError = ValidatePassword(password);
 
     if (passwordError != null)
         return Results.BadRequest(new { message = passwordError });
 
-    // 4. Validate date of birth.
-    if (rd.DOB == null)
-        return Results.BadRequest(new { message = "Date of birth is required." });
-
-    DateOnly dob = rd.DOB.Value;
-    DateOnly today = DateOnly.FromDateTime(DateTime.Today);
-
-    if (dob >= today)
-        return Results.BadRequest(new
-        {
-            message = "Date of birth must be in the past."
-        });
-
-    // 5. Calculate age.
-    int age = today.Year - dob.Year;
-
-    if (dob > today.AddYears(-age))
-        age--;
-
-    // 6. Allow ages 12 through 90.
-    if (age < 12 || age > 90)
-        return Results.BadRequest(new
-        {
-            message = "You must be between 12 and 90 years old to register."
-        });
-
-    // 7. Determine the user type on the server.
-    string userType = age < 18 ? "Student" : "Adult";
-
-    // 8. Validate parent information for users under 18.
-    string? parentName = rd.ParentName?.Trim();
-    string? parentEmail = rd.ParentEmail?.Trim();
-
-    if (age < 18)
-    {
-        if (string.IsNullOrWhiteSpace(parentName))
-            return Results.BadRequest(new
-            {
-                message = "Parent name is required for users under 18."
-            });
-
-        if (string.IsNullOrWhiteSpace(parentEmail))
-            return Results.BadRequest(new
-            {
-                message = "Parent email is required for users under 18."
-            });
-
-        string? parentEmailError = ValidateEmail(parentEmail);
-
-        if (parentEmailError != null)
-            return Results.BadRequest(new
-            {
-                message = "Please enter a valid parent email address."
-            });
-    }
-    else
-    {
-        // Adults do not require parent information.
-        parentName = null;
-        parentEmail = null;
-    }
-
-    // 9. Get the database collections.
+    
+    // Get the database collections.
     var users = db.Set<BrailleWebApp.Models.User>();
-    var parents = db.Set<BrailleWebApp.Models.Parent>();
 
-    // 10. Check for duplicate usernames.
-    if (await users.AnyAsync(u =>
-        u.UserName.ToLower() == userName.ToLower()))
+
+    // Check for duplicate usernames.
+    if (await users.AnyAsync(u => u.UserName.ToLower() == userName.ToLower()))
     {
         return Results.Conflict(new
         {
-            message = "Username is already taken."
+            message = "Username is already taken"
         });
     }
 
-    // 11. Check for duplicate user email addresses.
-    if (await users.AnyAsync(u =>
-        u.Email.ToLower() == email.ToLower()))
-    {
-        return Results.Conflict(new
-        {
-            message = "Email is already registered."
-        });
-    }
-
-    // 12. Find or create a parent for users under 18.
-    BrailleWebApp.Models.Parent? parent = null;
-
-    if (age < 18)
-    {
-        parent = await parents.FirstOrDefaultAsync(p =>
-            p.ParentEmail.ToLower() == parentEmail!.ToLower());
-
-        if (parent == null)
-        {
-            parent = new BrailleWebApp.Models.Parent
-            {
-                ParentName = parentName!,
-                ParentEmail = parentEmail!
-            };
-
-            // Add the parent without saving yet.
-            parents.Add(parent);
-        }
-    }
-
-    // 13. Hash the password only after validation succeeds.
+   
+    // Hash the password only after validation succeeds
     string passwordHash = PasswordHasher.HashPassword(password);
 
-    // 14. Create the user.
+   // Create the user
     var user = new BrailleWebApp.Models.User
     {
         UserName = userName,
         FirstName = firstName,
         LastName = lastName,
-        Email = email,
-        DateOfBirth = dob,
-        PasswordHash = passwordHash,
-        UserType = userType,
-
-        // EF Core sets the foreign key through the relationship.
-        Parent = parent
+        PasswordHash = passwordHash
     };
 
-    // 15. Save the parent and user together.
+    // Save the parent and user together.
     try
     {
         users.Add(user);
         await db.SaveChangesAsync();
-
-        return Results.Ok(new
-        {
-            message = "Registration successful.",
-            userType = userType
-        });
+        
+        return Results.Ok(new{message = "Registration successful"});
+        
     }
     catch (DbUpdateException ex)
     {
-        app.Logger.LogError(ex, "Registration database error.");
+        app.Logger.LogError(ex, "Registration database error");
 
-        return Results.Problem(
-            detail: "Registration could not be completed.",
-            statusCode: StatusCodes.Status500InternalServerError
-        );
+        return Results.Problem(detail: "Registration could not be completed",statusCode: StatusCodes.Status500InternalServerError);
     }
 });
 
+
+
+app.MapPost("/login", async (LoginData ld, AppDbContext db, HttpContext httpContext) =>
+{
+    Console.WriteLine("Inside login");
+    if (string.IsNullOrWhiteSpace(ld.UserName))
+        return Results.BadRequest(new { message = "Username can't be empty." });
+
+    // Validate the password.
+    if (string.IsNullOrEmpty(ld.Password))
+     return Results.BadRequest(new {message = "Password can't be empty."});
+
+    // Find the user by username.
+    var user = await db.Users.FirstOrDefaultAsync(u => u.UserName == ld.UserName.Trim());
+
+    if (user == null ||!PasswordHasher.VerifyPassword(ld.Password, user.PasswordHash))
+        return Results.Json(new { message = "Invalid username or password." },statusCode: 401);
+
+    // Create claims identifying the signed-in user.
+    var claims = new List<Claim>
+    {
+        new Claim(ClaimTypes.NameIdentifier,user.UserId.ToString()),
+
+        new Claim(ClaimTypes.Name,user.UserName)
+    };
+
+    var identity = new ClaimsIdentity(claims,CookieAuthenticationDefaults.AuthenticationScheme);
+
+    var principal = new ClaimsPrincipal(identity);
+
+    // Create the authentication cookie.
+    await httpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,principal);
+
+    return Results.Ok(new{ message = "Login successful"});
+});
 
 
 // Run the application
@@ -312,25 +268,10 @@ static string? ValidatePassword(string? password)
 
 
 
-static string? ValidateEmail(string? email)
-{
-    // Check if the email is empty
-    if (string.IsNullOrWhiteSpace(email))
-        return "Email is required.";
-
-    // Remove whitespace from the beginning and end
-    email = email.Trim();
-
-    // Check the basic email format
-    string pattern = @"^[^\s@]+@[^\s@]+\.[^\s@]+$";
-
-    if (!Regex.IsMatch(email, pattern))
-        return "Please enter a valid email address.";
-
-    // No validation errors
-    return null;
-}
 
 
-record class RegistrationData(string UserName, string FirstName, string LastName, DateOnly? DOB, string Email, string Password, string ParentName, string ParentEmail);
+
+record class RegistrationData(string UserName, string FirstName, string LastName, string Password);
+
+record class LoginData(string UserName, string Password);
 

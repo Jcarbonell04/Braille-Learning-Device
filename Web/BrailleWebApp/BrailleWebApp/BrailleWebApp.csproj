@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Include="PrivatePages\start.html" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="wwwroot\code.js" />
     <None Include="wwwroot\index.html" />
     <None Include="wwwroot\style.css" />

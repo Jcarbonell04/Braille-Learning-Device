@@ -10,34 +10,34 @@
 </head>
 <body>
     <h1>Welcome to the Braille Learning</h1>
-    <section>
-        <label>login</label>
-        <button id="Loginbttn">Login</button>
-    </section>
-    
 
-    <section>
-        <label>Register</label>
-        <input type="text" id="Username" placeholder="Username" required>
-        <input type="text" id="FirstName" placeholder="FirstName">
-        <input type="text" id="LastName" placeholder="LastName">
-        <input type="date" id="DOB" required>
-        <input type="email" id="Email" placeholder="Email" required>
-        <input type="password" id="password" placeholder="Password" required>
-        <!-- Only shown for students under 18 -->
-        <div id="parentSection">
-            <h3>Parent / Guardian Information</h3>
+    <div class="auth-container">
 
-            <input type="text" id="parentName" placeholder="Parent's Full Name">
+        <section>
+            <label>Login</label>
+            <input type="text" id="lUsername"
+                   placeholder="Username" required>
+            <input type="password" id="lPassword"
+                   placeholder="Password" required>
+            <button id="Loginbttn">Login</button>
+        </section>
 
-            <input type="email" id="parentEmail" placeholder="Parent's Email">
-        </div>
-        <button id="registerbttn">Register</button>
-    </section>
-    
+        <section>
+            <label>Register</label>
+            <input type="text" id="rUsername"
+                   placeholder="Username" required>
+            <input type="text" id="FirstName"
+                   placeholder="First Name">
+            <input type="text" id="LastName"
+                   placeholder="Last Name">
+            <input type="password" id="rPassword"
+                   placeholder="Password" required>
+            <button id="registerbttn">Register</button>
+        </section>
 
+        <label id="displayMessage"></label>
 
-
+    </div>
 
 </body>
 </html>
