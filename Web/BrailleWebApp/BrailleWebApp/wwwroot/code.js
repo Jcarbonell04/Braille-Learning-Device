@@ -11,19 +11,7 @@ $(() =>
     // Call the register() function when the Register button is clicked.
     $('#registerbttn').on('click', register);
 
-    // Call VerifyDOB() whenever the date-of-birth field changes.
-    $('#DOB').on('change', VerifyDOB);
-
-    // Hide the parent information section when the page first loads.
-    // It will be shown later if the user is between 12 and 17 years old.
-    $('#parentSection').hide();
-
 });
-
-function login()
-{
-    console.log('log in button has been preesed');
-}
 
 function register()
 {
@@ -31,174 +19,63 @@ function register()
     console.log('register button hass been clicked');
 
     // Get the values entered by the user in the registration form.
-    let userName = $('#Username').val();
+    let userName = $('#rUsername').val();
     let firstName = $('#FirstName').val();
     let lastName = $('#LastName').val();
-    let DOB = $('#DOB').val();
-    let email = $('#Email').val();
-    let password = $('#password').val();
+    let password = $('#rPassword').val();
+    let messageDisplay = $('#displayMessage');
 
-    // Validate the username using the validateUsername() function.
-    // The function returns null if the username is valid.
+   // Validate the username using the validateUsername() function.
+   //The function returns null if the username is valid.
     let usernameError = validateUsername(userName);
 
-    // Stop registration if the username is invalid.
+   // Stop registration if the username is invalid.
     if (usernameError !== null)
     {
-        // Move the cursor to the username field.
+       // Move the cursor to the username field.
         $('#Username').focus();
 
-        // Display the reason the username is invalid.
-        console.log(usernameError);
+       // Display the reason the username is invalid.
+        messageDisplay.text(usernameError);
         return;
     }
 
-    // Check whether the first name is empty or contains only spaces.
+    //Check whether the first name is empty or contains only spaces.
     if (firstName.trim() === "")
     {
-        // Move the cursor to the first name field.
+       // Move the cursor to the first name field.
         $('#FirstName').focus();
 
-        // Display an error message and stop registration.
+        //Display an error message and stop registration.
         console.log("first name can't be empty");
+        messageDisplay.text("first name can't be empty");
         return;
     }
 
-    // Check whether the last name is empty or contains only spaces.
+    //Check whether the last name is empty or contains only spaces.
     if (lastName.trim() === "")
     {
-        // Move the cursor to the last name field.
+       // Move the cursor to the last name field.
         $('#LastName').focus();
 
-        // Display an error message and stop registration.
-        console.log("last name can't be empty");
+        //Display an error message and stop registration.
+        messageDisplay.text("last name can't be empty");
         return;
     }
 
-    // Check whether the user entered a date of birth.
-    if (!DOB)
-    {
-        // Move the cursor to the date of birth field.
-        $('#DOB').focus();
-
-        // Display an error message and stop registration.
-        console.log("Date of birth can't be empty");
-        return;
-    }
-
-    // Convert the date of birth string into a JavaScript Date object.
-    // T00:00:00 sets the time to midnight to avoid time-related comparisons.
-    const birthDate = new Date(DOB + "T00:00:00");
-
-    // Get the current date and time.
-    const today = new Date();
-
-    // Calculate the user's age by subtracting the birth year from the current year.
-    let age = today.getFullYear() - birthDate.getFullYear();
-
-    // Check whether the user's birthday has happened yet this year.
-    const birthdayNotOccurred =
-        today.getMonth() < birthDate.getMonth() ||
-        (today.getMonth() === birthDate.getMonth() &&
-            today.getDate() < birthDate.getDate());
-
-    // If the birthday has not occurred yet this year, subtract one from the age.
-    if (birthdayNotOccurred)
-        age--;
-
-    // Reject invalid dates and dates that are today or in the future.
-    if (Number.isNaN(birthDate.getTime()) ||
-        birthDate >= new Date(today.getFullYear(), today.getMonth(), today.getDate()))
-    {
-        // Move the cursor to the date of birth field.
-        $('#DOB').focus();
-
-        // Display an error message and stop registration.
-        console.log("Enter a valid date of birth in the past.");
-        return;
-    }
-
-    // Allow registration only if the user is between 12 and 90 years old.
-    if (age < 12 || age > 90)
-    {
-        // Move the cursor to the date of birth field.
-        $('#DOB').focus();
-
-        // Display an error message and stop registration.
-        console.log("You must be between 12 and 90 years old to register.");
-        return;
-    }
-
-    // Perform an additional check for an invalid date or negative age.
-    if (Number.isNaN(birthDate.getTime()) || age < 0)
-    {
-        // Move the cursor to the date of birth field.
-        $('#DOB').focus();
-
-        // Display an error message and stop registration.
-        console.log("Enter a valid date of birth in the past");
-        return;
-    }
-
-    // Get the parent's name and email, removing spaces from the beginning and end.
-    // These fields are required only for users younger than 18.
-    let parentName = $('#parentName').val().trim();
-    let parentEmail = $('#parentEmail').val().trim();
-
-    // Check whether the user is under 18 years old.
-    if (age < 18)
-    {
-        // Ensure the parent name has been entered.
-        if (parentName === "")
-        {
-            // Move the cursor to the parent name field.
-            $('#parentName').focus();
-
-            // Display an error message and stop registration.
-            console.log("Parent name is required for users under 18.");
-            return;
-        }
-
-        // Validate the parent's email using the validateEmail() function.
-        let parentEmailError = validateEmail(parentEmail);
-
-        // Stop registration if the parent's email is missing or invalid.
-        if (parentEmailError !== null)
-        {
-            // Move the cursor to the parent email field.
-            $('#parentEmail').focus();
-
-            // Display an error message and stop registration.
-            console.log("A valid parent email is required for users under 18.");
-            return;
-        }
-    }
-
-    // Validate the user's email address.
-    let emailError = validateEmail(email);
-
-    // Stop registration if the user's email is invalid.
-    if (emailError !== null)
-    {
-        // Move the cursor to the email field.
-        $('#Email').focus();
-
-        // Display an error message and stop registration.
-        console.log("Invalid email! Enter an email that includes '@' and '.'");
-        return;
-    }
-
-    // Check whether the password meets the required strength rules.
+   
+    //Check whether the password meets the required strength rules.
     let passwordError = checkPasswordStrength(password);
 
-    // Stop registration if the password does not meet those rules.
+   // Stop registration if the password does not meet those rules.
     if (passwordError !== null)
     {
-        // Move the cursor to the password field.
+        //Move the cursor to the password field.
         $('#password').focus();
 
-        // Display the password validation error.
-        console.log(passwordError);
+        //Display the password validation error.
+        //console.log(passwordError);
+        messageDisplay.text(passwordError);
         return;
     }
 
@@ -209,87 +86,56 @@ function register()
         UserName: userName,
         FirstName: firstName,
         LastName: lastName,
-        DOB: DOB || null,
-        Email: email,
-        Password: password,
-
-        // Include parent information for users under 18.
-        // Send null for parent details when the user is 18 or older.
-        ParentName: age < 18 ? parentName : null,
-        ParentEmail: age < 18 ? parentEmail : null
+        Password: password
     };
 
     // Send the registration data to the server using an HTTP POST request.
     // RegisterionSucess() runs if the request succeeds.
     // errorHandler() runs if the request fails.
-    MakeAjaxCall(
-        baseUrl + "/register",
-        "POST",
-        data,
-        "JSON",
-        RegisterionSucess,
-        errorHandler
-    );
-}
-
-/*******************************************
- * Function: RegisterionSucess()
- * Purpose : Handles a successful response
- *           from the server after registration.
- * Inputs  : serverdata - Contains the response
- *           data returned by the server.
- *           serverStatus - Indicates the status
- *           of the successful AJAX request.
- * Output  : Displays the server response data
- *           and request status in the console.
- *******************************************/
-function RegisterionSucess(serverdata, serverStatus) {
-    // Display the response message returned by the server.
-    console.log(serverdata);
-
-    // Display the status of the successful AJAX request.
-    console.log(serverStatus);
+    MakeAjaxCall(baseUrl + "/register", "POST", data, "JSON", RegistrationSuccess,errorHandler);
 }
 
 
 
-/*************************************************
- * Function: errorHandler()
- * Purpose : Handles errors that occur during AJAX
- *           requests to the server.
- * Inputs  : jqXHR - Contains the server response
- *                   and HTTP status information.
- *           textStatus - Describes the type of error.
- *           errorThrown - Contains the error message.
- * Outputs : Logs the HTTP status, error details,
- *           and server response to the console.
- *           Displays the server's error message if
- *           one is available in the JSON response.
- *************************************************/
-function errorHandler(jqXHR, textStatus, errorThrown)
+function login()
 {
-    console.log("Inside err");
+    console.log('log in button has been preesed');
+    let userName = $('#lUsername').val().trim();
+    let password = $('#lPassword').val();
+   let displayMessage = $('#displayMessage');
 
-    // Display the HTTP status code returned by the server.
-    console.log("HTTP Status:", jqXHR.status);
+    if (userName === "")
+    {
+        $('#lUsername').focus();
 
-    // Display the status of the AJAX request.
-    console.log("Text Status:", textStatus);
+        displayMessage.text("Username is required.");
 
-    // Display the error message, if one was provided.
-    console.log("Error Thrown:", errorThrown);
+        return;
+    }
+        
 
-    // Display the full response received from the server.
-    console.log("Response Text:", jqXHR.responseText);
+    if (password === "")
+    {
+        $('#lPassword').focus();
+        displayMessage.text("Password is required.");
+        return;
 
-    // Check whether the server returned a JSON error message.
-    if (jqXHR.responseJSON && jqXHR.responseJSON.message)
-        // Print the error message provided by the server.
-        console.log("Error:", jqXHR.responseJSON.message);
-    else
-        // If no JSON error message exists, display the AJAX error.
-        console.error("AJAX error:", textStatus, errorThrown);
+    }
+      
+
+    let data =
+    {
+        UserName: userName,
+        Password: password
+    };
+
+    // Send the registration data to the server using an HTTP POST request.
+    // RegisterionSucess() runs if the request succeeds.
+    // errorHandler() runs if the request fails.
+    MakeAjaxCall(baseUrl + "/login", "POST", data, "JSON", LoginSuccess, errorHandler);
 }
+
+
 /*******************************************
  * Function: checkPasswordStrength
  * Purpose : check password strength
@@ -325,7 +171,6 @@ function checkPasswordStrength(password)
     // No validation errors
     return null;
 }
-
 
 
 /*******************************************
@@ -371,133 +216,80 @@ function validateUsername(username)
 
 
 /*******************************************
- * Function: validateEmail()
- * Purpose : Checks whether an email address
- *           is provided and follows a basic
- *           email format.
- * Inputs  : email - The email address entered
- *           by the user.
- * Output  : Returns an error message if the
- *           email is invalid, or null if the
- *           email passes validation.
+ * Function: RegisterionSucess()
+ * Purpose : Handles a successful response
+ *           from the server after registration.
+ * Inputs  : serverdata - Contains the response
+ *           data returned by the server.
+ *           serverStatus - Indicates the status
+ *           of the successful AJAX request.
+ * Output  : Displays the server response data
+ *           and request status in the console.
  *******************************************/
-function validateEmail(email)
+function RegistrationSuccess(serverData, serverStatus)
 {
-    // Check whether the email is empty or contains only spaces.
-    if (!email || email.trim() === "")
-        return "Email is required.";
-
-    // Remove whitespace from the beginning and end of the email.
-    email = email.trim();
-
-    // Create a regular expression to check the basic email format.
-    // It requires text before and after '@' and a period in the domain.
-    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    // Check whether the email matches the required pattern.
-    if (!pattern.test(email))
-        return "Please enter a valid email address.";
-
-    // Return null to indicate that the email passed validation.
-    return null;
+    // Display the response message returned by the server.
+    //console.log(serverData);
+     $('#displayMessage').text(serverData.message);
+    // Display the status of the successful AJAX request.
+    //console.log(serverStatus);
+    if (serverStatus === "success")
+        window.location.replace("start.html");
 }
 
 
-
-/*******************************************
- * Function: VerifyDOB()
- * Purpose : Validates the date of birth,
- *           calculates the user's age, and
- *           displays or hides the parent
- *           information section when needed.
- * Inputs  : None - Gets the date of birth
- *           directly from the DOB input field.
- * Output  : Shows the parent information fields
- *           for users aged 12–17 and hides them
- *           for users aged 18–90 or invalid ages.
- *******************************************/
-function VerifyDOB()
+function LoginSuccess(serverData, serverStatus)
 {
-    // Display a message in the console when this function runs.
-    console.log('inside VerifyDOB function');
+    // Display the response message returned by the server.
+    //console.log(serverData);
+    $('#displayMessage').text(serverData.message);
 
-    // Retrieve the date of birth entered by the user.
-    const DOB = $('#DOB').val();
+    // Display the status of the successful AJAX request.
+    console.log(serverStatus);
 
-    // If no date of birth has been entered, hide the parent section.
-    if (!DOB)
-    {
-        $('#parentSection').hide();
+    if (serverStatus === "success")
+        window.location.replace("start.html");
+}
 
-        // Remove the required attribute and clear the parent fields.
-        $('#parentName, #parentEmail').prop('required', false).val('');
-        return;
-    }
 
-    // Convert the date of birth string into a JavaScript Date object.
-    const birthDate = new Date(DOB + "T00:00:00");
+/*************************************************
+ * Function: errorHandler()
+ * Purpose : Handles errors that occur during AJAX
+ *           requests to the server.
+ * Inputs  : jqXHR - Contains the server response
+ *                   and HTTP status information.
+ *           textStatus - Describes the type of error.
+ *           errorThrown - Contains the error message.
+ * Outputs : Logs the HTTP status, error details,
+ *           and server response to the console.
+ *           Displays the server's error message if
+ *           one is available in the JSON response.
+ *************************************************/
+function errorHandler(jqXHR, textStatus, errorThrown)
+{
+    console.log("Inside err");
 
-    // Get the current date and time.
-    const today = new Date();
+   // Display the HTTP status code returned by the server.
+    console.log("HTTP Status:", jqXHR.status);
 
-    // Reject invalid dates and dates that are today or in the future.
-    if (Number.isNaN(birthDate.getTime()) ||
-        birthDate >= new Date(today.getFullYear(), today.getMonth(), today.getDate()))
-    {
-        // Hide the parent section when the date is invalid.
-        $('#parentSection').hide();
+    //Display the status of the AJAX request.
+    console.log("Text Status:", textStatus);
 
-        // Display an error message in the console.
-        console.log("Enter a valid date of birth in the past.");
-        return;
-    }
+    //Display the error message, if one was provided.
+    console.log("Error Thrown:", errorThrown);
 
-    // Calculate the user's age using the difference between the years.
-    let age = today.getFullYear() - birthDate.getFullYear();
+    //Display the full response received from the server.
+    console.log("Response Text:", jqXHR.responseText.message);
 
-    // Check whether the user's birthday has occurred yet this year.
-    const birthdayNotOccurred =
-        today.getMonth() < birthDate.getMonth() ||
-        (today.getMonth() === birthDate.getMonth() &&
-         today.getDate() < birthDate.getDate());
-
-    // If the birthday has not occurred yet, subtract one from the age.
-    if (birthdayNotOccurred)
-        age--;
-
-    // Allow registration only for users between 12 and 90 years old.
-    if (age < 12 || age > 90)
-    {
-        // Hide the parent section for users outside the permitted age range.
-        $('#parentSection').hide();
-
-        // Make the parent fields optional and clear their values.
-        $('#parentName, #parentEmail').prop('required', false).val('');
-
-        // Display an error message in the console.
-        console.log("You must be between 12 and 90 years old.");
-        return;
-    }
-
-    // Users aged 12–17 must provide parent or guardian information.
-    if (age < 18)
-    {
-        // Display the parent information section.
-        $('#parentSection').show();
-
-        // Make the parent name and email fields required.
-        $('#parentName, #parentEmail').prop('required', true);
-    }
+    // Check whether the server returned a JSON error message.
+    if (jqXHR.responseJSON && jqXHR.responseJSON.message)
+        // Print the error message provided by the server.
+        //console.log("Error:", jqXHR.responseJSON.message);
+        $('#displayMessage').text(jqXHR.responseJSON.message);
     else
-    {
-        // Users aged 18 or older do not need to provide parent information.
-        $('#parentSection').hide();
-
-        // Make the parent fields optional and clear any previous values.
-        $('#parentName, #parentEmail').prop('required', false).val('');
-    }
+        // If no JSON error message exists, display the AJAX error.
+        console.error("AJAX error:", textStatus, errorThrown);
 }
-
 
 /*******************************************
  * Function: MakeAjaxCall

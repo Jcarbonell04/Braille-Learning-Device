@@ -26,17 +26,13 @@ namespace BrailleWebApp
         }
 
         // Checks whether a password matches its stored hash.
-        public static bool VerifyPassword(
-            string password,
-            string storedHash)
+        public static bool VerifyPassword(string password,string storedHash)
         {
             // Separate the salt and hash.
             string[] parts = storedHash.Split(':');
 
             if (parts.Length != 2)
-            {
                 return false;
-            }
 
             byte[] salt = Convert.FromBase64String(parts[0]);
             byte[] expectedHash = Convert.FromBase64String(parts[1]);
@@ -51,10 +47,7 @@ namespace BrailleWebApp
             );
 
             // Compare hashes without an ordinary early-exit comparison.
-            return CryptographicOperations.FixedTimeEquals(
-                actualHash,
-                expectedHash
-            );
+            return CryptographicOperations.FixedTimeEquals( actualHash,expectedHash);
         }
     }
 }
