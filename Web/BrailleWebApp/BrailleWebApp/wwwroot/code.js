@@ -13,164 +13,218 @@ $(() =>
 
 });
 
+
+/*******************************************
+ * Function: register()
+ * Purpose : Validates the registration form
+ *           and sends the user's information
+ *           to the server to create an account.
+ * Inputs  : None - Retrieves the username,
+ *           first name, last name, and password
+ *           from the HTML input fields.
+ * Output  : Displays validation error messages
+ *           if any input is invalid; otherwise,
+ *           sends a POST request to the server.
+ *******************************************/
 function register()
 {
     // Display a message in the console when the Register button is clicked.
-    console.log('register button hass been clicked');
+    console.log('register button has been clicked');
 
     // Get the values entered by the user in the registration form.
     let userName = $('#rUsername').val();
     let firstName = $('#FirstName').val();
     let lastName = $('#LastName').val();
     let password = $('#rPassword').val();
+
+    // Get the HTML element where validation messages will be displayed.
     let messageDisplay = $('#displayMessage');
 
-   // Validate the username using the validateUsername() function.
-   //The function returns null if the username is valid.
+    // Validate the username using the validateUsername() function.
+    // The function returns null if the username is valid.
     let usernameError = validateUsername(userName);
 
-   // Stop registration if the username is invalid.
+    // Stop registration if the username is invalid.
     if (usernameError !== null)
     {
-       // Move the cursor to the username field.
-        $('#Username').focus();
+        // Move the cursor to the username field.
+        $('#rUsername').focus();
 
-       // Display the reason the username is invalid.
+        // Display the reason the username is invalid.
         messageDisplay.text(usernameError);
         return;
     }
 
-    //Check whether the first name is empty or contains only spaces.
+    // Check whether the first name is empty or contains only spaces.
     if (firstName.trim() === "")
     {
-       // Move the cursor to the first name field.
+        // Move the cursor to the first name field.
         $('#FirstName').focus();
 
-        //Display an error message and stop registration.
-        console.log("first name can't be empty");
-        messageDisplay.text("first name can't be empty");
+        // Display an error message and stop registration.
+        messageDisplay.text("First name can't be empty.");
         return;
     }
 
-    //Check whether the last name is empty or contains only spaces.
+    // Check whether the last name is empty or contains only spaces.
     if (lastName.trim() === "")
     {
-       // Move the cursor to the last name field.
+        // Move the cursor to the last name field.
         $('#LastName').focus();
 
-        //Display an error message and stop registration.
-        messageDisplay.text("last name can't be empty");
+        // Display an error message and stop registration.
+        messageDisplay.text("Last name can't be empty.");
         return;
     }
 
-   
-    //Check whether the password meets the required strength rules.
+    // Check whether the password meets the required strength rules.
+    // The function returns null if the password is valid.
     let passwordError = checkPasswordStrength(password);
 
-   // Stop registration if the password does not meet those rules.
-    if (passwordError !== null)
-    {
-        //Move the cursor to the password field.
-        $('#password').focus();
+    // Stop registration if the password does not meet the requirements.
+    if (passwordError !== null) {
+        // Move the cursor to the password field.
+        $('#rPassword').focus();
 
-        //Display the password validation error.
-        //console.log(passwordError);
+        // Display the password validation error.
         messageDisplay.text(passwordError);
         return;
     }
 
     // Create an object containing the registration information.
-    // The property names must match the data expected by the server.
+    // The property names must match the data expected by the C# server.
     let data =
     {
         UserName: userName,
-        FirstName: firstName,
-        LastName: lastName,
+        FirstName: firstName.trim(),
+        LastName: lastName.trim(),
         Password: password
     };
 
     // Send the registration data to the server using an HTTP POST request.
-    // RegisterionSucess() runs if the request succeeds.
-    // errorHandler() runs if the request fails.
-    MakeAjaxCall(baseUrl + "/register", "POST", data, "JSON", RegistrationSuccess,errorHandler);
-}
-
-
-
-function login()
-{
-    console.log('log in button has been preesed');
-    let userName = $('#lUsername').val().trim();
-    let password = $('#lPassword').val();
-   let displayMessage = $('#displayMessage');
-
-    if (userName === "")
-    {
-        $('#lUsername').focus();
-
-        displayMessage.text("Username is required.");
-
-        return;
-    }
-        
-
-    if (password === "")
-    {
-        $('#lPassword').focus();
-        displayMessage.text("Password is required.");
-        return;
-
-    }
-      
-
-    let data =
-    {
-        UserName: userName,
-        Password: password
-    };
-
-    // Send the registration data to the server using an HTTP POST request.
-    // RegisterionSucess() runs if the request succeeds.
-    // errorHandler() runs if the request fails.
-    MakeAjaxCall(baseUrl + "/login", "POST", data, "JSON", LoginSuccess, errorHandler);
+    // baseUrl + "/register" specifies the registration endpoint.
+    // "POST" specifies the HTTP request method.
+    // data contains the user's registration information.
+    // "JSON" specifies the expected response data type in MakeAjaxCall.
+    // RegistrationSuccess runs if the AJAX request succeeds.
+    // errorHandler runs if the AJAX request fails.
+    MakeAjaxCall(baseUrl + "/register","POST",data,"JSON",RegistrationSuccess,errorHandler);
 }
 
 
 /*******************************************
- * Function: checkPasswordStrength
- * Purpose : check password strength
- * Inputs  : password string 
- * Output  : 
+ * Function: login()
+ * Purpose : Validates the login input fields
+ *           and sends the login credentials
+ *           to the server for authentication.
+ * Inputs  : None - Retrieves the username and
+ *           password from the HTML input fields.
+ * Output  : Displays validation messages if
+ *           inputs are missing; otherwise,
+ *           sends a POST request to the server.
+ *******************************************/
+function login()
+{
+    // Display a message in the console when the login button is pressed.
+    console.log('log in button has been pressed');
+
+    // Get the username from the input field and remove leading/trailing spaces.
+    let userName = $('#lUsername').val().trim();
+
+    // Get the password entered by the user.
+    let password = $('#lPassword').val();
+
+    // Get the HTML element where validation and server messages will be displayed.
+    let displayMessage = $('#displayMessage');
+
+    // Check whether the username is empty.
+    if (userName === "")
+    {
+        // Move the cursor to the username field.
+        $('#lUsername').focus();
+
+        // Display an error message to the user.
+        displayMessage.text("Username is required.");
+
+        // Stop the function because the username is missing.
+        return;
+    }
+
+    // Check whether the password is empty.
+    if (password === "")
+    {
+        // Move the cursor to the password field.
+        $('#lPassword').focus();
+
+        // Display an error message to the user.
+        displayMessage.text("Password is required.");
+
+        // Stop the function because the password is missing.
+        return;
+    }
+
+    // Create an object containing the login credentials.
+    // The property names must match the fields expected by the C# server.
+    let data =
+    {
+        UserName: userName,
+        Password: password
+    };
+
+    // Send the login data to the server using an HTTP POST request.
+    // baseUrl + "/login" specifies the login endpoint URL.
+    // "POST" specifies the HTTP request method.
+    // data contains the username and password.
+    // "JSON" specifies the expected response data type in MakeAjaxCall.
+    // LoginSuccess runs if the AJAX request succeeds.
+    // errorHandler runs if the AJAX request fails.
+    MakeAjaxCall(baseUrl + "/login", "POST", data, "JSON", LoginSuccess, errorHandler);
+}
+
+
+
+/*******************************************
+ * Function: checkPasswordStrength()
+ * Purpose : Checks whether a password meets
+ *           the required strength rules.
+ * Inputs  : password - The password string
+ *           entered by the user.
+ * Output  : Returns an error message if a
+ *           rule fails; otherwise, returns null.
  *******************************************/
 function checkPasswordStrength(password)
 {
-    // Check if the password is empty
+    // Check whether the password is empty or missing.
     if (!password)
         return "Password is required.";
 
-    // Check minimum length
+    // Check that the password contains at least 8 characters.
     if (password.length < 8)
         return "Password must be at least 8 characters long.";
 
-    // Require at least one uppercase letter
+    // Check that the password contains at least one uppercase letter (A-Z).
     if (!/[A-Z]/.test(password))
         return "Password must contain an uppercase letter.";
 
-    // Require at least one lowercase letter
+    // Check that the password contains at least one lowercase letter (a-z).
     if (!/[a-z]/.test(password))
         return "Password must contain a lowercase letter.";
 
-    // Require at least one number
+    // Check that the password contains at least one digit (0-9).
     if (!/[0-9]/.test(password))
         return "Password must contain a number.";
 
-    // Require at least one special character
+    // Check that the password contains at least one special character.
+    // Any character that is not an uppercase letter, lowercase letter,
+    // or digit satisfies this rule.
     if (!/[^a-zA-Z0-9]/.test(password))
         return "Password must contain a special character.";
 
-    // No validation errors
+    // All password requirements have been satisfied.
+    // Return null to indicate that there are no validation errors.
     return null;
 }
+
 
 
 /*******************************************
@@ -216,41 +270,44 @@ function validateUsername(username)
 
 
 /*******************************************
- * Function: RegisterionSucess()
+ * Function: RegistrationSuccess()
  * Purpose : Handles a successful response
  *           from the server after registration.
- * Inputs  : serverdata - Contains the response
+ * Inputs  : serverData - Contains the response
  *           data returned by the server.
  *           serverStatus - Indicates the status
  *           of the successful AJAX request.
- * Output  : Displays the server response data
- *           and request status in the console.
+ * Output  : Displays the server message and
+ *           redirects to the start page.
  *******************************************/
 function RegistrationSuccess(serverData, serverStatus)
 {
-    // Display the response message returned by the server.
-    //console.log(serverData);
-     $('#displayMessage').text(serverData.message);
-    // Display the status of the successful AJAX request.
-    //console.log(serverStatus);
-    if (serverStatus === "success")
-        window.location.replace("start.html");
-}
+    // Display the message returned by the server.
+    $('#displayMessage').text(serverData.message);
 
+    // Display the AJAX request status in the browser console.
+    console.log(serverStatus);
+
+    // Check whether the AJAX request completed successfully.
+    if (serverStatus === "success") 
+        // Redirect the user to the start page inside PrivatePages.
+        window.location.replace("/PrivatePages/start.html");
+    
+}
 
 function LoginSuccess(serverData, serverStatus)
 {
-    // Display the response message returned by the server.
-    //console.log(serverData);
+
     $('#displayMessage').text(serverData.message);
 
-    // Display the status of the successful AJAX request.
+    // Display the AJAX request status in the browser console.
     console.log(serverStatus);
 
+    // Check whether the AJAX request completed successfully.
     if (serverStatus === "success")
-        window.location.replace("start.html");
+        // Redirect the user to the start page inside PrivatePages.
+        window.location.replace("/PrivatePages/start.html");
 }
-
 
 /*************************************************
  * Function: errorHandler()
