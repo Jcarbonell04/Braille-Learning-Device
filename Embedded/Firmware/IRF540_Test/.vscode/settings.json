@@ -23,7 +23,7 @@
   "clangd.arguments": [
     "--background-index",
     "--query-driver=**",
-    "--compile-commands-dir=c:\\Users\\Jcarbonell3\\Documents\\GitHub\\Braille-Learning-Device\\Embedded\\Firmware\\IRF540_Test\\build"
+    "--compile-commands-dir=c:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Embedded\\Firmware\\IRF540_Test\\build"
   ],
   "idf.currentSetup": "C:\\esp\\v6.1\\esp-idf",
   "idf.openOcdConfigs": [
@@ -32,5 +32,6 @@
   "idf.customExtraVars": {
     "IDF_TARGET": "esp32s3"
   },
-  "idf.port": "COM4"
+  "idf.port": "COM5",
+  "idf.flashType": "UART"
 }
