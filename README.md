@@ -57,8 +57,8 @@ The typical cost of a refreshable braille display and keyboard can easily be $1,
 
 ### Week 8
 - [ ] Test and debug features added in Week 7
-- [ ] Begin web application development
-- [ ] Develop web application layout and navigation
+- [X] Begin web application development
+- [X] Develop web application layout and navigation
 
 ### Week 9
 - [ ] Submit Progress Report
