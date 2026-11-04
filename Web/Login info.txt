@@ -3,3 +3,7 @@ Password: 4Hq4]2C^ti[z
 
 username: Test123
 password: [N1ohKM3byI9
+
+
+supabase:
+Password: YWW:YD*C7i&^)}H
