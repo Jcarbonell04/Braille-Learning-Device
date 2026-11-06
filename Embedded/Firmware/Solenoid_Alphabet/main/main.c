@@ -118,35 +118,44 @@ void app_main(void)
 {
     setupGPIO();
 
-    ESP_LOGI(TAG, "Starting Braille display test");
+    ESP_LOGI(TAG, "Starting Braille display");
 
     int length = strlen(text);
+    int currentLetter = 0;
 
     while (1)
     {
-        // Loop through each letter
-        for (int i = 0; i < length; i++)
+        // Find current letter
+        int index = findLetterIndex(text[currentLetter]);
+
+        if (index != -1)
         {
-            char letter = text[i];
+            ESP_LOGI(TAG, "Displaying letter: %c", text[currentLetter]);
 
-            // Find letter index
-            int index = findLetterIndex(letter);
-
-            if (index == -1)
-            {
-                ESP_LOGW(TAG, "Invalid character: %c", letter);
-                continue;
-            }
-
-            ESP_LOGI(TAG, "Displaying letter: %c", letter);
-
-            // Display Braille letter
+            // Update all six solenoids
             displayBraille(index);
+        }
 
-            // Wait for button press
-            while (gpio_get_level(BUTTON_PIN) == 1)
+        // Wait for button press
+        while (gpio_get_level(BUTTON_PIN) == 1)
+        {
+            vTaskDelay(pdMS_TO_TICKS(10));
+        }
+
+        // Debounce button
+        vTaskDelay(pdMS_TO_TICKS(50));
+
+        // Check if button is still pressed
+        if (gpio_get_level(BUTTON_PIN) == 0)
+        {
+            ESP_LOGI(TAG, "Button pressed");
+
+            // Move to next letter
+            currentLetter++;
+
+            if (currentLetter >= length)
             {
-                vTaskDelay(pdMS_TO_TICKS(10));
+                currentLetter = 0;
             }
 
             // Wait for button release
@@ -155,14 +164,7 @@ void app_main(void)
                 vTaskDelay(pdMS_TO_TICKS(10));
             }
 
-            // Turn off solenoids
-            clearBraille();
-
-            vTaskDelay(pdMS_TO_TICKS(200));
+            vTaskDelay(pdMS_TO_TICKS(100));
         }
-
-        ESP_LOGI(TAG, "Text completed");
-
-        vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
