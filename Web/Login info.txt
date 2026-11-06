@@ -6,4 +6,5 @@ password: [N1ohKM3byI9
 
 
 supabase:
+username: Learning Braille
 Password: YWW:YD*C7i&^)}H
