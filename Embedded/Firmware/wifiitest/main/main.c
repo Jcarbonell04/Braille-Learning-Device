@@ -22,8 +22,10 @@
 // Non-volatile storage used by the Wi-Fi driver
 #include "nvs_flash.h"
 
+#include "esp_mac.h"
+
 // Wi-Fi network credentials
-#define WIFI_SSID      ""
+#define WIFI_SSID      "CNT-IoT"
 #define WIFI_PASSWORD  ""
 
 // Logging tag used to identify messages from this application
@@ -36,6 +38,7 @@ static bool internet_test_started = false;
 // Function declarations
 static void test_internet(void);
 static void internet_test_task(void *pvParameters);
+static void get_mac_address(void);
 
 
 // WI-FI EVENT HANDLER
@@ -162,6 +165,19 @@ static void test_internet(void)
     esp_http_client_cleanup(client);
 }
 
+// GET ESP32 MAC ADDRESS
+static void get_mac_address(void)
+{
+    uint8_t mac[6];
+
+    // Retrieve the Wi-Fi station MAC address.
+    ESP_ERROR_CHECK(esp_read_mac(mac, ESP_MAC_WIFI_STA));
+
+    // Display the MAC address.
+    ESP_LOGI(TAG, "ESP32 MAC Address: %02X:%02X:%02X:%02X:%02X:%02X",
+             mac[0], mac[1], mac[2],
+             mac[3], mac[4], mac[5]);
+}
 
 
 // MAIN APPLICATION
@@ -170,8 +186,10 @@ static void test_internet(void)
 // event handlers, and starts the Wi-Fi connection.
 void app_main(void)
 {
-    ESP_LOGI(TAG, "Starting ESP32 application...");
+   ESP_LOGI(TAG, "Starting ESP32 application...");
 
+    // Display the ESP32 Wi-Fi MAC address.
+    get_mac_address();
   
     // INITIALIZE NON-VOLATILE STORAGE (NVS)
     // NVS is used by ESP-IDF to store persistent configuration
@@ -260,3 +278,5 @@ void app_main(void)
 
     ESP_LOGI(TAG, "Wi-Fi initialization complete.");
 }
+
+

@@ -6,5 +6,5 @@ password: [N1ohKM3byI9
 
 
 supabase:
-username: Learning Braille
+Email: aklamanusamuel@gmail.com 
 Password: YWW:YD*C7i&^)}H
