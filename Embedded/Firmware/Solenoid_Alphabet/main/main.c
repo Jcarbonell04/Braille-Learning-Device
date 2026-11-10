@@ -58,7 +58,7 @@ int braille[26][6] = {
 char alphabet[] = "abcdefghijklmnopqrstuvwxyz";
 
 // Text to convert to Braille
-char text[] = "hello";
+char text[] = "helloworld";
 
 // Find the index of a letter in the alphabet
 int findLetterIndex(char letter)
