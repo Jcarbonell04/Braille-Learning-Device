@@ -4,9 +4,17 @@ $(() =>
     console.log("page load");
 
     $('#Logout').on('click', Logout);
+    GetLessons()
+   
 });
 
-function Logout() {
+function GetLessons()
+{
+    console.log("inside get lesson function");
+    MakeAjaxCall(baseUrl + "/GetLessons", "GET", {}, "JSON", LessonsSucess, errorHandler);
+}
+function Logout()
+{
     console.log('login button has been clicked');
 
     MakeAjaxCall(
@@ -25,6 +33,50 @@ function Logout() {
     )
 }
 
+function LessonsSucess(serverData, serverStatus)
+{
+    console.log(serverData)
+    console.log(serverStatus)
+
+}
+
+/*************************************************
+ * Function: errorHandler()
+ * Purpose : Handles errors that occur during AJAX
+ *           requests to the server.
+ * Inputs  : jqXHR - Contains the server response
+ *                   and HTTP status information.
+ *           textStatus - Describes the type of error.
+ *           errorThrown - Contains the error message.
+ * Outputs : Logs the HTTP status, error details,
+ *           and server response to the console.
+ *           Displays the server's error message if
+ *           one is available in the JSON response.
+ *************************************************/
+function errorHandler(jqXHR, textStatus, errorThrown) {
+    console.log("Inside err");
+
+    // Display the HTTP status code returned by the server.
+    console.log("HTTP Status:", jqXHR.status);
+
+    //Display the status of the AJAX request.
+    console.log("Text Status:", textStatus);
+
+    //Display the error message, if one was provided.
+    console.log("Error Thrown:", errorThrown);
+
+    //Display the full response received from the server.
+    console.log("Response Text:", jqXHR.responseText.message);
+
+    // Check whether the server returned a JSON error message.
+    if (jqXHR.responseJSON && jqXHR.responseJSON.message)
+        // Print the error message provided by the server.
+        console.log("Error:", jqXHR.responseJSON.message);
+       // $('#displayMessage').text(jqXHR.responseJSON.message);
+    else
+        // If no JSON error message exists, display the AJAX error.
+        console.error("AJAX error:", textStatus, errorThrown);
+}
 function MakeAjaxCall(serverURL, reqMethod, clientData, severRepnseType, success, errorHandler)
 {
     console.log("Inside MakeAjaxCall function");

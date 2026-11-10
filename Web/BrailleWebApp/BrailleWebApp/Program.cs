@@ -255,6 +255,16 @@ app.MapGet("/api/device/test", () =>
 })
 .AllowAnonymous();
 
+
+app.MapGet("/GetLessons", async (AppDbContext db) =>
+{
+    var lessons = await db.Lessons
+        .OrderBy(l => l.LessonId)
+        .ToListAsync();
+
+    return Results.Ok(lessons);
+});
+
 // Registers a new user by validating their information,
 // checking for duplicate usernames, hashing the password,
 // and saving the new user to the database.

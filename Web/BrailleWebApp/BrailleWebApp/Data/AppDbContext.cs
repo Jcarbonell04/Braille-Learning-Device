@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using BrailleWebApp.Models;
 using Microsoft.EntityFrameworkCore;
@@ -13,6 +14,8 @@ public partial class AppDbContext : DbContext
     }
 
     public virtual DbSet<User> Users { get; set; }
+
+    public virtual DbSet<Lesson> Lessons { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -45,6 +48,14 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnType("timestamp without time zone");
+        });
+
+        modelBuilder.Entity<Lesson>(entity =>
+        {
+            entity.HasKey(e => e.LessonId)
+                .HasName("Lessons_pkey");
+
+            entity.ToTable("Lessons");
         });
 
         OnModelCreatingPartial(modelBuilder);
