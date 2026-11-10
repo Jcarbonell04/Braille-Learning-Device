@@ -24,13 +24,16 @@
 
 #include "esp_mac.h"
 
+
 // Wi-Fi network credentials
 #define WIFI_SSID      "CNT-IoT"
 #define WIFI_PASSWORD  ""
+//#define WIFI_SSID       "Weizor"
+//#define WIFI_PASSWORD  "miagborfa"
+#define SERVER_URL "http://192.168.4.60:5080/api/esp32"
 
 // Logging tag used to identify messages from this application
 static const char *TAG = "WIFI";
-
 // Tracks whether the internet test task has already started.
 // Prevents multiple HTTP tests from starting for the same connection.
 static bool internet_test_started = false;
@@ -102,7 +105,6 @@ static void internet_test_task(void *pvParameters)
     // Delete this task after the test is completed.
     vTaskDelete(NULL);
 }
-
 
 // TEST INTERNET CONNECTION
 // Sends an HTTPS GET request to example.com.
@@ -256,13 +258,11 @@ void app_main(void)
     // Copy the Wi-Fi password into the password field.
     snprintf((char *)wifi_config.sta.password,sizeof(wifi_config.sta.password),"%s", WIFI_PASSWORD);
 
-
    
     // SET WI-FI MODE
     // Configure the ESP32 to operate in station mode.
     // The ESP32 will connect to an existing Wi-Fi router.
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
-
 
    
     // APPLY WI-FI CONFIGURATION
@@ -278,5 +278,3 @@ void app_main(void)
 
     ESP_LOGI(TAG, "Wi-Fi initialization complete.");
 }
-
-
