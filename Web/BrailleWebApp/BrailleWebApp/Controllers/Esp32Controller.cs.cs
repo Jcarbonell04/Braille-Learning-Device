@@ -1,5 +1,7 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Concurrent;
+using System.Threading;
 
 namespace BrailleWebApp.Controllers;
 
@@ -7,6 +9,12 @@ namespace BrailleWebApp.Controllers;
 [Route("api/esp32")]
 public class Esp32Controller : ControllerBase
 {
+    // Store characters received from the ESP32.
+    private static readonly ConcurrentQueue<CharacterEvent> receivedCharacters = new();
+
+    // Give every received character a unique ID.
+    private static long nextCharacterId = 0;
+
     [HttpGet("test")]
     public IActionResult TestConnection()
     {
@@ -15,7 +23,7 @@ public class Esp32Controller : ControllerBase
         return Ok("Hello ESP32! Backend is working.");
     }
 
-    // Receive character from ESP32
+    // Receive character from ESP32.
     [HttpPost("character")]
     public IActionResult ReceiveCharacter([FromBody] CharacterRequest request)
     {
@@ -24,20 +32,65 @@ public class Esp32Controller : ControllerBase
             return BadRequest("Character is required.");
         }
 
-        Console.WriteLine(
-            $"Received character: {request.Character}"
-        );
+        string character = request.Character.Trim().ToUpper();
+
+        long characterId = Interlocked.Increment(ref nextCharacterId);
+
+        // Store the character and its unique ID.
+        receivedCharacters.Enqueue(new CharacterEvent
+        {
+            Id = characterId,
+            Character = character
+        });
+
+        // Keep the queue from growing indefinitely.
+        while (receivedCharacters.Count > 1000)
+        {
+            receivedCharacters.TryDequeue(out _);
+        }
+
+        Console.WriteLine($"Received character: {character}");
 
         return Ok(new
         {
             message = "Character received successfully!",
-            character = request.Character
+            character = character,
+            id = characterId
+        });
+    }
+
+    // Allow the lesson page to retrieve new characters.
+    [HttpGet("characters")]
+    public IActionResult GetCharacters([FromQuery] long afterId = 0)
+    {
+        var characters = receivedCharacters
+            .Where(c => c.Id > afterId)
+            .OrderBy(c => c.Id)
+            .ToList();
+
+        return Ok(characters);
+    }
+
+    // Get the ID of the latest received character.
+    [HttpGet("characters/latest")]
+    public IActionResult GetLatestCharacterId()
+    {
+        return Ok(new
+        {
+            latestId = Interlocked.Read(ref nextCharacterId)
         });
     }
 }
 
-// JSON request model
+// JSON request model.
 public class CharacterRequest
 {
+    public string Character { get; set; } = string.Empty;
+}
+
+// Represents a received character.
+public class CharacterEvent
+{
+    public long Id { get; set; }
     public string Character { get; set; } = string.Empty;
 }

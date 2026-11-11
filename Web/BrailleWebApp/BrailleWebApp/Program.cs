@@ -263,7 +263,24 @@ app.MapGet("/GetLessons", async (AppDbContext db) =>
         .ToListAsync();
 
     return Results.Ok(lessons);
-});
+})
+.RequireAuthorization();
+
+
+app.MapGet("/GetLesson/{lessonId:int}", async (int lessonId, AppDbContext db) =>
+{
+    var lesson = await db.Lessons
+        .FirstOrDefaultAsync(l => l.LessonId == lessonId);
+    Console.WriteLine($"LessonId: {lessonId}");
+
+    if (lesson == null)
+    {
+        return Results.NotFound();
+    }
+
+    return Results.Ok(lesson);
+})
+.RequireAuthorization();
 
 // Registers a new user by validating their information,
 // checking for duplicate usernames, hashing the password,

@@ -5,9 +5,15 @@ $(() =>
 
     $('#Logout').on('click', Logout);
     MakeAjaxCall(baseUrl + "/GetLessons", "GET", {}, "JSON", LessonsSucess, errorHandler);
-   
+    $('#lessonTable').on('click', '.startLesson', StartLessons)
 });
 
+function StartLessons()
+{
+   let lessonId = $(this).data('lesson-id');
+
+    window.location.href = `/PrivatePages/lesson.html?lessonId=${lessonId}`;
+}
 
 function Logout()
 {
@@ -53,9 +59,9 @@ function CreateLessonsTable(classes)
     $.each(classes, function (index, item)
     {
         let button = $('<button>')
-            .text('Retrieve')
-            .addClass('retrieve-btn')
-            .attr('id', item.lessonId); 
+            .text('Start')
+            .addClass('startLesson')
+            .attr('data-lesson-id', item.lessonId);
 
         let row = $('<tr>');
         row.append($('<td>').append(button));
@@ -84,7 +90,8 @@ function CreateLessonsTable(classes)
  *           Displays the server's error message if
  *           one is available in the JSON response.
  *************************************************/
-function errorHandler(jqXHR, textStatus, errorThrown) {
+function errorHandler(jqXHR, textStatus, errorThrown)
+{
     console.log("Inside err");
 
     // Display the HTTP status code returned by the server.
