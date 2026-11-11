@@ -40,7 +40,7 @@
               "RelativeDocumentMoniker": "BrailleWebApp\\Program.cs",
               "ToolTip": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Program.cs",
               "RelativeToolTip": "BrailleWebApp\\Program.cs",
-              "ViewState": "AgIAALoBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAPQAAAAAAAAAAAAuwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-11T01:05:41.463Z",
               "EditorCaption": ""
@@ -53,7 +53,7 @@
               "RelativeDocumentMoniker": "BrailleWebApp\\Controllers\\Esp32Controller.cs.cs",
               "ToolTip": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Controllers\\Esp32Controller.cs.cs",
               "RelativeToolTip": "BrailleWebApp\\Controllers\\Esp32Controller.cs.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAApAAAAAAAAAA==",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwBkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-11T01:03:54.315Z",
               "EditorCaption": ""
@@ -80,8 +80,7 @@
               "RelativeToolTip": "BrailleWebApp\\PrivatePages\\code.js",
               "ViewState": "AgIAAFcAAAAAAAAAAAAYwA8AAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-10-28T17:02:42.643Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-28T17:02:42.643Z"
             },
             {
               "$type": "Document",
