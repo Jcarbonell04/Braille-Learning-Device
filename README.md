@@ -79,6 +79,7 @@ The typical cost of a refreshable braille display and keyboard can easily be $1,
 - [ ] Send text to the Braille display
 - [ ] Display incoming text on the Braille cell
 
+## A BIT BEHIND WHERE WE WANT TO BE
 ### Week 12
 - [ ] Add web application user commands and settings
 - [ ] Add device navigation using Braille keyboard controls
