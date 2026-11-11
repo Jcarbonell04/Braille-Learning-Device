@@ -11,16 +11,16 @@
 #define SOLENOID_COUNT 6
 
 gpio_num_t controlPins[6] = {
-    GPIO_NUM_4,
-    GPIO_NUM_5,
-    GPIO_NUM_6,
-    GPIO_NUM_7,
-    GPIO_NUM_15,
-    GPIO_NUM_16
+    GPIO_NUM_40,
+    GPIO_NUM_39,
+    GPIO_NUM_38,
+    GPIO_NUM_37,
+    GPIO_NUM_36,
+    GPIO_NUM_35
 };
 
 // GPIO pin for the button
-#define BUTTON_PIN GPIO_NUM_8
+#define BUTTON_PIN GPIO_NUM_13
 
 static const char *TAG = "BRAILLE";
 
