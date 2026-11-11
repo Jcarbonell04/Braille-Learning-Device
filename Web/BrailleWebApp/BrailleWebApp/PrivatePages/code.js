@@ -4,21 +4,16 @@ $(() =>
     console.log("page load");
 
     $('#Logout').on('click', Logout);
-    GetLessons()
+    MakeAjaxCall(baseUrl + "/GetLessons", "GET", {}, "JSON", LessonsSucess, errorHandler);
    
 });
 
-function GetLessons()
-{
-    console.log("inside get lesson function");
-    MakeAjaxCall(baseUrl + "/GetLessons", "GET", {}, "JSON", LessonsSucess, errorHandler);
-}
+
 function Logout()
 {
     console.log('login button has been clicked');
 
-    MakeAjaxCall(
-        `${baseUrl}/logout`,
+    MakeAjaxCall(`${baseUrl}/logout`,
         'POST',
         null,
         'JSON',
@@ -37,8 +32,44 @@ function LessonsSucess(serverData, serverStatus)
 {
     console.log(serverData)
     console.log(serverStatus)
+    CreateLessonsTable(serverData)
+}
+
+function CreateLessonsTable(classes)
+{
+
+    let tablediv = $("#lessonTable");
+    tablediv.empty();
+    let table = $('<table>')
+    let thead = $('<thead>');
+    let headerRow = $('<tr>');
+    headerRow.append($('<th>').text('Start Lesson'));
+    headerRow.append($('<th>').text('Lesson Title'));
+    headerRow.append($('<th>').text('Lesson Description'));
+    thead.append(headerRow);
+    table.append(thead);
+
+    let tbody = $('<tbody>');
+    $.each(classes, function (index, item)
+    {
+        let button = $('<button>')
+            .text('Retrieve')
+            .addClass('retrieve-btn')
+            .attr('id', item.lessonId); 
+
+        let row = $('<tr>');
+        row.append($('<td>').append(button));
+        row.append($('<td>').text(item.title));
+        row.append($('<td>').text(item.description));
+        tbody.append(row);
+    });
+
+    table.append(tbody);
+
+    tablediv.append(table);
 
 }
+
 
 /*************************************************
  * Function: errorHandler()

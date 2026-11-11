@@ -161,4 +161,3 @@ C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\B
 C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\m6syrev6ke-{0}-fcoi9oswty-fcoi9oswty.gz
 C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\wk53bnctks-{0}-bvfpzqcqwx-bvfpzqcqwx.gz
 C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\compressed\vs3drak6tx-{0}-na91bb7osr-na91bb7osr.gz
-C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
