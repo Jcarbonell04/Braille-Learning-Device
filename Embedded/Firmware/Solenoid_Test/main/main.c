@@ -56,3 +56,37 @@ void app_main(void)
         }
     }
 }
+
+
+
+// #include <stdio.h>
+// #include "freertos/FreeRTOS.h"
+// #include "freertos/task.h"
+// #include "driver/gpio.h"
+// #include "esp_log.h"
+
+// #define SOLENOID_PIN GPIO_NUM_40
+
+// static const char *TAG = "SOLENOID TEST";
+
+// void app_main(void)
+// {
+//     gpio_reset_pin(SOLENOID_PIN);
+//     gpio_set_direction(SOLENOID_PIN, GPIO_MODE_OUTPUT);
+//     gpio_set_level(SOLENOID_PIN, 0);
+
+//     ESP_LOGI(TAG, "Testing Solenoid 1");
+
+//     while (1)
+//     {
+//         ESP_LOGI(TAG, "Solenoid 1 ON");
+//         gpio_set_level(SOLENOID_PIN, 1);
+
+//         vTaskDelay(pdMS_TO_TICKS(1000));
+
+//         ESP_LOGI(TAG, "Solenoid 1 OFF");
+//         gpio_set_level(SOLENOID_PIN, 0);
+
+//         vTaskDelay(pdMS_TO_TICKS(1000));
+//     }
+// }
