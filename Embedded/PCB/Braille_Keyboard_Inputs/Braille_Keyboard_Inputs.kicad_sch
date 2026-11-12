@@ -7782,7 +7782,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "0b051b4c-caf8-46fd-befc-8258f2547c28")
 		(property "Reference" "CH7"
 			(at 219.456 34.036 0)
@@ -7942,7 +7942,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "1868af5a-aca8-477b-9223-f9aabb782fbc")
 		(property "Reference" "CH9"
 			(at 126.746 105.156 0)
@@ -8181,7 +8181,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "35c766a6-6137-4cf0-9ea5-1a89acb2e64e")
 		(property "Reference" "J2"
 			(at 233.172 116.84 0)
@@ -8571,7 +8571,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "3e454d21-5ad4-4c2b-86db-c705819bfe4d")
 		(property "Reference" "CH3"
 			(at 107.696 34.036 0)
@@ -9047,7 +9047,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "68e22291-2c65-4137-b88f-f0df7ed84550")
 		(property "Reference" "S1"
 			(at 113.284 159.004 0)
@@ -9263,7 +9263,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "69248f39-5ff7-44e4-a249-febdc3c6fe1a")
 		(property "Reference" "CH11"
 			(at 172.466 105.156 0)
@@ -9420,7 +9420,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "69a5db50-1375-4564-b4a6-a06eff7bf803")
 		(property "Reference" "CH2"
 			(at 84.836 34.036 0)
@@ -9499,7 +9499,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "72533312-a1ce-49a4-b9de-c34a165e68c0")
 		(property "Reference" "CH6"
 			(at 196.596 34.036 0)
@@ -10124,7 +10124,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "95b39b4d-4a14-4842-915e-b36cbd9bf649")
 		(property "Reference" "CH8"
 			(at 242.316 34.036 0)
@@ -10203,7 +10203,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "9be62797-d181-4264-a1a2-b530926e2017")
 		(property "Reference" "J1"
 			(at 214.63 55.88 0)
@@ -10824,7 +10824,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "bfba9a6f-fd1c-4dee-9ad1-5a19d95249fa")
 		(property "Reference" "CH1"
 			(at 61.976 34.036 0)
@@ -11145,7 +11145,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "cfcb1597-3d17-4f69-9532-65f1c95e09ad")
 		(property "Reference" "CH10"
 			(at 149.606 105.156 0)
@@ -11224,7 +11224,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "d1a13192-9cb9-4572-8702-0f28f8e492d3")
 		(property "Reference" "CH4"
 			(at 130.556 34.036 0)
@@ -11381,7 +11381,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "d290bcaf-fc97-4873-8a81-80a69df8ac04")
 		(property "Reference" "CH5"
 			(at 173.736 34.036 0)
@@ -11461,7 +11461,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "d7c1151a-3d79-4c52-87cf-3b9a788a9993")
 		(property "Reference" "U1"
 			(at 59.69 84.074 0)
@@ -11507,6 +11507,17 @@
 		)
 		(property "Description" ""
 			(at 53.34 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Library" "C:\\Users\\PC\\Downloads\\Freenove+ESP32S3-Wroom-Lite-Model.stl"
+			(at 59.69 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
