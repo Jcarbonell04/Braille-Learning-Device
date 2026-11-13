@@ -131,6 +131,80 @@ string privateFolder = Path.GetFullPath(
 // Determine content types for HTML, CSS, JavaScript, and images.
 var contentTypeProvider = new FileExtensionContentTypeProvider();
 
+
+//////////////////////////////////////////////////////////////////////////////
+app.MapGet("/api/device/test", () =>
+{
+    return Results.Ok(new
+    {
+        message = "ESP32 connected successfully!"
+    });
+})
+.AllowAnonymous();
+
+
+// Store characters received from the ESP32.
+var receivedCharacters = new List<ReceivedCharacter>();
+
+long nextCharacterId = 0;
+
+object characterLock = new object();
+
+
+// Receive a character from the ESP32.
+app.MapPost("/api/esp32/characters", (Esp32CharacterRequest request) =>
+{
+    if (string.IsNullOrWhiteSpace(request.Character) ||
+        request.Character.Length != 1 ||
+        !char.IsLetter(request.Character[0]))
+    {
+        return Results.BadRequest(new
+        {
+            message = "Please send a single letter."
+        });
+    }
+
+    string character = request.Character.ToUpperInvariant();
+
+    ReceivedCharacter newCharacter;
+
+    lock (characterLock)
+    {
+        nextCharacterId++;
+
+        newCharacter = new ReceivedCharacter(
+            nextCharacterId,
+            character
+        );
+
+        receivedCharacters.Add(newCharacter);
+    }
+
+    Console.WriteLine($"ESP32 received character: {character}");
+
+    return Results.Ok(newCharacter);
+})
+.AllowAnonymous();
+
+
+// Retrieve new characters from the ESP32.
+app.MapGet("/api/esp32/characters", (long afterId) =>
+{
+    List<ReceivedCharacter> newCharacters;
+
+    lock (characterLock)
+    {
+        newCharacters = receivedCharacters
+            .Where(c => c.Id > afterId)
+            .ToList();
+    }
+
+    return Results.Ok(newCharacters);
+})
+.AllowAnonymous();
+//////////////////////////////////////////////////////////////////////////
+
+
 // Only authenticated users can request files through this endpoint.
 app.MapGet("/PrivatePages/{**filePath}", (string? filePath) =>
 {
@@ -246,14 +320,14 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.MapGet("/api/device/test", () =>
-{
-    return Results.Ok(new
-    {
-        message = "ESP32 connected successfully!"
-    });
-})
-.AllowAnonymous();
+//app.MapGet("/api/device/test", () =>
+//{
+//    return Results.Ok(new
+//    {
+//        message = "ESP32 connected successfully!"
+//    });
+//})
+//.AllowAnonymous();
 
 
 app.MapGet("/GetLessons", async (AppDbContext db) =>
@@ -430,6 +504,19 @@ app.MapPost("/login", async (LoginData ld,AppDbContext db,HttpContext httpContex
 // Apply the configured rate limit to help prevent repeated login attempts.
 .RequireRateLimiting("LoginLimit");
 
+
+
+
+app.MapPost("/api/test-post", () =>
+{
+    Console.WriteLine("TEST POST ENDPOINT REACHED");
+
+    return Results.Ok(new { message = "POST is working!" });
+});
+
+
+
+
 // Register controller endpoints.
 app.MapControllers();
 
@@ -514,3 +601,8 @@ static string? ValidatePassword(string? password)
 record class RegistrationData(string UserName,string FirstName,string LastName,string Password);
 
 record class LoginData(string UserName,string Password);
+
+// ADDED CHAR STORES IN MEM
+record class Esp32CharacterRequest(string? Character);
+
+record class ReceivedCharacter(long Id, string Character);

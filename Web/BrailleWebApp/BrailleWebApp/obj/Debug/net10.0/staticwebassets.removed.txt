@@ -1,0 +1,3 @@
+C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\index.html
+C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\style.css
+C:\Users\aseye\source\repos\CMPE2965\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\code.js
