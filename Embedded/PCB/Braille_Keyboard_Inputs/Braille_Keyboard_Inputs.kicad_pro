@@ -550,7 +550,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
-      "step": "../3DModel/Braille_Keyboard_Inputs.step",
+      "step": "../3DModel/Braille_Keyboard_Inputs_V2.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""

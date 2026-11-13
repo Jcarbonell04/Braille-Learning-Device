@@ -5057,498 +5057,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Switch:SW_SLW-864574-5A-RA-N-D"
-		(layer "F.Cu")
-		(uuid "8590176f-7fdd-47e2-a1b6-385e252cc52a")
-		(at 92.24 53.01 180)
-		(property "Reference" "S1"
-			(at -6.04 0.93 0)
-			(layer "F.SilkS")
-			(uuid "41963178-322a-40b0-8de1-12b8f7c0cf4b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "SLW-864574-5A-RA-N-D"
-			(at -0.02 8.48 0)
-			(layer "F.Fab")
-			(uuid "3e353ad1-6566-4fa9-8521-3ca6f741bb9a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "caf086b7-a5a9-49b5-9928-5afed82482dd")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "8.6 x 4.5 x 6.2 mm, 5 mm Raised Slide Actuator, Right Angle, Through Hole, Slide Switch"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a700e7d0-80ed-458e-8dcb-f87ec77a4b2a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MF" "Same Sky"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9f2ad3cf-5f47-4507-8ca2-ccadfe45f6a3")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Package" "Package"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "05da0e94-9513-43af-ac6f-9eabd4eeae87")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Price" "None"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d8501bdc-a31b-4825-a531-201ca56f45de")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Check_prices" "https://www.snapeda.com/parts/SLW-864574-5A-RA-N-D/Same+Sky/view-part/?ref=eda"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0b91ab13-c653-477a-b396-76b1acc14482")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "STANDARD" "Manufacturer Recommendations"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9fc12c62-5eb0-4861-b743-e025d7911ba7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARTREV" "1.01"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "760d2358-5f69-4aa9-9d72-a2bc06c6f1f2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "SnapEDA_Link" "https://www.snapeda.com/parts/SLW-864574-5A-RA-N-D/Same+Sky/view-part/?ref=snap"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "26b81eb2-8272-46b2-b831-a8d30e3b8ff9")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MP" "SLW-864574-5A-RA-N-D"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "76bc08ef-0014-4366-b315-c21b1a8993b3")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Purchase-URL" "https://www.snapeda.com/api/url_track_click_mouser/?unipart_id=16012329&manufacturer=Same Sky&part_name=SLW-864574-5A-RA-N-D&search_term=slw-864574-5a-ra-n-d"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "08285c93-6dd6-467f-aa0d-609b22cdeabd")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Availability" "In Stock"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3b534537-01c6-4bc5-99b8-46ca80056ecc")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MANUFACTURER" "Same Sky"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0c340e38-6b1b-47d4-bf53-6f0a36bac3df")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/68e22291-2c65-4137-b88f-f0df7ed84550")
-		(sheetname "/")
-		(sheetfile "Braille_Keyboard_Inputs.kicad_sch")
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 4.3 2.25)
-			(end 4.3 1.42)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "85cd3118-7639-4a5f-ad17-0933eb897e5a")
-		)
-		(fp_line
-			(start 4.3 -1.42)
-			(end 4.3 -2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "43db31ec-0727-4dd9-a685-d61368f4a065")
-		)
-		(fp_line
-			(start 4.3 -2.25)
-			(end -4.3 -2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7fde7562-33c2-42c7-ad11-d4f28273b23a")
-		)
-		(fp_line
-			(start 1.75 2.25)
-			(end 4.3 2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "501dcc0d-e0c6-437e-a044-25256e06e32a")
-		)
-		(fp_line
-			(start -1.75 2.25)
-			(end 1.75 2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "99865819-b75a-4bad-9afc-794d9320ef0d")
-		)
-		(fp_line
-			(start -4.3 2.25)
-			(end -1.75 2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "2cdafa86-2037-421d-96b1-959aacb2f4fc")
-		)
-		(fp_line
-			(start -4.3 2.25)
-			(end -4.3 1.42)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d276afa0-c58e-4887-9747-b51319b570d7")
-		)
-		(fp_line
-			(start -4.3 -2.25)
-			(end -4.3 -1.42)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c6813e9f-e682-485c-9407-b21930f79c1b")
-		)
-		(fp_circle
-			(center -5.4 0)
-			(end -5.3 0)
-			(stroke
-				(width 0.2)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "61ff0f76-6d63-480f-a996-82688e41dba3")
-		)
-		(fp_line
-			(start 4.9 7.5)
-			(end 4.9 -2.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "694e6d8f-53e4-4989-ba4d-0999a6e16baa")
-		)
-		(fp_line
-			(start 4.9 -2.5)
-			(end -4.9 -2.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "e203db51-d419-4ca5-b139-a3959a6051c3")
-		)
-		(fp_line
-			(start -4.9 7.5)
-			(end 4.9 7.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "4ea3b045-4963-4628-a0f5-826af14bb56d")
-		)
-		(fp_line
-			(start -4.9 -2.5)
-			(end -4.9 7.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "30b5df1c-7a6e-4cbd-8513-05ffd8adec10")
-		)
-		(fp_line
-			(start 4.3 2.25)
-			(end 4.3 -2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "3f22994a-f755-4320-967b-ff7d8eb2d4a3")
-		)
-		(fp_line
-			(start 4.3 -2.25)
-			(end -4.3 -2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "4028eac6-c9d0-40da-b176-bd46d3bcb629")
-		)
-		(fp_line
-			(start 1.75 7.25)
-			(end 1.75 2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "604b7633-72c6-48c6-84c0-05070a9ae1ab")
-		)
-		(fp_line
-			(start 1.75 2.25)
-			(end 4.3 2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "82fa9da8-a69e-4547-a1a0-6e207e1d6ed9")
-		)
-		(fp_line
-			(start -1.75 7.25)
-			(end 1.75 7.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "9aff565b-c750-44e1-889c-07527a4ab7e6")
-		)
-		(fp_line
-			(start -1.75 2.25)
-			(end 1.75 2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "4dc9d1ec-2951-43d2-8bb1-c52bba1df470")
-		)
-		(fp_line
-			(start -1.75 2.25)
-			(end -1.75 7.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "91897821-91b4-4bcd-a12a-782fbf7709e0")
-		)
-		(fp_line
-			(start -4.3 2.25)
-			(end -1.75 2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "17e9dcf2-069b-4577-a683-391b4bf2d788")
-		)
-		(fp_line
-			(start -4.3 -2.25)
-			(end -4.3 2.25)
-			(stroke
-				(width 0.127)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "f9f59c6f-88eb-4769-9f95-3d05b332cc09")
-		)
-		(fp_circle
-			(center -5.4 0)
-			(end -5.3 0)
-			(stroke
-				(width 0.2)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "e9d73e10-b525-48f2-8b73-27bf1fec82c7")
-		)
-		(pad "1" thru_hole rect
-			(at -2 0 180)
-			(size 1.308 1.308)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "unconnected-(S1-Pad1)")
-			(pintype "passive+no_connect")
-			(solder_mask_margin 0.102)
-			(uuid "901d92f7-6c34-4a88-ac19-aad550cf3289")
-		)
-		(pad "2" thru_hole circle
-			(at 0 0 180)
-			(size 1.308 1.308)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(J3-Pin_1)")
-			(pintype "passive")
-			(solder_mask_margin 0.102)
-			(uuid "1543ffad-5e8b-4114-b727-40aaa74abdc3")
-		)
-		(pad "3" thru_hole circle
-			(at 2 0 180)
-			(size 1.308 1.308)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(U3-VI)")
-			(pintype "passive")
-			(solder_mask_margin 0.102)
-			(uuid "643d6c8d-f9a6-4bb2-90ea-0a2525c2ed7b")
-		)
-		(pad "SH1" thru_hole oval
-			(at -4.1 0 180)
-			(size 1.1 2.2)
-			(drill oval 0.7 1.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(solder_mask_margin 0.102)
-			(uuid "b20b0a7d-a218-4bb2-8d72-59976d5f4c48")
-		)
-		(pad "SH2" thru_hole oval
-			(at 4.1 0 180)
-			(size 1.1 2.2)
-			(drill oval 0.7 1.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(solder_mask_margin 0.102)
-			(uuid "18e15b81-d323-43e8-97d2-ebc91a05aaac")
-		)
-		(embedded_fonts no)
-		(model "C:/Users/PC/Documents/Github/Braille-Learning-Device/Embedded/PCB/3DModel/SLW-864574-5A-RA-N-D.step"
-			(offset
-				(xyz -0.5 8.5 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 90 -180 -180)
-			)
-		)
-	)
 	(footprint "Switch_Keyboard_Kailh:SW_Kailh_Choc_V1"
 		(layer "F.Cu")
 		(uuid "92b3157c-4b34-4d8c-9581-6ba64d8583bb")
@@ -11628,6 +11136,513 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Switch:SW_SLW-864574-5A-RA-N-D"
+		(layer "B.Cu")
+		(uuid "8590176f-7fdd-47e2-a1b6-385e252cc52a")
+		(at 92.24 53.01)
+		(property "Reference" "S1"
+			(at -6.04 -0.93 0)
+			(layer "B.SilkS")
+			(uuid "41963178-322a-40b0-8de1-12b8f7c0cf4b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SLW-864574-5A-RA-N-D"
+			(at -0.02 -8.48 0)
+			(layer "B.Fab")
+			(uuid "3e353ad1-6566-4fa9-8521-3ca6f741bb9a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "caf086b7-a5a9-49b5-9928-5afed82482dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "8.6 x 4.5 x 6.2 mm, 5 mm Raised Slide Actuator, Right Angle, Through Hole, Slide Switch"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a700e7d0-80ed-458e-8dcb-f87ec77a4b2a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MF" "Same Sky"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9f2ad3cf-5f47-4507-8ca2-ccadfe45f6a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Package" "Package"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "05da0e94-9513-43af-ac6f-9eabd4eeae87")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Price" "None"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d8501bdc-a31b-4825-a531-201ca56f45de")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Check_prices" "https://www.snapeda.com/parts/SLW-864574-5A-RA-N-D/Same+Sky/view-part/?ref=eda"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0b91ab13-c653-477a-b396-76b1acc14482")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "STANDARD" "Manufacturer Recommendations"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9fc12c62-5eb0-4861-b743-e025d7911ba7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "PARTREV" "1.01"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "760d2358-5f69-4aa9-9d72-a2bc06c6f1f2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SnapEDA_Link" "https://www.snapeda.com/parts/SLW-864574-5A-RA-N-D/Same+Sky/view-part/?ref=snap"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "26b81eb2-8272-46b2-b831-a8d30e3b8ff9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MP" "SLW-864574-5A-RA-N-D"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "76bc08ef-0014-4366-b315-c21b1a8993b3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Purchase-URL" "https://www.snapeda.com/api/url_track_click_mouser/?unipart_id=16012329&manufacturer=Same Sky&part_name=SLW-864574-5A-RA-N-D&search_term=slw-864574-5a-ra-n-d"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "08285c93-6dd6-467f-aa0d-609b22cdeabd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Availability" "In Stock"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3b534537-01c6-4bc5-99b8-46ca80056ecc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MANUFACTURER" "Same Sky"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0c340e38-6b1b-47d4-bf53-6f0a36bac3df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/68e22291-2c65-4137-b88f-f0df7ed84550")
+		(sheetname "/")
+		(sheetfile "Braille_Keyboard_Inputs.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -4.3 -2.25)
+			(end -4.3 -1.42)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "d276afa0-c58e-4887-9747-b51319b570d7")
+		)
+		(fp_line
+			(start -4.3 -2.25)
+			(end -1.75 -2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "2cdafa86-2037-421d-96b1-959aacb2f4fc")
+		)
+		(fp_line
+			(start -4.3 2.25)
+			(end -4.3 1.42)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "c6813e9f-e682-485c-9407-b21930f79c1b")
+		)
+		(fp_line
+			(start -1.75 -2.25)
+			(end 1.75 -2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "99865819-b75a-4bad-9afc-794d9320ef0d")
+		)
+		(fp_line
+			(start 1.75 -2.25)
+			(end 4.3 -2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "501dcc0d-e0c6-437e-a044-25256e06e32a")
+		)
+		(fp_line
+			(start 4.3 -2.25)
+			(end 4.3 -1.42)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "85cd3118-7639-4a5f-ad17-0933eb897e5a")
+		)
+		(fp_line
+			(start 4.3 1.42)
+			(end 4.3 2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "43db31ec-0727-4dd9-a685-d61368f4a065")
+		)
+		(fp_line
+			(start 4.3 2.25)
+			(end -4.3 2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "7fde7562-33c2-42c7-ad11-d4f28273b23a")
+		)
+		(fp_circle
+			(center -5.4 0)
+			(end -5.3 0)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "61ff0f76-6d63-480f-a996-82688e41dba3")
+		)
+		(fp_line
+			(start -4.9 -7.5)
+			(end 4.9 -7.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "4ea3b045-4963-4628-a0f5-826af14bb56d")
+		)
+		(fp_line
+			(start -4.9 2.5)
+			(end -4.9 -7.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "30b5df1c-7a6e-4cbd-8513-05ffd8adec10")
+		)
+		(fp_line
+			(start 4.9 -7.5)
+			(end 4.9 2.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "694e6d8f-53e4-4989-ba4d-0999a6e16baa")
+		)
+		(fp_line
+			(start 4.9 2.5)
+			(end -4.9 2.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "e203db51-d419-4ca5-b139-a3959a6051c3")
+		)
+		(fp_line
+			(start -4.3 -2.25)
+			(end -1.75 -2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "17e9dcf2-069b-4577-a683-391b4bf2d788")
+		)
+		(fp_line
+			(start -4.3 2.25)
+			(end -4.3 -2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "f9f59c6f-88eb-4769-9f95-3d05b332cc09")
+		)
+		(fp_line
+			(start -1.75 -7.25)
+			(end 1.75 -7.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "9aff565b-c750-44e1-889c-07527a4ab7e6")
+		)
+		(fp_line
+			(start -1.75 -2.25)
+			(end -1.75 -7.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "91897821-91b4-4bcd-a12a-782fbf7709e0")
+		)
+		(fp_line
+			(start -1.75 -2.25)
+			(end 1.75 -2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "4dc9d1ec-2951-43d2-8bb1-c52bba1df470")
+		)
+		(fp_line
+			(start 1.75 -7.25)
+			(end 1.75 -2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "604b7633-72c6-48c6-84c0-05070a9ae1ab")
+		)
+		(fp_line
+			(start 1.75 -2.25)
+			(end 4.3 -2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "82fa9da8-a69e-4547-a1a0-6e207e1d6ed9")
+		)
+		(fp_line
+			(start 4.3 -2.25)
+			(end 4.3 2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "3f22994a-f755-4320-967b-ff7d8eb2d4a3")
+		)
+		(fp_line
+			(start 4.3 2.25)
+			(end -4.3 2.25)
+			(stroke
+				(width 0.127)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "4028eac6-c9d0-40da-b176-bd46d3bcb629")
+		)
+		(fp_circle
+			(center -5.4 0)
+			(end -5.3 0)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "e9d73e10-b525-48f2-8b73-27bf1fec82c7")
+		)
+		(pad "1" thru_hole rect
+			(at -2 0)
+			(size 1.308 1.308)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "unconnected-(S1-Pad1)")
+			(pintype "passive+no_connect")
+			(solder_mask_margin 0.102)
+			(uuid "901d92f7-6c34-4a88-ac19-aad550cf3289")
+		)
+		(pad "2" thru_hole circle
+			(at 0 0)
+			(size 1.308 1.308)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(J3-Pin_1)")
+			(pintype "passive")
+			(solder_mask_margin 0.102)
+			(uuid "1543ffad-5e8b-4114-b727-40aaa74abdc3")
+		)
+		(pad "3" thru_hole circle
+			(at 2 0)
+			(size 1.308 1.308)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(U3-VI)")
+			(pintype "passive")
+			(solder_mask_margin 0.102)
+			(uuid "643d6c8d-f9a6-4bb2-90ea-0a2525c2ed7b")
+		)
+		(pad "SH1" thru_hole oval
+			(at -4.1 0)
+			(size 1.1 2.2)
+			(drill oval 0.7 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(solder_mask_margin 0.102)
+			(uuid "b20b0a7d-a218-4bb2-8d72-59976d5f4c48")
+		)
+		(pad "SH2" thru_hole oval
+			(at 4.1 0)
+			(size 1.1 2.2)
+			(drill oval 0.7 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(solder_mask_margin 0.102)
+			(uuid "18e15b81-d323-43e8-97d2-ebc91a05aaac")
+		)
+		(embedded_fonts no)
+		(model "C:/Users/PC/Documents/Github/Braille-Learning-Device/Embedded/PCB/3DModel/SLW-864574-5A-RA-N-D.step"
+			(offset
+				(xyz -0.5 8.5 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 90 -180 -180)
 			)
 		)
 	)
