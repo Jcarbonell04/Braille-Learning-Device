@@ -59,17 +59,17 @@ public class Esp32Controller : ControllerBase
         });
     }
 
-    // Allow the lesson page to retrieve new characters.
-    [HttpGet("characters")]
-    public IActionResult GetCharacters([FromQuery] long afterId = 0)
-    {
-        var characters = receivedCharacters
-            .Where(c => c.Id > afterId)
-            .OrderBy(c => c.Id)
-            .ToList();
+    //// Allow the lesson page to retrieve new characters.
+    //[HttpGet("characters")]
+    //public IActionResult GetCharacters([FromQuery] long afterId = 0)
+    //{
+    //    var characters = receivedCharacters
+    //        .Where(c => c.Id > afterId)
+    //        .OrderBy(c => c.Id)
+    //        .ToList();
 
-        return Ok(characters);
-    }
+    //    return Ok(characters);
+    //}
 
     // Get the ID of the latest received character.
     [HttpGet("characters/latest")]

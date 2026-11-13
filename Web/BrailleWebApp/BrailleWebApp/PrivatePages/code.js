@@ -12,6 +12,9 @@ function StartLessons()
 {
    let lessonId = $(this).data('lesson-id');
 
+    console.log("Lesson ID:", lessonId);
+    console.log("Navigating to:", `/PrivatePages/lesson.html?lessonId=${lessonId}`);
+
     window.location.href = `/PrivatePages/lesson.html?lessonId=${lessonId}`;
 }
 

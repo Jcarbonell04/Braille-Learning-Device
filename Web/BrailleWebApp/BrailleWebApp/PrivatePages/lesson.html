@@ -1,33 +1,120 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
-    <title></title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js"></script>
+
+    <title>Braille Typing Lesson</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="lessons.js"></script>
+
+    <style>
+        .lesson-container {
+            max-width: 700px;
+            margin: 40px auto;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .target-sequence {
+            font-size: 35px;
+            letter-spacing: 8px;
+            margin: 30px 0;
+        }
+
+        .sequence-letter {
+            color: gray;
+        }
+
+        .active-letter {
+            color: blue;
+            background-color: lightblue;
+            border-radius: 5px;
+            padding: 5px;
+        }
+
+        .completed-letter {
+            color: green;
+        }
+
+        .lesson-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        .stat {
+            padding: 15px;
+        }
+
+            .stat h2 {
+                margin-bottom: 5px;
+            }
+
+        progress {
+            width: 100%;
+            height: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
 </head>
+
 <body>
+
     <main class="lesson-container">
+
         <h1 id="lessonTitle">Loading lesson...</h1>
 
-        <p>Type the following letter using your Braille keyboard:</p>
+        <p>Type the following letters using your Braille keyboard:</p>
 
-        <div id="targetLetter" class="target-letter">?</div>
+        <div id="targetSequence" class="target-sequence"></div>
+
+        <div class="lesson-stats">
+
+            <div class="stat">
+                <h2 id="accuracy">0%</h2>
+                <p>Accuracy</p>
+            </div>
+
+            <div class="stat">
+                <h2 id="wpm">0.0</h2>
+                <p>WPM</p>
+            </div>
+
+            <div class="stat">
+                <h2 id="timer">00:00</h2>
+                <p>Time</p>
+            </div>
+
+        </div>
 
         <div class="lesson-progress">
+
             <h2>Progress</h2>
+
             <p id="correctCount">Correct: 0 / 10</p>
+
             <p id="incorrectCount">Incorrect: 0</p>
 
             <progress id="progressBar" value="0" max="10"></progress>
+
         </div>
 
         <div class="lesson-feedback">
+
             <p id="feedback">Waiting for your first attempt...</p>
+
             <p id="receivedCharacter"></p>
+
         </div>
 
         <button id="backButton">Back to Lessons</button>
+
     </main>
 
 </body>

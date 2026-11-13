@@ -15,7 +15,8 @@ using System.Security.Claims;
 using System.Text.RegularExpressions;
 using System.Threading.RateLimiting;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Model;
-
+using Microsoft.Extensions.FileProviders;
+using System.IO;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -120,7 +121,15 @@ app.UseAuthorization();
 
 // Serve the default page and public static files from wwwroot.
 app.UseDefaultFiles();
+
 app.UseStaticFiles();
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(
+        Path.Combine(builder.Environment.ContentRootPath, "PrivatePages")),
+    RequestPath = "/PrivatePages"
+});
 
 
 

@@ -77,22 +77,6 @@
   },
   {
     "ContainingType": "BrailleWebApp.Controllers.Esp32Controller",
-    "Method": "GetCharacters",
-    "RelativePath": "api/esp32/characters",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "afterId",
-        "Type": "System.Int64",
-        "IsRequired": false
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "BrailleWebApp.Controllers.Esp32Controller",
     "Method": "GetLatestCharacterId",
     "RelativePath": "api/esp32/characters/latest",
     "HttpMethod": "GET",

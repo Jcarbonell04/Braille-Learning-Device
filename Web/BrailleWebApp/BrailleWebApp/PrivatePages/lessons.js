@@ -1,25 +1,29 @@
 ﻿
 let baseUrl = "http://localhost:5275";
-//let baseUrl = "http://localhost:5080";
 let lessonId;
 let targetLetter = "";
 
+const requiredCharacters = 10;
+
 let correctAttempts = 0;
 let incorrectAttempts = 0;
+let totalAttempts = 0;
 
-const requiredCorrectAttempts = 10;
+let currentPosition = 0;
+let targetSequence = "";
 
 let lastCharacterId = 0;
 let pollingTimer = null;
 let isPolling = false;
+
+let startTime = null;
+let endTime = null;
 
 $(() => {
 
     console.log("Lesson page loaded.");
 
     const urlParams = new URLSearchParams(window.location.search);
-
-    // IMPORTANT: Assign to the global variable.
     lessonId = urlParams.get('lessonId');
 
     console.log("Selected Lesson:", lessonId);
@@ -29,10 +33,8 @@ $(() => {
         return;
     }
 
-    // Load selected lesson.
     LoadLesson();
 
-    // Return to lessons page.
     $("#backButton").on("click", function () {
 
         if (pollingTimer !== null) {
@@ -57,14 +59,22 @@ function LoadLesson() {
         success: function (lesson) {
 
             console.log("Full lesson response:", lesson);
-            console.log("Lesson properties:", Object.keys(lesson));
+            console.log("Lesson letter:", lesson.letter);
 
             targetLetter = String(lesson.letter).toUpperCase();
 
-            $("#lessonTitle").text(lesson.title);
-            $("#targetLetter").text(targetLetter);
+            console.log("Target letter:", targetLetter);
 
-            StartCharacterPolling();
+            $("#lessonTitle").text(lesson.title);
+
+            targetSequence = targetLetter.repeat(requiredCharacters);
+
+            console.log("Target sequence:", targetSequence);
+
+            DisplaySequence();
+            UpdateProgress();
+
+            InitializeCharacterPolling();
 
         },
 
@@ -73,12 +83,85 @@ function LoadLesson() {
             console.log("Unable to load lesson:", xhr.responseText);
 
             $("#lessonTitle").text("Unable to load lesson.");
+
         }
+
     });
+
 }
 
 
-// Start polling for new ESP32 characters.
+// Display the letters the student needs to type.
+function DisplaySequence() {
+
+    let sequenceHTML = "";
+
+    for (let i = 0; i < targetSequence.length; i++) {
+
+        sequenceHTML += '<span class="sequence-letter" id="letter' + i + '">' +
+            targetSequence[i] + '</span> ';
+
+    }
+
+    $("#targetSequence").html(sequenceHTML);
+
+    console.log("Displaying sequence:", $("#targetSequence").html());
+
+    HighlightNextLetter();
+
+}
+
+// Highlight the next letter.
+function HighlightNextLetter() {
+
+    $(".sequence-letter").removeClass("active-letter completed-letter");
+
+    for (let i = 0; i < currentPosition; i++) {
+        $("#letter" + i).addClass("completed-letter");
+    }
+
+    if (currentPosition < requiredCharacters) {
+        $("#letter" + currentPosition).addClass("active-letter");
+    }
+
+}
+
+
+// Get the latest existing character ID before starting.
+function InitializeCharacterPolling() {
+
+    $.ajax({
+
+        url: baseUrl + "/api/esp32/characters?afterId=0",
+        type: "GET",
+        dataType: "json",
+
+        success: function (characters) {
+
+            characters.forEach(function (item) {
+
+                lastCharacterId = Math.max(lastCharacterId, item.id);
+
+            });
+
+            console.log("Starting from character ID:", lastCharacterId);
+
+            StartCharacterPolling();
+
+        },
+
+        error: function (xhr) {
+
+            console.error("Could not initialize character polling:", xhr.responseText);
+
+        }
+
+    });
+
+}
+
+
+// Start checking for new ESP32 characters.
 function StartCharacterPolling() {
 
     if (pollingTimer !== null) {
@@ -92,27 +175,39 @@ function StartCharacterPolling() {
     }, 500);
 
     console.log("Character polling started.");
+
 }
 
 
 // Check character received from ESP32.
 function CheckCharacter(character) {
 
-    if (!targetLetter || correctAttempts >= requiredCorrectAttempts) {
+    if (currentPosition >= requiredCharacters) {
         return;
     }
 
     character = String(character).trim().toUpperCase();
 
+    if (startTime === null) {
+        startTime = Date.now();
+    }
+
+    totalAttempts++;
+
     $("#receivedCharacter").text("You entered: " + character);
 
-    if (character === targetLetter) {
+    let expectedCharacter = targetSequence[currentPosition];
+
+    if (character === expectedCharacter) {
 
         correctAttempts++;
+        currentPosition++;
 
         $("#feedback")
             .text("Correct! Well done!")
             .css("color", "green");
+
+        HighlightNextLetter();
 
     }
     else {
@@ -127,41 +222,95 @@ function CheckCharacter(character) {
 
     UpdateProgress();
 
-    if (correctAttempts >= requiredCorrectAttempts) {
-
+    if (currentPosition >= requiredCharacters) {
         CompleteLesson();
-
     }
+
 }
 
 
-// Update lesson progress on screen.
+// Calculate elapsed time in seconds.
+function GetElapsedTime() {
+
+    if (startTime === null) {
+        return 0;
+    }
+
+    let currentTime = endTime !== null ? endTime : Date.now();
+
+    return Math.floor((currentTime - startTime) / 1000);
+
+}
+
+
+// Format time as minutes and seconds.
+function FormatTime(seconds) {
+
+    let minutes = Math.floor(seconds / 60);
+    let remainingSeconds = seconds % 60;
+
+    return String(minutes).padStart(2, '0') + ":" +
+        String(remainingSeconds).padStart(2, '0');
+
+}
+
+
+// Calculate and display progress, accuracy and WPM.
 function UpdateProgress() {
 
+    let accuracy = 0;
+    let wpm = 0;
+
+    if (totalAttempts > 0) {
+        accuracy = (correctAttempts / totalAttempts) * 100;
+    }
+
+    let elapsedSeconds = GetElapsedTime();
+
+    if (elapsedSeconds > 0) {
+        wpm = (correctAttempts / 5) / (elapsedSeconds / 60);
+    }
+
     $("#correctCount").text(
-        "Correct: " + correctAttempts + " / " + requiredCorrectAttempts
+        "Correct: " + correctAttempts + " / " + requiredCharacters
     );
 
     $("#incorrectCount").text(
         "Incorrect: " + incorrectAttempts
     );
 
-    $("#progressBar").val(correctAttempts);
+    $("#accuracy").text(
+        Math.round(accuracy) + "%"
+    );
+
+    $("#wpm").text(
+        wpm.toFixed(1)
+    );
+
+    $("#timer").text(
+        FormatTime(elapsedSeconds)
+    );
+
+    $("#progressBar").val(currentPosition);
+
 }
 
 
 // Complete lesson.
 function CompleteLesson() {
 
+    endTime = Date.now();
+
+    UpdateProgress();
+
     $("#feedback")
         .text("Congratulations! You completed this lesson!")
         .css("color", "green");
 
-    $("#targetLetter").text("✓");
+    $("#targetSequence").text(targetSequence);
 
     $("#backButton").text("Return to Lessons");
 
-    // Stop polling after lesson completion.
     if (pollingTimer !== null) {
         clearInterval(pollingTimer);
         pollingTimer = null;
@@ -169,14 +318,17 @@ function CompleteLesson() {
 
     console.log("Lesson completed!");
 
-    // Save results to UserProgress later.
+    console.log("Accuracy:", $("#accuracy").text());
+    console.log("WPM:", $("#wpm").text());
+    console.log("Time:", $("#timer").text());
+
 }
 
 
 // Retrieve new characters from ESP32 backend.
 function GetNewCharacters() {
 
-    if (isPolling || correctAttempts >= requiredCorrectAttempts) {
+    if (isPolling || currentPosition >= requiredCharacters) {
         return;
     }
 
@@ -193,10 +345,8 @@ function GetNewCharacters() {
 
             characters.forEach(function (item) {
 
-                // Update the last retrieved character ID.
                 lastCharacterId = Math.max(lastCharacterId, item.id);
 
-                // Check received character.
                 CheckCharacter(item.character);
 
             });
@@ -219,4 +369,5 @@ function GetNewCharacters() {
         }
 
     });
+
 }
