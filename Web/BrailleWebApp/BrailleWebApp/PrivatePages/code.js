@@ -1,4 +1,4 @@
-﻿let baseUrl = "https://localhost:7088";
+﻿let baseUrl = "http://localhost:5275";
 $(() =>
 {
     console.log("page load");

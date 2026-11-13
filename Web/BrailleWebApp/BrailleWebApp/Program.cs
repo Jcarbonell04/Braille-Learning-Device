@@ -97,7 +97,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("FrontendOnly", policy =>
     {
         policy
-            .WithOrigins("https://localhost:7088")
+            .WithOrigins("http://localhost:5275")
             .AllowAnyHeader()
             .AllowAnyMethod();
     });

@@ -1,20 +1,26 @@
 ﻿
-let baseUrl = "https://localhost:7088";
+let baseUrl = "http://localhost:5275";
+//let baseUrl = "http://localhost:5080";
 let lessonId;
 let targetLetter = "";
+
 let correctAttempts = 0;
 let incorrectAttempts = 0;
+
 const requiredCorrectAttempts = 10;
+
 let lastCharacterId = 0;
 let pollingTimer = null;
 let isPolling = false;
 
-$(() =>
-{
-    console.log("on lesson page load");
+$(() => {
+
+    console.log("Lesson page loaded.");
+
     const urlParams = new URLSearchParams(window.location.search);
 
-    let lessonId = urlParams.get('lessonId');
+    // IMPORTANT: Assign to the global variable.
+    lessonId = urlParams.get('lessonId');
 
     console.log("Selected Lesson:", lessonId);
 
@@ -23,27 +29,36 @@ $(() =>
         return;
     }
 
-    // Load the selected lesson.
+    // Load selected lesson.
     LoadLesson();
 
-    // Return to the lessons page.
+    // Return to lessons page.
     $("#backButton").on("click", function () {
+
+        if (pollingTimer !== null) {
+            clearInterval(pollingTimer);
+        }
+
         window.location.href = "/PrivatePages/start.html";
     });
 
 });
 
 
+// Load lesson information from backend.
 function LoadLesson() {
 
     $.ajax({
+
         url: baseUrl + "/GetLesson/" + lessonId,
         type: "GET",
         dataType: "json",
 
         success: function (lesson) {
 
-            // Adjust these property names if your model uses different names.
+            console.log("Full lesson response:", lesson);
+            console.log("Lesson properties:", Object.keys(lesson));
+
             targetLetter = String(lesson.letter).toUpperCase();
 
             $("#lessonTitle").text(lesson.title);
@@ -54,14 +69,33 @@ function LoadLesson() {
         },
 
         error: function (xhr) {
-            console.log(xhr.responseText);
+
+            console.log("Unable to load lesson:", xhr.responseText);
+
             $("#lessonTitle").text("Unable to load lesson.");
         }
     });
 }
 
 
-// Call this whenever a character arrives from the ESP32.
+// Start polling for new ESP32 characters.
+function StartCharacterPolling() {
+
+    if (pollingTimer !== null) {
+        clearInterval(pollingTimer);
+    }
+
+    pollingTimer = setInterval(function () {
+
+        GetNewCharacters();
+
+    }, 500);
+
+    console.log("Character polling started.");
+}
+
+
+// Check character received from ESP32.
 function CheckCharacter(character) {
 
     if (!targetLetter || correctAttempts >= requiredCorrectAttempts) {
@@ -72,8 +106,7 @@ function CheckCharacter(character) {
 
     $("#receivedCharacter").text("You entered: " + character);
 
-    if (character === targetLetter)
-    {
+    if (character === targetLetter) {
 
         correctAttempts++;
 
@@ -82,8 +115,7 @@ function CheckCharacter(character) {
             .css("color", "green");
 
     }
-    else
-    {
+    else {
 
         incorrectAttempts++;
 
@@ -96,12 +128,15 @@ function CheckCharacter(character) {
     UpdateProgress();
 
     if (correctAttempts >= requiredCorrectAttempts) {
+
         CompleteLesson();
+
     }
 }
 
-function UpdateProgress()
-{
+
+// Update lesson progress on screen.
+function UpdateProgress() {
 
     $("#correctCount").text(
         "Correct: " + correctAttempts + " / " + requiredCorrectAttempts
@@ -114,8 +149,9 @@ function UpdateProgress()
     $("#progressBar").val(correctAttempts);
 }
 
-function CompleteLesson()
-{
+
+// Complete lesson.
+function CompleteLesson() {
 
     $("#feedback")
         .text("Congratulations! You completed this lesson!")
@@ -125,21 +161,31 @@ function CompleteLesson()
 
     $("#backButton").text("Return to Lessons");
 
-    // We will save the results to UserProgress next.
+    // Stop polling after lesson completion.
+    if (pollingTimer !== null) {
+        clearInterval(pollingTimer);
+        pollingTimer = null;
+    }
+
+    console.log("Lesson completed!");
+
+    // Save results to UserProgress later.
 }
 
-function GetNewCharacters()
-{
 
-    // Prevent overlapping requests.
-    if (isPolling) {
+// Retrieve new characters from ESP32 backend.
+function GetNewCharacters() {
+
+    if (isPolling || correctAttempts >= requiredCorrectAttempts) {
         return;
     }
 
     isPolling = true;
 
     $.ajax({
+
         url: baseUrl + "/api/esp32/characters?afterId=" + lastCharacterId,
+
         type: "GET",
         dataType: "json",
 
@@ -147,9 +193,10 @@ function GetNewCharacters()
 
             characters.forEach(function (item) {
 
-                lastCharacterId = item.id;
+                // Update the last retrieved character ID.
+                lastCharacterId = Math.max(lastCharacterId, item.id);
 
-                // Send the character to the lesson checker.
+                // Check received character.
                 CheckCharacter(item.character);
 
             });
@@ -157,11 +204,19 @@ function GetNewCharacters()
         },
 
         error: function (xhr) {
-            console.error("Could not retrieve characters:", xhr);
+
+            console.error(
+                "Could not retrieve characters:",
+                xhr.responseText
+            );
+
         },
 
         complete: function () {
+
             isPolling = false;
+
         }
+
     });
 }

@@ -11,5 +11,7 @@ public partial class Lesson
 
     public string? Description { get; set; }
 
-    //public virtual ICollection<UserProgress> UserProgresses { get; set; } = new List<UserProgress>();
+    public string? Letter { get; set; }
+
+    public virtual ICollection<UserProgress> UserProgresses { get; set; } = new List<UserProgress>();
 }

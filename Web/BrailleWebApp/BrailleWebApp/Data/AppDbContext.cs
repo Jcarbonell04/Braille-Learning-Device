@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using BrailleWebApp.Models;
 using Microsoft.EntityFrameworkCore;
@@ -13,9 +12,11 @@ public partial class AppDbContext : DbContext
     {
     }
 
+    public virtual DbSet<Lesson> Lessons { get; set; }
+
     public virtual DbSet<User> Users { get; set; }
 
-    public virtual DbSet<Lesson> Lessons { get; set; }
+    public virtual DbSet<UserProgress> UserProgresses { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -37,6 +38,15 @@ public partial class AppDbContext : DbContext
             .HasPostgresExtension("extensions", "uuid-ossp")
             .HasPostgresExtension("vault", "supabase_vault");
 
+        modelBuilder.Entity<Lesson>(entity =>
+        {
+            entity.HasKey(e => e.LessonId).HasName("Lessons_pkey");
+
+            entity.ToTable("Lesson");
+
+            entity.Property(e => e.Letter).HasMaxLength(10);
+        });
+
         modelBuilder.Entity<User>(entity =>
         {
             entity.HasKey(e => e.UserId).HasName("User_pkey");
@@ -50,12 +60,19 @@ public partial class AppDbContext : DbContext
                 .HasColumnType("timestamp without time zone");
         });
 
-        modelBuilder.Entity<Lesson>(entity =>
+        modelBuilder.Entity<UserProgress>(entity =>
         {
-            entity.HasKey(e => e.LessonId)
-                .HasName("Lessons_pkey");
+            entity.HasKey(e => e.ProgressId).HasName("UserProgress_pkey");
 
-            entity.ToTable("Lessons");
+            entity.ToTable("UserProgress");
+
+            entity.HasOne(d => d.Lesson).WithMany(p => p.UserProgresses)
+                .HasForeignKey(d => d.LessonId)
+                .HasConstraintName("UserProgress_LessonId_fkey");
+
+            entity.HasOne(d => d.User).WithMany(p => p.UserProgresses)
+                .HasForeignKey(d => d.UserId)
+                .HasConstraintName("UserProgress_UserId_fkey");
         });
 
         OnModelCreatingPartial(modelBuilder);

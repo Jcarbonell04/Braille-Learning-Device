@@ -16,4 +16,6 @@ public partial class User
     public DateTime? CreatedAt { get; set; }
 
     public string PasswordHash { get; set; } = null!;
+
+    public virtual ICollection<UserProgress> UserProgresses { get; set; } = new List<UserProgress>();
 }

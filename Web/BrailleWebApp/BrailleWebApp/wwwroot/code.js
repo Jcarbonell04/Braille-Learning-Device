@@ -1,5 +1,5 @@
 // Store the base URL of the ASP.NET Core API.
-let baseUrl = "https://localhost:7088";
+let baseUrl = "http://localhost:5275";
 $(() =>
 {
     // Display a message in the console to confirm the page has loaded.
