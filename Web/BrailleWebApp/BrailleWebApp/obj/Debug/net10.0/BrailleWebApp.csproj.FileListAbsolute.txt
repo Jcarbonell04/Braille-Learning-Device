@@ -298,3 +298,4 @@ C:\Users\PC\Documents\Github\Braille-Learning-Device\Web\BrailleWebApp\BrailleWe
 C:\Users\PC\Documents\Github\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\BrailleWebApp.pdb
 C:\Users\PC\Documents\Github\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\BrailleWebApp.genruntimeconfig.cache
 C:\Users\PC\Documents\Github\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\ref\BrailleWebApp.dll
+C:\Users\PC\Documents\Github\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

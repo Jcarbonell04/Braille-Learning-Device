@@ -1,0 +1,6 @@
+wwwroot\style.css
+wwwroot\index.html
+wwwroot\code.js
+C:\Users\PC\Documents\Github\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\style.css
+C:\Users\PC\Documents\Github\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\index.html
+C:\Users\PC\Documents\Github\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\wwwroot\code.js
