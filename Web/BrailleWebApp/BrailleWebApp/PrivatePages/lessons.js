@@ -130,6 +130,16 @@ function HighlightNextLetter() {
 // Get the latest existing character ID before starting.
 function InitializeCharacterPolling() {
 
+
+    MakeAjaxCall(
+        baseUrl + "/api/esp32/characters?afterId=0",
+        "GET",
+        null,
+        "json",
+        InitializeCharacterSuccess,
+        InitializeCharacterError
+    );
+    /*
     $.ajax({
 
         url: baseUrl + "/api/esp32/characters?afterId=0",
@@ -157,6 +167,7 @@ function InitializeCharacterPolling() {
         }
 
     });
+    */
 
 }
 
@@ -333,10 +344,12 @@ function GetNewCharacters() {
     }
 
     isPolling = true;
+ 
 
+    /*
     $.ajax({
 
-        url: baseUrl + "/api/esp32/characters?afterId=" + lastCharacterId,
+        url: "http://localhost:5080" + "/api/esp32/characters?afterId=" + lastCharacterId,
 
         type: "GET",
         dataType: "json",
@@ -369,5 +382,89 @@ function GetNewCharacters() {
         }
 
     });
+    */
 
+    MakeAjaxCall(
+        "http://localhost:5080/api/esp32/characters?afterId=" + lastCharacterId,
+        "GET",
+        null,
+        "json",
+
+        CharactersSucess,
+
+        CharactersError,
+        function ()
+        {
+
+            isPolling = false;
+
+        }
+    );
+  
+    
+}
+
+function InitializeCharacterError(xhr)
+{
+    console.error(
+        "Could not initialize character polling:",
+        xhr.responseText
+    );
+}
+
+function InitializeCharacterSuccess(characters) {
+    characters.forEach(function (item) {
+        lastCharacterId = Math.max(lastCharacterId, item.id);
+    });
+
+    console.log("Starting from character ID:", lastCharacterId);
+
+    StartCharacterPolling();
+}
+
+function CharactersSucess(characters)
+{
+    characters.forEach(function (item)
+    {
+
+        lastCharacterId = Math.max(lastCharacterId, item.id);
+
+        CheckCharacter(item.character);
+
+    });
+}
+
+function CharactersError(xhr)
+{
+    console.error("Could not retrieve characters:", xhr.responseText);
+}
+function MakeAjaxCall(serverURL, reqMethod, clientData, severRepnseType, success, errorHandler)
+{
+    console.log("Inside MakeAjaxCall function");
+
+    // Create an object for AJAX options
+    let ajaxOptions = {};
+
+    ajaxOptions['url'] = serverURL;
+
+    // Set the HTTP method (e.g., POST)
+    ajaxOptions['type'] = reqMethod;
+
+    // Tell the server that the request body contains JSON
+    ajaxOptions['contentType'] = "application/json; charset=utf-8";
+
+    // Convert the JavaScript object into a JSON string
+    ajaxOptions['data'] = JSON.stringify(clientData);
+
+    // Specify the expected response format
+    ajaxOptions['dataType'] = severRepnseType;
+
+    // Set the success callback
+    ajaxOptions['success'] = success;
+
+    // Set the error callback
+    ajaxOptions['error'] = errorHandler;
+
+    // Perform the AJAX request
+    $.ajax(ajaxOptions);
 }

@@ -25,6 +25,7 @@
 #define WIFI_SSID      "Weizor"
 #define WIFI_PASSWORD  "miagborfa"
 
+//#define BACKEND_URL "http://192.168.4.60:5080/api/esp32/character"
 #define BACKEND_URL "http://192.168.4.60:5080/api/esp32/character"
 
 
