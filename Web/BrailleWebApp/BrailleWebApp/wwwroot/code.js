@@ -1,5 +1,6 @@
 // Store the base URL of the ASP.NET Core API.
-let baseUrl = "http://localhost:5275";
+const baseUrl = window.location.origin;
+//let baseUrl = "http://localhost:5275";
 $(() =>
 {
     // Display a message in the console to confirm the page has loaded.
@@ -324,28 +325,28 @@ function LoginSuccess(serverData, serverStatus)
  *************************************************/
 function errorHandler(jqXHR, textStatus, errorThrown)
 {
-    console.log("Inside err");
+    console.log("Inside errorHandler");
 
-   // Display the HTTP status code returned by the server.
     console.log("HTTP Status:", jqXHR.status);
-
-    //Display the status of the AJAX request.
     console.log("Text Status:", textStatus);
-
-    //Display the error message, if one was provided.
     console.log("Error Thrown:", errorThrown);
 
-    //Display the full response received from the server.
-    console.log("Response Text:", jqXHR.responseText.message);
+    // Display the complete response returned by the server.
+    console.log("Response Text:", jqXHR.responseText);
 
-    // Check whether the server returned a JSON error message.
-    if (jqXHR.responseJSON && jqXHR.responseJSON.message)
-        // Print the error message provided by the server.
-        //console.log("Error:", jqXHR.responseJSON.message);
+    // Display the response headers.
+    console.log("Response Content Type:",
+        jqXHR.getResponseHeader("Content-Type"));
+
+    // Try to retrieve a JSON error message.
+    if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
         $('#displayMessage').text(jqXHR.responseJSON.message);
-    else
-        // If no JSON error message exists, display the AJAX error.
-        console.error("AJAX error:", textStatus, errorThrown);
+    }
+    else {
+        $('#displayMessage').text(
+            "Server error. Please try again later."
+        );
+    }
 }
 
 /*******************************************

@@ -1,71 +1,12 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\privatepages\\lessons.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\privatepages\\lessons.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\privatepages\\code.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\privatepages\\code.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\cmpe2965\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\privatepages\\lesson.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\privatepages\\lesson.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    }
-  ],
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": [
-        {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 2,
-          "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "code.js",
-              "DocumentMoniker": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\PrivatePages\\code.js",
-              "RelativeDocumentMoniker": "BrailleWebApp\\PrivatePages\\code.js",
-              "ToolTip": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\PrivatePages\\code.js",
-              "RelativeToolTip": "BrailleWebApp\\PrivatePages\\code.js",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA2AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-11-13T22:21:26.04Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "lesson.html",
-              "DocumentMoniker": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\PrivatePages\\lesson.html",
-              "RelativeDocumentMoniker": "BrailleWebApp\\PrivatePages\\lesson.html",
-              "ToolTip": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\PrivatePages\\lesson.html",
-              "RelativeToolTip": "BrailleWebApp\\PrivatePages\\lesson.html",
-              "ViewState": "AgIAAGMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-11-13T21:41:15.534Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "lessons.js",
-              "DocumentMoniker": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\PrivatePages\\lessons.js",
-              "RelativeDocumentMoniker": "BrailleWebApp\\PrivatePages\\lessons.js",
-              "ToolTip": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\PrivatePages\\lessons.js",
-              "RelativeToolTip": "BrailleWebApp\\PrivatePages\\lessons.js",
-              "ViewState": "AgIAALgBAAAAAAAAAAAAwKYBAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-11-13T21:41:23.896Z",
-              "EditorCaption": ""
-            }
-          ]
-        }
-      ]
+      "DocumentGroups": []
     }
   ]
 }

@@ -1,5 +1,6 @@
 ﻿
-let baseUrl = "http://localhost:5275";
+//let baseUrl = "http://localhost:5275";
+const baseUrl = window.location.origin;
 let lessonId;
 let targetLetter = "";
 
@@ -43,6 +44,8 @@ $(() => {
 
         window.location.href = "/PrivatePages/start.html";
     });
+
+    $('#logout').on('click', Logout);
 
 });
 
@@ -384,14 +387,11 @@ function GetNewCharacters() {
     });
     */
 
-    MakeAjaxCall(
-        "http://localhost:5080/api/esp32/characters?afterId=" + lastCharacterId,
+    MakeAjaxCall("http://localhost:5080/api/esp32/characters?afterId=" + lastCharacterId,
         "GET",
         null,
         "json",
-
         CharactersSucess,
-
         CharactersError,
         function ()
         {
@@ -433,7 +433,24 @@ function CharactersSucess(characters)
 
     });
 }
+function Logout()
+{
+    console.log('login button has been clicked');
 
+    MakeAjaxCall(`${baseUrl}/logout`,
+        'POST',
+        null,
+        'JSON',
+        function (response) {
+            console.log('Logout successful:', response);
+            window.location.replace('/index.html');
+        },
+        function (xhr) {
+            console.error('Logout failed:', xhr.status);
+            alert('Unable to log out. Please try again.');
+        }
+    )
+}
 function CharactersError(xhr)
 {
     console.error("Could not retrieve characters:", xhr.responseText);

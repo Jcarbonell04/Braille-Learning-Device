@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braille project</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js"></script>
+    <script src="code.js"></script>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <h1>Welcome to the Braille Learning</h1>
+
+    <div class="auth-container">
+
+        <section>
+            <label>Login</label>
+            <input type="text" id="lUsername"
+                   placeholder="Username" required>
+            <input type="password" id="lPassword"
+                   placeholder="Password" required>
+            <button id="Loginbttn">Login</button>
+        </section>
+
+        <section>
+            <label>Register</label>
+            <input type="text" id="rUsername"
+                   placeholder="Username" required>
+            <input type="text" id="FirstName"
+                   placeholder="First Name">
+            <input type="text" id="LastName"
+                   placeholder="Last Name">
+            <input type="password" id="rPassword"
+                   placeholder="Password" required>
+            <button id="registerbttn">Register</button>
+        </section>
+
+        <label id="displayMessage"></label>
+
+    </div>
+
+</body>
+</html>

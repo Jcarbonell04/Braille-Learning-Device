@@ -30,10 +30,14 @@ var connectionString =
     ?? throw new InvalidOperationException(
         "DefaultConnection is missing from appsettings.json");
 
-// Register Entity Framework Core with PostgreSQL.
+var cs = new Npgsql.NpgsqlConnectionStringBuilder(connectionString);
+
+Console.WriteLine($"DB Host: {cs.Host}");
+Console.WriteLine($"DB Username: {cs.Username}");
+Console.WriteLine($"DB Port: {cs.Port}");
+
 builder.Services.AddDbContext<AppDbContext>(
     options => options.UseNpgsql(connectionString));
-
 // Configure cookie-based authentication.
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -98,12 +102,14 @@ builder.Services.AddCors(options =>
     options.AddPolicy("FrontendOnly", policy =>
     {
         policy
-            .WithOrigins("http://localhost:5275")
+            .WithOrigins(
+                "https://brailleproject-001-site1.dtempurl.com"
+            )
             .AllowAnyHeader()
-            .AllowAnyMethod();
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
-
 
 
 var app = builder.Build();
@@ -124,18 +130,17 @@ app.UseDefaultFiles();
 
 app.UseStaticFiles();
 
-app.UseStaticFiles(new StaticFileOptions
-{
-    FileProvider = new PhysicalFileProvider(
-        Path.Combine(builder.Environment.ContentRootPath, "PrivatePages")),
-    RequestPath = "/PrivatePages"
-});
+
+
+//Directory.CreateDirectory(privateFolder);
+var privateFolder = Path.Combine(
+    builder.Environment.ContentRootPath,
+    "PrivatePages");
+
+Directory.CreateDirectory(privateFolder);
 
 
 
-// Locate the PrivatePages directory outside wwwroot.
-string privateFolder = Path.GetFullPath(
-    Path.Combine(app.Environment.ContentRootPath, "PrivatePages"));
 
 // Determine content types for HTML, CSS, JavaScript, and images.
 var contentTypeProvider = new FileExtensionContentTypeProvider();
@@ -163,8 +168,7 @@ object characterLock = new object();
 // Receive a character from the ESP32.
 app.MapPost("/api/esp32/characters", (Esp32CharacterRequest request) =>
 {
-    if (string.IsNullOrWhiteSpace(request.Character) ||
-        request.Character.Length != 1 ||
+    if (string.IsNullOrWhiteSpace(request.Character) || request.Character.Length != 1 ||
         !char.IsLetter(request.Character[0]))
     {
         return Results.BadRequest(new
@@ -290,55 +294,6 @@ app.MapPost("/logout", async (HttpContext context) =>
 // Require the user to be authenticated before allowing logout.
 .RequireAuthorization();
 
-
-
-//Checks whether the application can connect to the Supabase
-//PostgreSQL database. This endpoint is available only when
-//the application is running in the Development environment
-if (app.Environment.IsDevelopment())
-{
-    // Define a GET endpoint used to test the database connection.
-    app.MapGet("/test-db", async (AppDbContext db) =>
-    {
-        try
-        {
-            // Attempt to connect to the database asynchronously.
-            // Returns true if the database is reachable.
-            bool connected = await db.Database.CanConnectAsync();
-
-            // Return a success response if the database is accessible.
-            if (connected)
-                return Results.Ok("Connected to Supabase!");
-
-            // Return an HTTP 500 error if the connection cannot be established.
-            return Results.Problem(
-                "Could not connect to the database.",
-                statusCode: StatusCodes.Status500InternalServerError);
-        }
-        catch (Exception ex)
-        {
-            // Log the exception details for debugging without exposing
-            // sensitive database information to the client.
-            app.Logger.LogError(ex, "Database connection test failed");
-
-            // Return a generic error message to the client.
-            return Results.Problem(
-                "Database connection failed. Check the application logs.",
-                statusCode: StatusCodes.Status500InternalServerError);
-        }
-    });
-}
-
-//app.MapGet("/api/device/test", () =>
-//{
-//    return Results.Ok(new
-//    {
-//        message = "ESP32 connected successfully!"
-//    });
-//})
-//.AllowAnonymous();
-
-
 app.MapGet("/GetLessons", async (AppDbContext db) =>
 {
     var lessons = await db.Lessons
@@ -365,64 +320,179 @@ app.MapGet("/GetLesson/{lessonId:int}", async (int lessonId, AppDbContext db) =>
 })
 .RequireAuthorization();
 
+//// Registers a new user by validating their information,
+//// checking for duplicate usernames, hashing the password,
+//// and saving the new user to the database.
+//app.MapPost("/register", async (RegistrationData rd, AppDbContext db) =>
+//{
+//    // Check whether the username is null, empty, or contains only whitespace.
+//    if (string.IsNullOrWhiteSpace(rd.UserName))
+//        return Results.BadRequest(new { message = "Username can't be empty." });
+
+//    // Ensure the user provides a first name.
+//    if (string.IsNullOrWhiteSpace(rd.FirstName))
+//        return Results.BadRequest(new { message = "First name can't be empty." });
+
+//    // Ensure the user provides a last name.
+//    if (string.IsNullOrWhiteSpace(rd.LastName))
+//        return Results.BadRequest(new { message = "Last name can't be empty." });
+
+//    // Ensure the user provides a password.
+//    if (string.IsNullOrWhiteSpace(rd.Password))
+//        return Results.BadRequest(new { message = "Password can't be empty." });
+
+//    // Remove leading and trailing whitespace from text fields.
+//    // Preserve the password exactly as entered by the user.
+//    string userName = rd.UserName.Trim();
+//    string firstName = rd.FirstName.Trim();
+//    string lastName = rd.LastName.Trim();
+//    string password = rd.Password;
+
+//    // Validate the username against the application's username rules.
+//    // Return an error message if the username does not meet the requirements.
+//    string? usernameError = ValidateUsername(userName);
+
+//    if (usernameError != null)
+//        return Results.BadRequest(new { message = usernameError });
+
+//    // Validate the password against the application's password requirements.
+//    // These requirements include length and character complexity.
+//    string? passwordError = ValidatePassword(password);
+
+//    if (passwordError != null)
+//        return Results.BadRequest(new { message = passwordError });
+
+//    // Get the User database set from the Entity Framework Core context.
+//    var users = db.Set<BrailleWebApp.Models.User>();
+
+//    // Check whether the username already exists in the database.
+//    // Compare usernames without regard to uppercase or lowercase letters.
+//    if (await users.AnyAsync( u => u.UserName.ToLower() == userName.ToLower()))
+
+//        // Return HTTP 409 Conflict when the username is already taken.
+//        return Results.Conflict(new { message = "Username is already taken." });
+
+
+//    // Hash the password before storing it.
+//    // Never store the user's original plaintext password in the database.
+//    string passwordHash = PasswordHasher.HashPassword(password);
+
+//    // Create a new User object containing the validated registration details.
+//    var user = new BrailleWebApp.Models.User
+//    {
+//        UserName = userName,
+//        FirstName = firstName,
+//        LastName = lastName,
+//        PasswordHash = passwordHash
+//    };
+
+//    try
+//    {
+//        // Add the new user to the database context.
+//        users.Add(user);
+
+//        // Save the new user record to the database asynchronously.
+//        await db.SaveChangesAsync();
+
+//        // Return a success response after the user is saved.
+//        return Results.Ok(new { message = "Registration successful." });
+//    }
+//    catch (DbUpdateException ex)
+//    {
+//        // Log the database exception for debugging and server-side monitoring.
+//        // Do not expose internal database details to the client.
+//        app.Logger.LogError(ex, "Registration database error");
+
+//        // Return a generic HTTP 500 error if the database update fails.
+//        return Results.Problem( detail: "Registration could not be completed.",statusCode: StatusCodes.Status500InternalServerError);
+//    }
+//})
+//// Allow new users to register without already being authenticated.
+//.AllowAnonymous()
+
+//// Apply the configured rate limit to help prevent registration abuse.
+//.RequireRateLimiting("RegisterLimit");
+
+
 // Registers a new user by validating their information,
 // checking for duplicate usernames, hashing the password,
-// and saving the new user to the database.
-app.MapPost("/register", async (RegistrationData rd, AppDbContext db) =>
+// saving the user to the database, and signing them in.
+app.MapPost("/register", async (
+    RegistrationData rd,
+    AppDbContext db,
+    HttpContext httpContext) =>
 {
-    // Check whether the username is null, empty, or contains only whitespace.
+    // Check whether the username is empty.
     if (string.IsNullOrWhiteSpace(rd.UserName))
-        return Results.BadRequest(new { message = "Username can't be empty." });
+        return Results.BadRequest(new
+        {
+            message = "Username can't be empty."
+        });
 
     // Ensure the user provides a first name.
     if (string.IsNullOrWhiteSpace(rd.FirstName))
-        return Results.BadRequest(new { message = "First name can't be empty." });
+        return Results.BadRequest(new
+        {
+            message = "First name can't be empty."
+        });
 
     // Ensure the user provides a last name.
     if (string.IsNullOrWhiteSpace(rd.LastName))
-        return Results.BadRequest(new { message = "Last name can't be empty." });
+        return Results.BadRequest(new
+        {
+            message = "Last name can't be empty."
+        });
 
     // Ensure the user provides a password.
     if (string.IsNullOrWhiteSpace(rd.Password))
-        return Results.BadRequest(new { message = "Password can't be empty." });
+        return Results.BadRequest(new
+        {
+            message = "Password can't be empty."
+        });
 
-    // Remove leading and trailing whitespace from text fields.
-    // Preserve the password exactly as entered by the user.
+    // Remove leading and trailing whitespace.
+    // Preserve the password exactly as entered.
     string userName = rd.UserName.Trim();
     string firstName = rd.FirstName.Trim();
     string lastName = rd.LastName.Trim();
     string password = rd.Password;
 
-    // Validate the username against the application's username rules.
-    // Return an error message if the username does not meet the requirements.
+    // Validate the username.
     string? usernameError = ValidateUsername(userName);
 
     if (usernameError != null)
-        return Results.BadRequest(new { message = usernameError });
+        return Results.BadRequest(new
+        {
+            message = usernameError
+        });
 
-    // Validate the password against the application's password requirements.
-    // These requirements include length and character complexity.
+    // Validate the password.
     string? passwordError = ValidatePassword(password);
 
     if (passwordError != null)
-        return Results.BadRequest(new { message = passwordError });
+        return Results.BadRequest(new
+        {
+            message = passwordError
+        });
 
-    // Get the User database set from the Entity Framework Core context.
+    // Get the User database set.
     var users = db.Set<BrailleWebApp.Models.User>();
 
-    // Check whether the username already exists in the database.
-    // Compare usernames without regard to uppercase or lowercase letters.
-    if (await users.AnyAsync( u => u.UserName.ToLower() == userName.ToLower()))
-    
-        // Return HTTP 409 Conflict when the username is already taken.
-        return Results.Conflict(new { message = "Username is already taken." });
-    
+    // Check whether the username already exists.
+    // Username comparison is case-insensitive.
+    if (await users.AnyAsync(
+        u => u.UserName.ToLower() == userName.ToLower()))
+    {
+        return Results.Conflict(new
+        {
+            message = "Username is already taken."
+        });
+    }
 
     // Hash the password before storing it.
-    // Never store the user's original plaintext password in the database.
     string passwordHash = PasswordHasher.HashPassword(password);
 
-    // Create a new User object containing the validated registration details.
+    // Create the new user.
     var user = new BrailleWebApp.Models.User
     {
         UserName = userName,
@@ -433,95 +503,155 @@ app.MapPost("/register", async (RegistrationData rd, AppDbContext db) =>
 
     try
     {
-        // Add the new user to the database context.
+        // Add the new user to the database.
         users.Add(user);
 
-        // Save the new user record to the database asynchronously.
+        // Save the user record.
         await db.SaveChangesAsync();
 
-        // Return a success response after the user is saved.
-        return Results.Ok(new { message = "Registration successful." });
+        // Create authentication claims for the new user.
+        var claims = new List<Claim>
+        {
+            new Claim(
+                ClaimTypes.NameIdentifier,
+                user.UserId.ToString()),
+
+            new Claim(
+                ClaimTypes.Name,
+                user.UserName)
+        };
+
+        // Create the authentication identity.
+        var identity = new ClaimsIdentity(
+            claims,
+            CookieAuthenticationDefaults.AuthenticationScheme);
+
+        // Create the authentication principal.
+        var principal = new ClaimsPrincipal(identity);
+
+        // Sign in the newly registered user.
+        // This creates the authentication cookie.
+        await httpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal);
+
+        // Return a successful registration response.
+        return Results.Ok(new
+        {
+            message = "Registration successful."
+        });
     }
     catch (DbUpdateException ex)
     {
-        // Log the database exception for debugging and server-side monitoring.
-        // Do not expose internal database details to the client.
+        // Log database errors without exposing internal details.
         app.Logger.LogError(ex, "Registration database error");
 
-        // Return a generic HTTP 500 error if the database update fails.
-        return Results.Problem( detail: "Registration could not be completed.",statusCode: StatusCodes.Status500InternalServerError);
+        return Results.Problem(
+    detail: "Registration could not be completed.",
+    statusCode: StatusCodes.Status500InternalServerError);
     }
 })
-// Allow new users to register without already being authenticated.
+// Allow users to register without being authenticated.
 .AllowAnonymous()
 
-// Apply the configured rate limit to help prevent registration abuse.
+// Limit registration requests to prevent abuse.
 .RequireRateLimiting("RegisterLimit");
 
-//Authenticates a user by verifying their username and password.
-//If the credentials are valid, creates an authenticated identity
-//and issues an authentication cookie to the browser.
-app.MapPost("/login", async (LoginData ld,AppDbContext db,HttpContext httpContext) =>
+app.MapPost("/login", async (
+    LoginData ld,
+    AppDbContext db,
+    HttpContext httpContext) =>
 {
-    // Check whether the username is null, empty, or contains only whitespace.
     if (string.IsNullOrWhiteSpace(ld.UserName))
-        return Results.BadRequest(new { message = "Username can't be empty." });
+        return Results.BadRequest(new
+        {
+            message = "Username can't be empty."
+        });
 
-    // Check whether the password is null or empty.
     if (string.IsNullOrEmpty(ld.Password))
-        return Results.BadRequest(new { message = "Password can't be empty." });
+        return Results.BadRequest(new
+        {
+            message = "Password can't be empty."
+        });
 
-    // Remove leading and trailing whitespace from the username.
-    string userName = ld.UserName.Trim();
-
-    // Search the database for a user whose username matches,
-    // ignoring differences between uppercase and lowercase letters.
-    var user = await db.Users.FirstOrDefaultAsync(
-        u => u.UserName.ToLower() == userName.ToLower());
-
-    // Verify that the user exists and that the submitted password
-    // matches the stored password hash.
-    // Use a generic error message to avoid revealing whether a username exists.
-    if (user == null ||!PasswordHasher.VerifyPassword(ld.Password, user.PasswordHash))
-        return Results.Json(new { message = "Invalid username or password." },statusCode: StatusCodes.Status401Unauthorized);
-    
-
-    // Create claims containing the authenticated user's ID and username.
-    // These claims can be accessed by protected endpoints after login.
-    var claims = new List<Claim>
+    try
     {
-        new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
-        new Claim(ClaimTypes.Name, user.UserName)
-    };
+        string userName = ld.UserName.Trim();
 
-    // Create an identity using the application's cookie authentication scheme.
-    var identity = new ClaimsIdentity(claims,CookieAuthenticationDefaults.AuthenticationScheme);
+        var user = await db.Users.FirstOrDefaultAsync(
+            u => u.UserName.ToLower() == userName.ToLower());
 
-    // Wrap the identity in a principal representing the authenticated user.
-    var principal = new ClaimsPrincipal(identity);
+        if (user == null ||
+            !PasswordHasher.VerifyPassword(
+                ld.Password, user.PasswordHash))
+        {
+            return Results.Json(
+                new { message = "Invalid username or password." },
+                statusCode: StatusCodes.Status401Unauthorized);
+        }
 
-    // Sign in the user and issue the authentication cookie to the browser.
-    // The browser can send this cookie with subsequent authenticated requests.
-    await httpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,principal);
+        var claims = new List<Claim>
+        {
+            new Claim(
+                ClaimTypes.NameIdentifier,
+                user.UserId.ToString()),
 
-    // Return a success response after authentication completes.
-    return Results.Ok(new { message = "Login successful." });
+            new Claim(ClaimTypes.Name, user.UserName)
+        };
+
+        var identity = new ClaimsIdentity(
+            claims,
+            CookieAuthenticationDefaults.AuthenticationScheme);
+
+        var principal = new ClaimsPrincipal(identity);
+
+        await httpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal);
+
+        return Results.Ok(new
+        {
+            message = "Login successful."
+        });
+    }
+    catch (Exception ex)
+    {
+        // Record the actual exception in the hosting logs.
+        app.Logger.LogError(ex, "Login endpoint failed");
+
+        return Results.Problem(
+            detail: "An internal server error occurred during login.",
+            statusCode: StatusCodes.Status500InternalServerError);
+    }
 })
-// Allow users to log in without already being authenticated.
 .AllowAnonymous()
-
-// Apply the configured rate limit to help prevent repeated login attempts.
 .RequireRateLimiting("LoginLimit");
 
-
-
-
-app.MapPost("/api/test-post", () =>
+app.MapGet("/api/health/database", async (AppDbContext db) =>
 {
-    Console.WriteLine("TEST POST ENDPOINT REACHED");
+    try
+    {
+        await db.Database.OpenConnectionAsync();
 
-    return Results.Ok(new { message = "POST is working!" });
-});
+        await db.Database.CloseConnectionAsync();
+
+        return Results.Ok(new
+        {
+            message = "Database connected successfully."
+        });
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogError(ex, "Database connection error");
+
+        app.Logger.LogError(ex, "Database connection error");
+
+        // TEMPORARY DIAGNOSTICS ONLY
+        return Results.Problem(detail: ex.GetType().Name + ": " + ex.Message,statusCode: 500);
+    }
+})
+.AllowAnonymous();
+
 
 
 

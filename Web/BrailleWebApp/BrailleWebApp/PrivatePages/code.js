@@ -1,4 +1,5 @@
-﻿let baseUrl = "http://localhost:5275";
+﻿//let baseUrl = "http://localhost:5275";
+const baseUrl = window.location.origin;
 $(() =>
 {
     console.log("page load");
