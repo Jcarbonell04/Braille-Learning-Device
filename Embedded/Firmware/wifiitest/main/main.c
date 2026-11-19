@@ -27,7 +27,7 @@
 #define WIFI_PASSWORD  "miagborfa"
 
 // Backend URL
-#define BACKEND_URL "http://192.168.4.60:5080/api/esp32/test"
+#define BACKEND_URL "https://brailleproject-001-site1.dtempurl.com/api/esp32/test"
 
 // Logging tag
 static const char *TAG = "ESP32";
