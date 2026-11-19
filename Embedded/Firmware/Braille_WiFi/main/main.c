@@ -21,7 +21,8 @@
 #define SOLENOID_COUNT 6
 #define DEBOUNCE_TIME_MS 100
 
-#define SERVER_URL "http://" SERVER_IP ":5275/api/esp32/characters"
+// #define SERVER_URL "http://" SERVER_IP ":5275/api/esp32/characters"
+#define SERVER_URL "https://brailleproject-001-site1.dtempurl.com/api/esp32/characters"
 
 // GPIO pins for the six Braille buttons
 gpio_num_t buttonPins[6] = {
