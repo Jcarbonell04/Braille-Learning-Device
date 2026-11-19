@@ -2143,11 +2143,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj",
+      "projectUniqueName": "C:\\Users\\aseye\\source\\repos\\CapStone\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj",
       "projectName": "BrailleWebApp",
-      "projectPath": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj",
+      "projectPath": "C:\\Users\\aseye\\source\\repos\\CapStone\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj",
       "packagesPath": "C:\\Users\\aseye\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\obj\\",
+      "outputPath": "C:\\Users\\aseye\\source\\repos\\CapStone\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
