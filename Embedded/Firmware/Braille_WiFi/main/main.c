@@ -26,12 +26,12 @@
 
 // GPIO pins for the six Braille buttons
 gpio_num_t buttonPins[6] = {
-    GPIO_NUM_5,
-    GPIO_NUM_6,
-    GPIO_NUM_7,
-    GPIO_NUM_47,
-    GPIO_NUM_21,
-    GPIO_NUM_41
+    GPIO_NUM_7,             // button 3
+    GPIO_NUM_6,             // button 2
+    GPIO_NUM_5,             // button 1
+    GPIO_NUM_47,            // button 4
+    GPIO_NUM_21,            // button 5
+    GPIO_NUM_41             // button 6
 };
 
 // GPIO pins for the six solenoids
