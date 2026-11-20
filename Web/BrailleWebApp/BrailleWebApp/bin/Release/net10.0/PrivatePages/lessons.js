@@ -1,226 +1,482 @@
 ﻿
-//let baseUrl = "http://localhost:5275";
-const baseUrl = window.location.origin;
-let lessonId;
-let targetLetter = "";
+// Name: Samuel Aklamanu
+// Project: Braille Learning Web App
 
+// ============================================================
+// GLOBAL VARIABLES
+// ============================================================
+
+// Use the current website address.
+// Works both locally and when hosted.
+const baseUrl = window.location.origin;
+
+// Lesson information
+let lessonId = null;
+let targetLetter = "";
+let targetSequence = "";
+
+// Number of characters required to complete the lesson.
 const requiredCharacters = 10;
 
+// Progress tracking
+let currentPosition = 0;
 let correctAttempts = 0;
 let incorrectAttempts = 0;
 let totalAttempts = 0;
 
-let currentPosition = 0;
-let targetSequence = "";
-
+// ESP32 character tracking
 let lastCharacterId = 0;
 let pollingTimer = null;
+let progressTimer = null;
 let isPolling = false;
 
+// Lesson timing
 let startTime = null;
 let endTime = null;
+
+
 
 $(() => {
 
     console.log("Lesson page loaded.");
 
+    // Retrieve lesson ID from URL.
     const urlParams = new URLSearchParams(window.location.search);
-    lessonId = urlParams.get('lessonId');
+
+    lessonId = urlParams.get("lessonId");
 
     console.log("Selected Lesson:", lessonId);
 
+    // Check whether a lesson was selected.
     if (!lessonId) {
+
         $("#lessonTitle").text("No lesson selected.");
+
         return;
     }
 
+    // Load the selected lesson.
     LoadLesson();
 
+    // Return to the lessons page.
     $("#backButton").on("click", function () {
 
-        if (pollingTimer !== null) {
-            clearInterval(pollingTimer);
-        }
+        StopLessonTimers();
 
         window.location.href = "/PrivatePages/start.html";
+
     });
 
-    $('#logout').on('click', Logout);
+    // Logout.
+    $("#logout").on("click", Logout);
 
 });
 
 
-// Load lesson information from backend.
+
+
+// Retrieve lesson information from the backend.
+
 function LoadLesson() {
 
-    $.ajax({
+    MakeAjaxCall(
 
-        url: baseUrl + "/GetLesson/" + lessonId,
-        type: "GET",
-        dataType: "json",
+        baseUrl + "/GetLesson/" + encodeURIComponent(lessonId),
 
-        success: function (lesson) {
+        "GET",
+
+        null,
+
+        "json",
+
+        function (lesson) {
 
             console.log("Full lesson response:", lesson);
-            console.log("Lesson letter:", lesson.letter);
 
-            targetLetter = String(lesson.letter).toUpperCase();
+            // Validate the lesson response.
+            if (!lesson || !lesson.letter) {
+
+                $("#lessonTitle").text("Invalid lesson information.");
+
+                return;
+            }
+
+            // Store the target letter.
+            targetLetter = String(lesson.letter)
+                .trim()
+                .toUpperCase();
 
             console.log("Target letter:", targetLetter);
 
-            $("#lessonTitle").text(lesson.title);
+            // Validate that the lesson contains one letter.
+            if (targetLetter.length !== 1) {
 
+                $("#lessonTitle").text("Invalid lesson letter.");
+
+                return;
+            }
+
+            // Display lesson title.
+            $("#lessonTitle").text(lesson.title || "Braille Lesson");
+
+            // Generate the required character sequence.
             targetSequence = targetLetter.repeat(requiredCharacters);
 
             console.log("Target sequence:", targetSequence);
 
+            // Display target characters.
             DisplaySequence();
+
+            // Initialize progress information.
             UpdateProgress();
 
+            // Initialize ESP32 character polling.
             InitializeCharacterPolling();
 
         },
 
-        error: function (xhr) {
+        function (xhr) {
 
-            console.log("Unable to load lesson:", xhr.responseText);
+            console.error(
+                "Unable to load lesson:",
+                xhr.responseText
+            );
 
             $("#lessonTitle").text("Unable to load lesson.");
 
         }
 
-    });
+    );
 
 }
 
 
-// Display the letters the student needs to type.
+
+
+// Display the letters the student needs to enter.
+
 function DisplaySequence() {
 
-    let sequenceHTML = "";
+    $("#targetSequence").empty();
 
     for (let i = 0; i < targetSequence.length; i++) {
 
-        sequenceHTML += '<span class="sequence-letter" id="letter' + i + '">' +
-            targetSequence[i] + '</span> ';
+        // Create a letter element safely.
+        let letter = $("<span>")
+            .addClass("sequence-letter")
+            .attr("id", "letter" + i)
+            .text(targetSequence[i]);
+
+        $("#targetSequence").append(letter);
+
+        $("#targetSequence").append(" ");
 
     }
 
-    $("#targetSequence").html(sequenceHTML);
-
-    console.log("Displaying sequence:", $("#targetSequence").html());
+    console.log("Displaying sequence:", targetSequence);
 
     HighlightNextLetter();
 
 }
 
-// Highlight the next letter.
+
+
+
+// Highlight the next character the student needs to enter.
+
 function HighlightNextLetter() {
 
-    $(".sequence-letter").removeClass("active-letter completed-letter");
+    // Remove previous highlighting.
+    $(".sequence-letter")
+        .removeClass("active-letter completed-letter");
 
+    // Mark previously completed letters.
     for (let i = 0; i < currentPosition; i++) {
+
         $("#letter" + i).addClass("completed-letter");
+
     }
 
+    // Highlight the next required letter.
     if (currentPosition < requiredCharacters) {
-        $("#letter" + currentPosition).addClass("active-letter");
+
+        $("#letter" + currentPosition)
+            .addClass("active-letter");
+
     }
 
 }
 
 
-// Get the latest existing character ID before starting.
+
+
+// Retrieve existing character IDs before starting polling.
+// This prevents previously stored characters from being
+// counted as new lesson attempts.
+
 function InitializeCharacterPolling() {
 
+    console.log("Initializing character polling.");
 
     MakeAjaxCall(
+
         baseUrl + "/api/esp32/characters?afterId=0",
+
         "GET",
+
         null,
+
         "json",
+
         InitializeCharacterSuccess,
+
         InitializeCharacterError
+
     );
-    /*
-    $.ajax({
 
-        url: baseUrl + "/api/esp32/characters?afterId=0",
-        type: "GET",
-        dataType: "json",
+}
 
-        success: function (characters) {
 
-            characters.forEach(function (item) {
 
-                lastCharacterId = Math.max(lastCharacterId, item.id);
 
-            });
+// Called when existing characters are retrieved successfully.
 
-            console.log("Starting from character ID:", lastCharacterId);
+function InitializeCharacterSuccess(characters) {
 
-            StartCharacterPolling();
+    if (!Array.isArray(characters)) {
 
-        },
+        console.error("Invalid character response.");
 
-        error: function (xhr) {
+        return;
+    }
 
-            console.error("Could not initialize character polling:", xhr.responseText);
+    // Find the latest existing character ID.
+    characters.forEach(function (item) {
+
+        let id = Number(item.id);
+
+        if (Number.isFinite(id)) {
+
+            lastCharacterId = Math.max(lastCharacterId, id);
 
         }
 
     });
-    */
+
+    console.log(
+        "Starting from character ID:",
+        lastCharacterId
+    );
+
+    // Start retrieving new characters.
+    StartCharacterPolling();
 
 }
 
 
-// Start checking for new ESP32 characters.
+// Called when character initialization fails.
+
+function InitializeCharacterError(xhr) {
+
+    console.error(
+        "Could not initialize character polling:",
+        xhr.responseText
+    );
+
+}
+
+
+
+
+// Periodically check the backend for new ESP32 characters.
+
 function StartCharacterPolling() {
 
+    // Prevent multiple polling intervals.
     if (pollingTimer !== null) {
+
         clearInterval(pollingTimer);
+
     }
 
+    console.log("Starting character polling.");
+
+    // Check immediately.
+    GetNewCharacters();
+
+    // Continue checking every 500 milliseconds.
     pollingTimer = setInterval(function () {
 
         GetNewCharacters();
 
     }, 500);
 
-    console.log("Character polling started.");
+}
+
+
+
+
+// Retrieve characters submitted by the ESP32.
+
+function GetNewCharacters() {
+
+    // Prevent overlapping requests.
+    if (isPolling || currentPosition >= requiredCharacters) {
+
+        return;
+    }
+
+    isPolling = true;
+
+    MakeAjaxCall(
+
+        baseUrl + "/api/esp32/characters?afterId=" + lastCharacterId,
+
+        "GET",
+
+        null,
+
+        "json",
+
+        CharactersSuccess,
+
+        CharactersError,
+
+        function () {
+
+            // Allow another polling request.
+            isPolling = false;
+
+        }
+
+    );
 
 }
 
 
-// Check character received from ESP32.
-function CheckCharacter(character) {
 
-    if (currentPosition >= requiredCharacters) {
+
+// Called when new ESP32 characters are retrieved.
+
+function CharactersSuccess(characters) {
+
+    if (!Array.isArray(characters)) {
+
+        console.error("Invalid character response.");
+
         return;
     }
 
-    character = String(character).trim().toUpperCase();
+    // Process characters in ascending ID order.
+    characters.slice().sort(function (a, b) {
 
-    if (startTime === null) {
-        startTime = Date.now();
+        return Number(a.id) - Number(b.id);
+
+    }).forEach(function (item) {
+
+        let id = Number(item.id);
+
+        // Ignore invalid character IDs.
+        if (!Number.isFinite(id) || id <= lastCharacterId) {
+
+            return;
+        }
+
+        // Update the latest processed ID.
+        lastCharacterId = id;
+
+        // Ignore missing character values.
+        if (item.character === null || item.character === undefined) {
+
+            console.warn("Character record has no character value.");
+
+            return;
+        }
+
+        console.log("Received ESP32 character:", item.character);
+
+        // Check the received character.
+        CheckCharacter(item.character);
+
+    });
+
+}
+
+
+// Called when retrieving new characters fails.
+
+function CharactersError(xhr) {
+
+    console.error(
+        "Could not retrieve characters:",
+        xhr.responseText
+    );
+
+}
+
+
+
+
+// Compare the received character with the expected character.
+
+function CheckCharacter(character) {
+
+    // Stop processing after completing the lesson.
+    if (currentPosition >= requiredCharacters) {
+
+        return;
     }
 
+    // Convert received character to uppercase.
+    character = String(character).trim().toUpperCase();
+
+    // Ignore empty input.
+    if (character.length === 0) {
+
+        return;
+    }
+
+    // Start the timer when the first character arrives.
+    if (startTime === null) {
+
+        startTime = Date.now();
+
+        // Update progress information every second.
+        progressTimer = setInterval(function () {
+
+            UpdateProgress();
+
+        }, 1000);
+
+    }
+
+    // Count total attempts.
     totalAttempts++;
 
-    $("#receivedCharacter").text("You entered: " + character);
+    // Display received character.
+    $("#receivedCharacter").text(
+        "You entered: " + character
+    );
 
+    // Retrieve expected character.
     let expectedCharacter = targetSequence[currentPosition];
 
+    console.log("Expected:", expectedCharacter);
+
+    console.log("Received:", character);
+
+    // Check whether the character is correct.
     if (character === expectedCharacter) {
 
         correctAttempts++;
+
         currentPosition++;
 
         $("#feedback")
             .text("Correct! Well done!")
             .css("color", "green");
 
+        // Highlight the next required character.
         HighlightNextLetter();
 
     }
@@ -234,254 +490,300 @@ function CheckCharacter(character) {
 
     }
 
+    // Update lesson statistics.
     UpdateProgress();
 
+    // Check whether the lesson is complete.
     if (currentPosition >= requiredCharacters) {
+
         CompleteLesson();
+
     }
 
 }
 
 
-// Calculate elapsed time in seconds.
+
+
+// Calculate elapsed lesson time in seconds.
+
 function GetElapsedTime() {
 
     if (startTime === null) {
+
         return 0;
     }
 
-    let currentTime = endTime !== null ? endTime : Date.now();
+    // Use endTime when the lesson is completed.
+    let currentTime = endTime !== null
+        ? endTime
+        : Date.now();
 
     return Math.floor((currentTime - startTime) / 1000);
 
 }
 
 
-// Format time as minutes and seconds.
+
+
+// Convert seconds into MM:SS format.
+
 function FormatTime(seconds) {
 
     let minutes = Math.floor(seconds / 60);
+
     let remainingSeconds = seconds % 60;
 
-    return String(minutes).padStart(2, '0') + ":" +
-        String(remainingSeconds).padStart(2, '0');
+    return String(minutes).padStart(2, "0") + ":" +
+        String(remainingSeconds).padStart(2, "0");
 
 }
 
 
-// Calculate and display progress, accuracy and WPM.
+
+// Calculate and display:
+// - Correct attempts
+// - Incorrect attempts
+// - Accuracy
+// - Words per minute
+// - Elapsed time
+// - Progress bar
+
 function UpdateProgress() {
 
     let accuracy = 0;
+
     let wpm = 0;
 
+    // Calculate accuracy.
     if (totalAttempts > 0) {
+
         accuracy = (correctAttempts / totalAttempts) * 100;
+
     }
 
+    // Calculate elapsed time.
     let elapsedSeconds = GetElapsedTime();
 
+    // Calculate words per minute.
     if (elapsedSeconds > 0) {
-        wpm = (correctAttempts / 5) / (elapsedSeconds / 60);
+
+        wpm = (correctAttempts / 5) /
+            (elapsedSeconds / 60);
+
     }
 
+    // Display correct attempts.
     $("#correctCount").text(
-        "Correct: " + correctAttempts + " / " + requiredCharacters
+
+        "Correct: " + correctAttempts +
+        " / " + requiredCharacters
+
     );
 
+    // Display incorrect attempts.
     $("#incorrectCount").text(
+
         "Incorrect: " + incorrectAttempts
+
     );
 
+    // Display accuracy.
     $("#accuracy").text(
+
         Math.round(accuracy) + "%"
+
     );
 
+    // Display WPM.
     $("#wpm").text(
+
         wpm.toFixed(1)
+
     );
 
+    // Display elapsed time.
     $("#timer").text(
+
         FormatTime(elapsedSeconds)
+
     );
 
+    // Update progress bar.
     $("#progressBar").val(currentPosition);
 
 }
 
 
-// Complete lesson.
+
+// Called when the student enters all required characters.
+
 function CompleteLesson() {
 
+    console.log("Completing lesson.");
+
+    // Record completion time.
     endTime = Date.now();
 
+    // Stop polling and progress timers.
+    StopLessonTimers();
+
+    // Update final statistics.
     UpdateProgress();
 
+    // Display completion message.
     $("#feedback")
         .text("Congratulations! You completed this lesson!")
         .css("color", "green");
 
+    // Display completed sequence.
     $("#targetSequence").text(targetSequence);
 
+    // Change back button text.
     $("#backButton").text("Return to Lessons");
 
-    if (pollingTimer !== null) {
-        clearInterval(pollingTimer);
-        pollingTimer = null;
-    }
-
+    // Log final results.
     console.log("Lesson completed!");
 
+    console.log("Correct attempts:", correctAttempts);
+
+    console.log("Incorrect attempts:", incorrectAttempts);
+
     console.log("Accuracy:", $("#accuracy").text());
+
     console.log("WPM:", $("#wpm").text());
+
     console.log("Time:", $("#timer").text());
 
 }
 
 
-// Retrieve new characters from ESP32 backend.
-function GetNewCharacters() {
 
-    if (isPolling || currentPosition >= requiredCharacters) {
-        return;
+
+// Stop all active timers.
+
+function StopLessonTimers() {
+
+    // Stop ESP32 polling.
+    if (pollingTimer !== null) {
+
+        clearInterval(pollingTimer);
+
+        pollingTimer = null;
+
     }
 
-    isPolling = true;
- 
+    // Stop progress timer.
+    if (progressTimer !== null) {
 
-    /*
-    $.ajax({
+        clearInterval(progressTimer);
 
-        url: "http://localhost:5080" + "/api/esp32/characters?afterId=" + lastCharacterId,
+        progressTimer = null;
 
-        type: "GET",
-        dataType: "json",
+    }
 
-        success: function (characters) {
+}
 
-            characters.forEach(function (item) {
 
-                lastCharacterId = Math.max(lastCharacterId, item.id);
 
-                CheckCharacter(item.character);
 
-            });
+// Log the user out of the application.
+
+function Logout() {
+
+    console.log("Logout button has been clicked.");
+
+    MakeAjaxCall(
+
+        baseUrl + "/logout",
+
+        "POST",
+
+        null,
+
+        "json",
+
+        function (response) {
+
+            console.log("Logout successful:", response);
+
+            // Redirect to login page.
+            window.location.replace("/index.html");
 
         },
 
-        error: function (xhr) {
+        function (xhr) {
 
             console.error(
-                "Could not retrieve characters:",
-                xhr.responseText
+                "Logout failed:",
+                xhr.status
             );
 
-        },
-
-        complete: function () {
-
-            isPolling = false;
+            alert("Unable to log out. Please try again.");
 
         }
 
-    });
-    */
-
-    MakeAjaxCall("http://localhost:5080/api/esp32/characters?afterId=" + lastCharacterId,
-        "GET",
-        null,
-        "json",
-        CharactersSucess,
-        CharactersError,
-        function ()
-        {
-
-            isPolling = false;
-
-        }
     );
-  
-    
+
 }
 
-function InitializeCharacterError(xhr)
-{
-    console.error(
-        "Could not initialize character polling:",
-        xhr.responseText
-    );
-}
 
-function InitializeCharacterSuccess(characters) {
-    characters.forEach(function (item) {
-        lastCharacterId = Math.max(lastCharacterId, item.id);
-    });
 
-    console.log("Starting from character ID:", lastCharacterId);
 
-    StartCharacterPolling();
-}
+// Centralized AJAX function used for backend communication.
 
-function CharactersSucess(characters)
-{
-    characters.forEach(function (item)
-    {
+function MakeAjaxCall(
+    serverURL,
 
-        lastCharacterId = Math.max(lastCharacterId, item.id);
+    reqMethod,
 
-        CheckCharacter(item.character);
+    clientData,
 
-    });
-}
-function Logout()
-{
-    console.log('login button has been clicked');
+    serverResponseType,
 
-    MakeAjaxCall(`${baseUrl}/logout`,
-        'POST',
-        null,
-        'JSON',
-        function (response) {
-            console.log('Logout successful:', response);
-            window.location.replace('/index.html');
-        },
-        function (xhr) {
-            console.error('Logout failed:', xhr.status);
-            alert('Unable to log out. Please try again.');
-        }
-    )
-}
-function CharactersError(xhr)
-{
-    console.error("Could not retrieve characters:", xhr.responseText);
-}
-function MakeAjaxCall(serverURL, reqMethod, clientData, severRepnseType, success, errorHandler)
-{
-    console.log("Inside MakeAjaxCall function");
+    success,
 
-    // Create an object for AJAX options
-    let ajaxOptions = {};
+    errorHandler,
 
-    ajaxOptions['url'] = serverURL;
+    complete = null
 
-    // Set the HTTP method (e.g., POST)
-    ajaxOptions['type'] = reqMethod;
+) {
 
-    // Tell the server that the request body contains JSON
-    ajaxOptions['contentType'] = "application/json; charset=utf-8";
+    console.log("Inside MakeAjaxCall function.");
 
-    // Convert the JavaScript object into a JSON string
-    ajaxOptions['data'] = JSON.stringify(clientData);
+    // Create AJAX options.
+    let ajaxOptions = {
 
-    // Specify the expected response format
-    ajaxOptions['dataType'] = severRepnseType;
+        url: serverURL,
 
-    // Set the success callback
-    ajaxOptions['success'] = success;
+        type: reqMethod,
 
-    // Set the error callback
-    ajaxOptions['error'] = errorHandler;
+        dataType: serverResponseType,
 
-    // Perform the AJAX request
+        success: success,
+
+        error: errorHandler
+
+    };
+
+    // Only include request data when provided.
+    if (clientData !== null && clientData !== undefined) {
+
+        ajaxOptions.contentType =
+            "application/json; charset=utf-8";
+
+        ajaxOptions.data = JSON.stringify(clientData);
+
+    }
+
+    // Include optional completion callback.
+    if (typeof complete === "function") {
+
+        ajaxOptions.complete = complete;
+
+    }
+
+    // Execute AJAX request.
     $.ajax(ajaxOptions);
+
 }

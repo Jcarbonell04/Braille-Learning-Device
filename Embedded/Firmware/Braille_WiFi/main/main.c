@@ -14,8 +14,15 @@
 #include "esp_http_client.h"
 #include "esp_log.h"
 #include "nvs_flash.h"
+#include "esp_crt_bundle.h"
 
-#include "secrets.h"
+//#include "secrets.h"
+
+
+//#define WIFI_SSID      "CNT-IoT"
+#define WIFI_SSID      "Weizor"
+#define WIFI_PASSWORD  "miagborfa"
+
 
 #define BUTTON_COUNT 6
 #define SOLENOID_COUNT 6
@@ -118,7 +125,12 @@ void SendCharacter(char character)
     esp_http_client_config_t config = {
         .url = SERVER_URL,
         .method = HTTP_METHOD_POST,
-        .timeout_ms = 5000
+        .timeout_ms = 15000,
+
+        // Enable HTTPS certificate verification
+        .crt_bundle_attach = esp_crt_bundle_attach,
+
+        .skip_cert_common_name_check = false
     };
 
     esp_http_client_handle_t client =

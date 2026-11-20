@@ -7,5 +7,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
   <PropertyGroup>
     <TimeStampOfAssociatedLegacyPublishXmlFile />
     <EncryptedPassword />
+    <History>True|2026-11-20T04:35:22.0010095Z||;True|2026-11-19T22:27:38.1802646-06:00||;True|2026-11-19T22:18:13.0476686-06:00||;</History>
+    <LastFailureDetails />
   </PropertyGroup>
 </Project>
