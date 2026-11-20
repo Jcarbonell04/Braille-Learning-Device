@@ -2,9 +2,8 @@
 // Name: Samuel Aklamanu
 // Project: Braille Learning Web App
 
-// ============================================================
 // GLOBAL VARIABLES
-// ============================================================
+
 
 // Use the current website address.
 // Works both locally and when hosted.
