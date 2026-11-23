@@ -303,12 +303,12 @@ function StartCharacterPolling() {
     // Check immediately.
     GetNewCharacters();
 
-    // Continue checking every 500 milliseconds.
+    // Continue checking every 100 milliseconds.
     pollingTimer = setInterval(function () {
 
         GetNewCharacters();
 
-    }, 500);
+    }, 100);
 
 }
 
