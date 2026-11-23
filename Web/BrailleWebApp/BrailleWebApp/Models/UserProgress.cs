@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
+﻿
 namespace BrailleWebApp.Models;
 
 public partial class UserProgress
@@ -14,6 +12,24 @@ public partial class UserProgress
     public decimal? Accuracy { get; set; }
 
     public DateTime? CompletedAt { get; set; }
+
+    public DateTime? StartTime { get; set; }
+
+    public DateTime? EndTime { get; set; }
+
+    public long? TotalCharacters { get; set; }
+
+    public long? DurationSeconds { get; set; }
+
+    public long? CorrectAttempts { get; set; }
+
+    public long? IncorrectAttempts { get; set; }
+
+    public decimal? WPM { get; set; }
+
+    public bool? Completed { get; set; }
+
+    public DateTime? CreatedAt { get; set; }
 
     public virtual Lesson? Lesson { get; set; }
 

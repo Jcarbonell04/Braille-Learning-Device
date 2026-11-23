@@ -15,33 +15,47 @@ public class Esp32Controller : ControllerBase
     // Give every received character a unique ID.
     private static long nextCharacterId = 0;
 
+    // Test ESP32 connection.
     [HttpGet("test")]
     public IActionResult TestConnection()
     {
-        Console.WriteLine("ESP32 successfully connected!");
-
-        return Ok("Hello ESP32! Backend is working.");
+        return Ok(new
+        {
+            message = "ESP32 successfully connected!"
+        });
     }
 
-    // Receive character from ESP32.
+    // Receive a character from ESP32.
     [HttpPost("character")]
     public IActionResult ReceiveCharacter([FromBody] CharacterRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.Character))
         {
-            return BadRequest("Character is required.");
+            return BadRequest(new
+            {
+                message = "Character is required."
+            });
         }
 
-        string character = request.Character.Trim().ToUpper();
+        string character = request.Character.Trim().ToUpperInvariant();
+
+        if (character.Length != 1 || !char.IsLetter(character[0]))
+        {
+            return BadRequest(new
+            {
+                message = "Please send a single letter."
+            });
+        }
 
         long characterId = Interlocked.Increment(ref nextCharacterId);
 
-        // Store the character and its unique ID.
-        receivedCharacters.Enqueue(new CharacterEvent
+        var newCharacter = new CharacterEvent
         {
             Id = characterId,
             Character = character
-        });
+        };
+
+        receivedCharacters.Enqueue(newCharacter);
 
         // Keep the queue from growing indefinitely.
         while (receivedCharacters.Count > 1000)
@@ -51,27 +65,22 @@ public class Esp32Controller : ControllerBase
 
         Console.WriteLine($"Received character: {character}");
 
-        return Ok(new
-        {
-            message = "Character received successfully!",
-            character = character,
-            id = characterId
-        });
+        return Ok(newCharacter);
     }
 
-    //// Allow the lesson page to retrieve new characters.
-    //[HttpGet("characters")]
-    //public IActionResult GetCharacters([FromQuery] long afterId = 0)
-    //{
-    //    var characters = receivedCharacters
-    //        .Where(c => c.Id > afterId)
-    //        .OrderBy(c => c.Id)
-    //        .ToList();
+    // Retrieve characters received after a particular ID.
+    [HttpGet("characters")]
+    public IActionResult GetCharacters([FromQuery] long afterId = 0)
+    {
+        var newCharacters = receivedCharacters
+            .Where(c => c.Id > afterId)
+            .OrderBy(c => c.Id)
+            .ToList();
 
-    //    return Ok(characters);
-    //}
+        return Ok(newCharacters);
+    }
 
-    // Get the ID of the latest received character.
+    // Retrieve the latest character ID.
     [HttpGet("characters/latest")]
     public IActionResult GetLatestCharacterId()
     {
@@ -92,5 +101,6 @@ public class CharacterRequest
 public class CharacterEvent
 {
     public long Id { get; set; }
+
     public string Character { get; set; } = string.Empty;
 }

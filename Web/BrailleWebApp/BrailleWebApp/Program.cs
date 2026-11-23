@@ -2,22 +2,13 @@
 // Name: Samuel Aklamanu
 // Project: Braille Learning Web App
 
-using BrailleWebApp;
 using BrailleWebApp.Data;
-using BrailleWebApp.Models;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Win32;
-using System.Security.Claims;
-using System.Text.RegularExpressions;
 using System.Threading.RateLimiting;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Model;
-using Microsoft.Extensions.FileProviders;
 using System.IO;
-
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -125,89 +116,14 @@ app.UseDefaultFiles();
 app.UseStaticFiles();
 
 
-
 //Directory.CreateDirectory(privateFolder);
 var privateFolder = Path.Combine(builder.Environment.ContentRootPath,"PrivatePages");
 
 Directory.CreateDirectory(privateFolder);
 
 
-
-
 // Determine content types for HTML, CSS, JavaScript, and images.
 var contentTypeProvider = new FileExtensionContentTypeProvider();
-
-
-//////////////////////////////////////////////////////////////////////////////
-app.MapGet("/api/device/test", () =>
-{
-    return Results.Ok(new
-    {
-        message = "ESP32 connected successfully!"
-    });
-})
-.AllowAnonymous();
-
-
-// Store characters received from the ESP32.
-var receivedCharacters = new List<ReceivedCharacter>();
-
-long nextCharacterId = 0;
-
-object characterLock = new object();
-
-
-// Receive a character from the ESP32.
-app.MapPost("/api/esp32/characters", (Esp32CharacterRequest request) =>
-{
-    if (string.IsNullOrWhiteSpace(request.Character) || request.Character.Length != 1 ||
-        !char.IsLetter(request.Character[0]))
-    {
-        return Results.BadRequest(new
-        {
-            message = "Please send a single letter."
-        });
-    }
-
-    string character = request.Character.ToUpperInvariant();
-
-    ReceivedCharacter newCharacter;
-
-    lock (characterLock)
-    {
-        nextCharacterId++;
-
-        newCharacter = new ReceivedCharacter(
-            nextCharacterId,
-            character
-        );
-
-        receivedCharacters.Add(newCharacter);
-    }
-
-    Console.WriteLine($"ESP32 received character: {character}");
-
-    return Results.Ok(newCharacter);
-})
-.AllowAnonymous();
-
-
-// Retrieve new characters from the ESP32.
-app.MapGet("/api/esp32/characters", (long afterId) =>
-{
-    List<ReceivedCharacter> newCharacters;
-
-    lock (characterLock)
-    {
-        newCharacters = receivedCharacters
-            .Where(c => c.Id > afterId)
-            .ToList();
-    }
-
-    return Results.Ok(newCharacters);
-})
-.AllowAnonymous();
-//////////////////////////////////////////////////////////////////////////
 
 
 // Only authenticated users can request files through this endpoint.
@@ -248,37 +164,6 @@ app.MapGet("/PrivatePages/{**filePath}", (string? filePath) =>
 
 
 
-app.MapGet("/my-account", (HttpContext context) =>
-{
-    // Retrieve the username from the authenticated user's claims.
-    string? username = context.User.Identity?.Name;
-
-    return Results.Ok(new
-    {
-        message = "Access granted.",
-        username
-    });
-})
-.RequireAuthorization();
-
-
- //Signs out the currently authenticated user by clearing their
-  //authentication cookie, preventing the cookie from being used
- //         for subsequent authenticated requests
-// Define a POST endpoint for logging out the current user.
-app.MapPost("/logout", async (HttpContext context) =>
-{
-    // Sign out the user using the configured cookie authentication scheme.
-    // This instructs ASP.NET Core to expire the authentication cookie.
-    await context.SignOutAsync(
-        CookieAuthenticationDefaults.AuthenticationScheme);
-
-    // Return a confirmation message to the client.
-    return Results.Ok(new { message = "Logout successful." });
-})
-// Require the user to be authenticated before allowing logout.
-.RequireAuthorization();
-
 app.MapGet("/GetLessons", async (AppDbContext db) =>
 {
     var lessons = await db.Lessons
@@ -305,188 +190,8 @@ app.MapGet("/GetLesson/{lessonId:int}", async (int lessonId, AppDbContext db) =>
 })
 .RequireAuthorization();
 
-// Registers a new user by validating their information,
-// checking for duplicate usernames, hashing the password,
-// saving the user to the database, and signing them in.
-app.MapPost("/register", async ( RegistrationData rd,AppDbContext db,HttpContext httpContext) =>
-{
-    // Check whether the username is empty.
-    if (string.IsNullOrWhiteSpace(rd.UserName))
-        return Results.BadRequest(new
-        {
-            message = "Username can't be empty."
-        });
 
-    // Ensure the user provides a first name.
-    if (string.IsNullOrWhiteSpace(rd.FirstName))
-        return Results.BadRequest(new
-        {
-            message = "First name can't be empty."
-        });
 
-    // Ensure the user provides a last name.
-    if (string.IsNullOrWhiteSpace(rd.LastName))
-        return Results.BadRequest(new
-        {
-            message = "Last name can't be empty."
-        });
-
-    // Ensure the user provides a password.
-    if (string.IsNullOrWhiteSpace(rd.Password))
-        return Results.BadRequest(new
-        {
-            message = "Password can't be empty."
-        });
-
-    // Remove leading and trailing whitespace.
-    // Preserve the password exactly as entered.
-    string userName = rd.UserName.Trim();
-    string firstName = rd.FirstName.Trim();
-    string lastName = rd.LastName.Trim();
-    string password = rd.Password;
-
-    // Validate the username.
-    string? usernameError = ValidateUsername(userName);
-
-    if (usernameError != null)
-        return Results.BadRequest(new
-        {
-            message = usernameError
-        });
-
-    // Validate the password.
-    string? passwordError = ValidatePassword(password);
-
-    if (passwordError != null)
-        return Results.BadRequest(new
-        {
-            message = passwordError
-        });
-
-    // Get the User database set.
-    var users = db.Set<BrailleWebApp.Models.User>();
-
-    // Check whether the username already exists.
-    // Username comparison is case-insensitive.
-    if (await users.AnyAsync(u => u.UserName.ToLower() == userName.ToLower()))
-    {
-        return Results.Conflict(new
-        {
-            message = "Username is already taken."
-        });
-    }
-
-    // Hash the password before storing it.
-    string passwordHash = PasswordHasher.HashPassword(password);
-
-    // Create the new user.
-    var user = new BrailleWebApp.Models.User
-    {
-        UserName = userName,
-        FirstName = firstName,
-        LastName = lastName,
-        PasswordHash = passwordHash
-    };
-
-    try
-    {
-        // Add the new user to the database.
-        users.Add(user);
-
-        // Save the user record.
-        await db.SaveChangesAsync();
-
-        // Create authentication claims for the new user.
-        var claims = new List<Claim>
-        {
-            new Claim(ClaimTypes.NameIdentifier,user.UserId.ToString()),
-
-            new Claim(ClaimTypes.Name,user.UserName)
-        };
-
-        // Create the authentication identity.
-        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-
-        // Create the authentication principal.
-        var principal = new ClaimsPrincipal(identity);
-
-        // Sign in the newly registered user.
-        // This creates the authentication cookie.
-        await httpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,principal);
-
-        // Return a successful registration response.
-        return Results.Ok(new
-        {
-            message = "Registration successful."
-        });
-    }
-    catch (DbUpdateException ex)
-    {
-        // Log database errors without exposing internal details.
-        app.Logger.LogError(ex, "Registration database error");
-
-        return Results.Problem(detail: "Registration could not be completed.",statusCode: StatusCodes.Status500InternalServerError);
-    }
-})
-// Allow users to register without being authenticated.
-.AllowAnonymous()
-
-// Limit registration requests to prevent abuse.
-.RequireRateLimiting("RegisterLimit");
-
-app.MapPost("/login", async (LoginData ld,AppDbContext db,HttpContext httpContext) =>
-{
-    if (string.IsNullOrWhiteSpace(ld.UserName))
-        return Results.BadRequest(new
-        {
-            message = "Username can't be empty."
-        });
-
-    if (string.IsNullOrEmpty(ld.Password))
-        return Results.BadRequest(new
-        {
-            message = "Password can't be empty."
-        });
-
-    try
-    {
-        string userName = ld.UserName.Trim();
-
-        var user = await db.Users.FirstOrDefaultAsync(u => u.UserName.ToLower() == userName.ToLower());
-
-        if (user == null ||!PasswordHasher.VerifyPassword(ld.Password, user.PasswordHash))
-        {
-            return Results.Json(new { message = "Invalid username or password." },statusCode: StatusCodes.Status401Unauthorized);
-        }
-
-        var claims = new List<Claim>
-        {
-            new Claim(ClaimTypes.NameIdentifier,user.UserId.ToString()),
-
-            new Claim(ClaimTypes.Name, user.UserName)
-        };
-
-        var identity = new ClaimsIdentity(claims,CookieAuthenticationDefaults.AuthenticationScheme);
-
-        var principal = new ClaimsPrincipal(identity);
-
-        await httpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,principal);
-
-        return Results.Ok(new
-        {
-            message = "Login successful."
-        });
-    }
-    catch (Exception ex)
-    {
-        // Record the actual exception in the hosting logs.
-        app.Logger.LogError(ex, "Login endpoint failed");
-
-        return Results.Problem(detail: "An internal server error occurred during login.", statusCode: StatusCodes.Status500InternalServerError);
-    }
-})
-.AllowAnonymous()
-.RequireRateLimiting("LoginLimit");
 
 app.MapGet("/api/health/database", async (AppDbContext db) =>
 {
@@ -505,17 +210,11 @@ app.MapGet("/api/health/database", async (AppDbContext db) =>
     {
         app.Logger.LogError(ex, "Database connection error");
 
-        app.Logger.LogError(ex, "Database connection error");
-
-        // TEMPORARY DIAGNOSTICS ONLY
+        
         return Results.Problem(detail: ex.GetType().Name + ": " + ex.Message,statusCode: 500);
     }
 })
 .AllowAnonymous();
-
-
-
-
 
 // Register controller endpoints.
 app.MapControllers();
@@ -523,86 +222,4 @@ app.MapControllers();
 // Start the application.
 app.Run();
 
-/*
- * Function: ValidateUsername
- * Purpose: Validates a username to ensure it meets the application's
- *          username requirements.
- * Inputs:  string? username - The username to validate; may be null,
- *          empty, or contain only whitespace.
- * Output:  string? - Returns an error message if validation fails.
- * Returns: null if the username passes all validation checks.
- */
-static string? ValidateUsername(string? username)
-{
-    // Check whether the username is null, empty, or contains only whitespace.
-    if (string.IsNullOrWhiteSpace(username))
-        return "Username is required.";
 
-    // Remove leading and trailing whitespace from the username.
-    username = username.Trim();
-
-    // Ensure the username contains at least 7 characters.
-    if (username.Length < 7)
-        return "Username must be at least 7 characters long.";
-
-    // Allow only uppercase letters, lowercase letters, numbers, dots, and underscores.
-    if (!Regex.IsMatch(username, @"^[a-zA-Z0-9._]+$"))
-        return "Username can only contain letters, numbers, dots, and underscores.";
-
-    // Prevent the username from starting or ending with a dot or underscore.
-    if (username.StartsWith('.') || username.StartsWith('_') ||username.EndsWith('.') || username.EndsWith('_'))
-    
-        return "Username cannot start or end with a dot or underscore.";
-
-    // Return null to indicate that the username passed all validation checks.
-    return null;
-}
-
-
-/*
- * Function: ValidatePassword
- * Purpose: Validates a password to ensure it meets the application's
- *          minimum security requirements.
- * Inputs:  string? password - The password to validate; may be null.
- * Output:  string? - 
- * Returns :an error message if validation fails,
- *          or null if the password is valid.
- */
-static string? ValidatePassword(string? password)
-{
-    // Check whether the password is null or empty.
-    if (string.IsNullOrEmpty(password))
-        return "Password is required.";
-
-    // Ensure the password contains at least 8 characters.
-    if (password.Length < 8)
-        return "Password must be at least 8 characters long.";
-
-    // Check that the password contains at least one uppercase letter.
-    if (!Regex.IsMatch(password, "[A-Z]"))
-        return "Password must contain an uppercase letter.";
-
-    // Check that the password contains at least one lowercase letter.
-    if (!Regex.IsMatch(password, "[a-z]"))
-        return "Password must contain a lowercase letter.";
-
-    // Check that the password contains at least one numeric digit.
-    if (!Regex.IsMatch(password, "[0-9]"))
-        return "Password must contain a number.";
-
-    // Check that the password contains at least one special character.
-    if (!Regex.IsMatch(password, "[^a-zA-Z0-9]"))
-        return "Password must contain a special character.";
-
-    // Return null to indicate that the password passed all checks.
-    return null;
-}
-
-record class RegistrationData(string UserName,string FirstName,string LastName,string Password);
-
-record class LoginData(string UserName,string Password);
-
-// ADDED CHAR STORES IN MEM
-record class Esp32CharacterRequest(string? Character);
-
-record class ReceivedCharacter(long Id, string Character);

@@ -453,9 +453,7 @@ function CheckCharacter(character) {
     totalAttempts++;
 
     // Display received character.
-    $("#receivedCharacter").text(
-        "You entered: " + character
-    );
+    $("#receivedCharacter").text( "You entered: " + character);
 
     // Retrieve expected character.
     let expectedCharacter = targetSequence[currentPosition];
@@ -465,7 +463,8 @@ function CheckCharacter(character) {
     console.log("Received:", character);
 
     // Check whether the character is correct.
-    if (character === expectedCharacter) {
+    if (character === expectedCharacter)
+    {
 
         correctAttempts++;
 
@@ -479,7 +478,8 @@ function CheckCharacter(character) {
         HighlightNextLetter();
 
     }
-    else {
+    else
+    {
 
         incorrectAttempts++;
 
@@ -630,6 +630,36 @@ function CompleteLesson() {
     // Update final statistics.
     UpdateProgress();
 
+
+    const progressData =
+    {
+        lessonId: currentLessonId,
+        startTime: new Date(startTime).toISOString(),
+        endTime: new Date(endTime).toISOString(),
+        durationSeconds: Math.floor((endTime - startTime) / 1000),
+        totalCharacters: requiredCharacters,
+        correctAttempts: correctAttempts,
+        incorrectAttempts: incorrectAttempts,
+        accuracy: parseFloat($("#accuracy").text()),
+        wpm: parseFloat($("#wpm").text()),
+        completed: true
+    };
+
+
+
+    MakeAjaxCall( baseUrl + "/api/progress/complete",
+        "POST",
+        JSON.stringify(progressData),
+        "json",
+        function (response) {
+            console.log("Progress saved successfully.");
+        },
+        function (error) {
+            console.error("Failed to save progress.", error);
+        }
+    );
+
+
     // Display completion message.
     $("#feedback")
         .text("Congratulations! You completed this lesson!")
@@ -641,6 +671,8 @@ function CompleteLesson() {
     // Change back button text.
     $("#backButton").text("Return to Lessons");
 
+
+    /*
     // Log final results.
     console.log("Lesson completed!");
 
@@ -653,6 +685,7 @@ function CompleteLesson() {
     console.log("WPM:", $("#wpm").text());
 
     console.log("Time:", $("#timer").text());
+    */
 
 }
 
