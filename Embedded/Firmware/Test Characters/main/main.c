@@ -19,22 +19,25 @@
 #include "nvs_flash.h"
 
 
-// Wi-Fi credentials
-//#define WIFI_SSID       "Weizor"
-//#define WIFI_PASSWORD   "miagborfa"
-#define WIFI_SSID       "CNT-IoT"
-#define WIFI_PASSWORD   ""
 
+// Wi-Fi credentials
+// #define WIFI_SSID       "CNT-IoT"
+// #define WIFI_PASSWORD   ""
+
+ #define WIFI_SSID       "Weizor"
+ #define WIFI_PASSWORD   "miagborfa"
 
 // Hosted ASP.NET Core backend
-#define SERVER_URL "https://brailleproject-001-site1.dtempurl.com/api/esp32/characters"
+#define SERVER_URL \
+    "https://brailleproject-001-site1.dtempurl.com/api/esp32/character"
+
 
 // Number of buttons and solenoids
 #define BUTTON_COUNT       6
 #define SOLENOID_COUNT     6
 
 // Button timing
-#define SCAN_INTERVAL_MS       5
+#define SCAN_INTERVAL_MS       10
 #define PRESS_DEBOUNCE_MS      30
 #define RELEASE_DEBOUNCE_MS    60
 
@@ -54,8 +57,13 @@
 
 
 
-// Six Braille buttons
-// Physical button order: 3, 2, 1, 4, 5, 6
+
+// Button pins in Braille dot order:
+// Dot 1, Dot 2, Dot 3, Dot 4, Dot 5, Dot 6
+//
+// Original physical order was 3, 2, 1, 4, 5, 6.
+// The first three pins are reordered here so that
+// the bit positions match the Braille lookup table.
 
 static const gpio_num_t buttonPins[BUTTON_COUNT] = {
     GPIO_NUM_7,
@@ -79,6 +87,7 @@ static const gpio_num_t controlPins[SOLENOID_COUNT] = {
 
 
 
+// GLOBAL VARIABLES
 static const char *TAG = "BRAILLE";
 static const char *WIFI_TAG = "BRAILLE_WIFI";
 static const char *HTTP_TAG = "BRAILLE_HTTP";
@@ -91,10 +100,8 @@ static QueueHandle_t characterQueue = NULL;
 
 
 
-// Braille patterns for letters a-z
-//
+// BRAILLE ALPHABET
 // Button order: 1, 2, 3, 4, 5, 6
-
 static const int braille[26][6] = {
     {1,0,0,0,0,0},  // a
     {1,1,0,0,0,0},  // b
@@ -124,9 +131,25 @@ static const int braille[26][6] = {
     {1,0,1,0,1,1}   // z
 };
 
+// 1 = pressed
+// 0 = released
+
 static const char alphabet[] = "abcdefghijklmnopqrstuvwxyz";
 
 
+// HTTP RESULT TYPE
+
+typedef enum
+{
+    SEND_SUCCESS,
+    SEND_RETRY,
+    SEND_FAILED
+
+} SendResult;
+
+
+
+// BRAILLE FUNCTIONS
 
 // Find the matching Braille letter
 
@@ -155,7 +178,6 @@ static int findLetter(const int pattern[BUTTON_COUNT])
 }
 
 
-
 // Display one Braille letter using six solenoids
 
 static void displayBraille(int index)
@@ -180,6 +202,7 @@ static void displayBraille(int index)
     );
 }
 
+
 // Turn off all solenoids
 
 static void clearBraille(void)
@@ -191,7 +214,7 @@ static void clearBraille(void)
 }
 
 
-
+// GPIO INITIALIZATION
 static void setupGPIO(void)
 {
     // Configure six button inputs
@@ -237,14 +260,18 @@ static void setupGPIO(void)
         );
     }
 
-    ESP_LOGI(TAG, "GPIO initialization completed");
+    ESP_LOGI(
+        TAG,
+        "GPIO initialization completed"
+    );
 }
 
 
 
-// Read all six buttons.
+// BUTTON READING
 //
 // Buttons use pull-up resistors:
+//
 // LOW  = pressed
 // HIGH = released
 
@@ -264,6 +291,9 @@ static int ReadButtonCombination(void)
 }
 
 
+
+// PROCESS BRAILLE COMBINATION
+//
 // Recognize the Braille combination,
 // display it using solenoids,
 // and add the character to the queue.
@@ -292,7 +322,11 @@ static void ProcessCombination(int combination)
 
     if (index == -1)
     {
-        ESP_LOGW(TAG, "No matching Braille letter");
+        ESP_LOGW(
+            TAG,
+            "No matching Braille letter"
+        );
+
         return;
     }
 
@@ -308,7 +342,7 @@ static void ProcessCombination(int combination)
 
     displayBraille(index);
 
-    // Add character to the HTTP sender queue
+    // Add character to HTTP sender queue
 
     if (xQueueSend(
             characterQueue,
@@ -332,6 +366,8 @@ static void ProcessCombination(int combination)
 }
 
 
+
+// WI-FI EVENT HANDLER
 
 static void wifi_event_handler(
     void *arg,
@@ -414,6 +450,9 @@ static void wifi_event_handler(
 }
 
 
+
+// WI-FI INITIALIZATION
+
 static void wifi_init_sta(void)
 {
     ESP_ERROR_CHECK(
@@ -482,25 +521,25 @@ static void wifi_init_sta(void)
 
 
 
-// Create one reusable HTTPS client.
+// CREATE HTTP CLIENT
 //
-// The sender task owns this client.
+// The sender task owns this reusable HTTP client.
 
 static esp_http_client_handle_t CreateHttpClient(void)
 {
     esp_http_client_config_t config = {
         .url = SERVER_URL,
+
         .method = HTTP_METHOD_POST,
+
         .timeout_ms = HTTP_TIMEOUT_MS,
 
         // Verify the server certificate
-
         .crt_bundle_attach = esp_crt_bundle_attach,
 
         .skip_cert_common_name_check = false,
 
         // Enable HTTP keep-alive
-
         .keep_alive_enable = true
     };
 
@@ -517,25 +556,47 @@ static esp_http_client_handle_t CreateHttpClient(void)
         return NULL;
     }
 
-    ESP_ERROR_CHECK(
+    // Configure JSON content type
+
+    esp_err_t result =
         esp_http_client_set_header(
             client,
             "Content-Type",
             "application/json"
-        )
-    );
+        );
+
+    if (result != ESP_OK)
+    {
+        ESP_LOGE(
+            HTTP_TAG,
+            "Failed to set HTTP header: %s",
+            esp_err_to_name(result)
+        );
+
+        esp_http_client_cleanup(client);
+
+        return NULL;
+    }
 
     ESP_LOGI(
         HTTP_TAG,
-        "HTTP client initialized"
+        "HTTP client initialized successfully"
     );
 
     return client;
 }
 
 
+// SEND CHARACTER
+//
+// Sends one character to the ASP.NET backend.
+//
+// Returns:
+// SEND_SUCCESS = Character successfully delivered
+// SEND_RETRY   = Temporary failure
+// SEND_FAILED  = Permanent HTTP error
 
-static bool SendCharacter(
+static SendResult SendCharacter(
     esp_http_client_handle_t client,
     char character)
 {
@@ -556,7 +617,7 @@ static bool SendCharacter(
         jsonData
     );
 
-    // Set request body
+    // Set POST request body
 
     esp_err_t result =
         esp_http_client_set_post_field(
@@ -573,7 +634,7 @@ static bool SendCharacter(
             esp_err_to_name(result)
         );
 
-        return false;
+        return SEND_RETRY;
     }
 
     // Perform HTTP request
@@ -588,7 +649,7 @@ static bool SendCharacter(
             esp_err_to_name(result)
         );
 
-        return false;
+        return SEND_RETRY;
     }
 
     // Retrieve HTTP response status
@@ -602,6 +663,8 @@ static bool SendCharacter(
         statusCode
     );
 
+    // Successful response
+
     if (statusCode >= 200 && statusCode < 300)
     {
         ESP_LOGI(
@@ -610,24 +673,55 @@ static bool SendCharacter(
             character
         );
 
-        return true;
+        return SEND_SUCCESS;
     }
+
+    // Temporary errors:
+    // 408 = Request Timeout
+    // 425 = Too Early
+    // 429 = Too Many Requests
+    // 5xx = Server errors
+
+    if (statusCode == 408 ||
+        statusCode == 425 ||
+        statusCode == 429 ||
+        statusCode >= 500)
+    {
+        ESP_LOGW(
+            HTTP_TAG,
+            "Temporary server error: %d",
+            statusCode
+        );
+
+        return SEND_RETRY;
+    }
+
+    // Permanent client errors, such as:
+    // 400 = Bad Request
+    // 401 = Unauthorized
+    // 403 = Forbidden
+    // 404 = Not Found
+    // 405 = Method Not Allowed
 
     ESP_LOGE(
         HTTP_TAG,
-        "Server rejected character: %c",
-        character
+        "Server rejected character. HTTP status: %d",
+        statusCode
     );
 
-    return false;
+    return SEND_FAILED;
 }
 
 
 
+// CHARACTER SENDER TASK
+//
 // This task handles network communication.
 //
-// Button detection continues independently
-// while this task sends HTTP requests.
+// It waits for characters in characterQueue and
+// sends them to the ASP.NET backend.
+//
+// Button detection continues independently.
 
 static void CharacterSenderTask(void *parameter)
 {
@@ -646,6 +740,7 @@ static void CharacterSenderTask(void *parameter)
         );
 
         vTaskDelete(NULL);
+
         return;
     }
 
@@ -669,21 +764,7 @@ static void CharacterSenderTask(void *parameter)
                 character
             );
 
-            // Wait for Wi-Fi connection
-
-            while (!wifi_connected)
-            {
-                ESP_LOGW(
-                    HTTP_TAG,
-                    "Waiting for Wi-Fi..."
-                );
-
-                vTaskDelay(
-                    pdMS_TO_TICKS(500)
-                );
-            }
-
-            bool sent = false;
+            SendResult sendResult = SEND_RETRY;
 
             // Attempt to send the character
 
@@ -691,9 +772,18 @@ static void CharacterSenderTask(void *parameter)
                  attempt <= HTTP_RETRY_COUNT;
                  attempt++)
             {
-                if (!wifi_connected)
+                // Wait for Wi-Fi to reconnect
+
+                while (!wifi_connected)
                 {
-                    break;
+                    ESP_LOGW(
+                        HTTP_TAG,
+                        "Waiting for Wi-Fi..."
+                    );
+
+                    vTaskDelay(
+                        pdMS_TO_TICKS(500)
+                    );
                 }
 
                 ESP_LOGI(
@@ -704,30 +794,62 @@ static void CharacterSenderTask(void *parameter)
                     HTTP_RETRY_COUNT
                 );
 
-                if (SendCharacter(client, character))
+                sendResult =
+                    SendCharacter(client, character);
+
+                // Character successfully delivered
+
+                if (sendResult == SEND_SUCCESS)
                 {
-                    sent = true;
                     break;
                 }
 
+                // Permanent HTTP error
+
+                if (sendResult == SEND_FAILED)
+                {
+                    ESP_LOGE(
+                        HTTP_TAG,
+                        "Permanent failure. Not retrying %c",
+                        character
+                    );
+
+                    break;
+                }
+
+                // Wait before retrying
+
                 if (attempt < HTTP_RETRY_COUNT)
                 {
+                    ESP_LOGW(
+                        HTTP_TAG,
+                        "Retrying character %c...",
+                        character
+                    );
+
                     vTaskDelay(
                         pdMS_TO_TICKS(500)
                     );
                 }
             }
 
-            if (!sent)
+            // Report final result
+
+            if (sendResult == SEND_SUCCESS)
+            {
+                ESP_LOGI(
+                    HTTP_TAG,
+                    "Delivery completed: %c",
+                    character
+                );
+            }
+            else
             {
                 ESP_LOGE(
                     HTTP_TAG,
                     "Failed to deliver character: %c",
                     character
                 );
-
-                // Keep this visible for troubleshooting.
-                // A persistent offline queue can be added later.
             }
         }
     }
@@ -735,9 +857,14 @@ static void CharacterSenderTask(void *parameter)
 
 
 
+// BRAILLE INPUT TASK
+//
 // This task continuously scans the six buttons.
 //
-// It does not perform any HTTP requests.
+// It does not perform HTTP requests.
+//
+// It detects button combinations, applies debounce,
+// and processes completed combinations.
 
 static void BrailleInputTask(void *parameter)
 {
@@ -805,14 +932,22 @@ static void BrailleInputTask(void *parameter)
             }
         }
 
-        // Yield CPU time to other FreeRTOS tasks
+        // Ensure the task always yields CPU time
 
-        vTaskDelay(
-            pdMS_TO_TICKS(SCAN_INTERVAL_MS)
-        );
+        TickType_t delayTicks =
+            pdMS_TO_TICKS(SCAN_INTERVAL_MS);
+
+        if (delayTicks == 0)
+        {
+            delayTicks = 1;
+        }
+
+        vTaskDelay(delayTicks);
     }
 }
 
+
+// APPLICATION ENTRY POINT
 
 
 void app_main(void)
@@ -822,8 +957,8 @@ void app_main(void)
         "Starting Braille Learning Device..."
     );
 
+
     // Initialize NVS
- 
 
     esp_err_t ret = nvs_flash_init();
 
@@ -843,7 +978,8 @@ void app_main(void)
         ESP_ERROR_CHECK(ret);
     }
 
-   
+
+
     // Create character queue
   
 
@@ -867,21 +1003,22 @@ void app_main(void)
         "Character queue created"
     );
 
-   
+
+  
     // Initialize GPIO
-    
 
     setupGPIO();
 
-   
+
+  
     // Initialize Wi-Fi
    
 
     wifi_init_sta();
 
-    
+
+ 
     // Start character sender task
-  
 
     BaseType_t senderResult =
         xTaskCreatePinnedToCore(
@@ -903,6 +1040,7 @@ void app_main(void)
 
         return;
     }
+
 
     // Start Braille input task
   
@@ -927,6 +1065,10 @@ void app_main(void)
 
         return;
     }
+
+
+    // Application startup complete
+
 
     ESP_LOGI(
         TAG,
@@ -954,7 +1096,7 @@ void app_main(void)
     );
 
     // app_main has completed initialization.
-    // The two FreeRTOS tasks now handle the device.
+    // FreeRTOS tasks now handle the device.
 
     vTaskDelete(NULL);
 }

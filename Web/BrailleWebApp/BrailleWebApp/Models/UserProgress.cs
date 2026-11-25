@@ -15,7 +15,7 @@ public partial class UserProgress
 
     public DateTime? StartTime { get; set; }
 
-    public DateTime? EndTime { get; set; }
+    //public DateTime? EndTime { get; set; }
 
     public long? TotalCharacters { get; set; }
 

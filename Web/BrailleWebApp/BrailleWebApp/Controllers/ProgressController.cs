@@ -54,7 +54,7 @@ public class ProgressController : ControllerBase
             UserId = userId,
             LessonId = request.LessonId,
             StartTime = request.StartTime,
-            EndTime = request.EndTime,
+           //EndTime = request.EndTime,
             CompletedAt = DateTime.UtcNow,
             CreatedAt = DateTime.UtcNow,
             TotalCharacters = request.TotalCharacters,
