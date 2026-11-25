@@ -1,11 +1,12 @@
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\BrailleWebApp.exe
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\appsettings.Development.json
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\appsettings.json
-C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\PrivatePages\code.js
+C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\PrivatePages\lesson.css
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\PrivatePages\lesson.html
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\PrivatePages\lessons.js
+C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\PrivatePages\start.css
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\PrivatePages\start.html
-C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\PrivatePages\style.css
+C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\PrivatePages\start.js
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\BrailleWebApp.dll
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\BrailleWebApp.runtimeconfig.json
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\PubTmp\Out\BrailleWebApp.pdb

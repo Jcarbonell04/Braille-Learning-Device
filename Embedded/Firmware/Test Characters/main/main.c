@@ -21,11 +21,11 @@
 
 
 // Wi-Fi credentials
-// #define WIFI_SSID       "CNT-IoT"
-// #define WIFI_PASSWORD   ""
+#define WIFI_SSID       "CNT-IoT"
+#define WIFI_PASSWORD   ""
 
- #define WIFI_SSID       "Weizor"
- #define WIFI_PASSWORD   "miagborfa"
+//  #define WIFI_SSID       "Weizor"
+//  #define WIFI_PASSWORD   "miagborfa"
 
 // Hosted ASP.NET Core backend
 #define SERVER_URL \
@@ -202,16 +202,6 @@ static void displayBraille(int index)
     );
 }
 
-
-// Turn off all solenoids
-
-static void clearBraille(void)
-{
-    for (int i = 0; i < SOLENOID_COUNT; i++)
-    {
-        gpio_set_level(controlPins[i], 0);
-    }
-}
 
 
 // GPIO INITIALIZATION
@@ -485,14 +475,7 @@ static void wifi_init_sta(void)
 
     // Register IP events
 
-    ESP_ERROR_CHECK(
-        esp_event_handler_register(
-            IP_EVENT,
-            IP_EVENT_STA_GOT_IP,
-            wifi_event_handler,
-            NULL
-        )
-    );
+    ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT,IP_EVENT_STA_GOT_IP, wifi_event_handler, NULL));
 
     // Configure Wi-Fi credentials
 

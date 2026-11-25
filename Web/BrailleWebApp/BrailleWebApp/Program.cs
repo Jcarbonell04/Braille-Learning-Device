@@ -7,8 +7,9 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.RateLimiting;
 using System.IO;
+using System.Security.Claims;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -189,6 +190,18 @@ app.MapGet("/GetLesson/{lessonId:int}", async (int lessonId, AppDbContext db) =>
     return Results.Ok(lesson);
 })
 .RequireAuthorization();
+
+
+app.MapGet("/GetCurrentUser", (ClaimsPrincipal user) =>
+{
+    string? username = user.FindFirst(ClaimTypes.Name)?.Value;
+
+    return Results.Ok(new
+    {
+        userName = username
+    });
+
+}).RequireAuthorization();
 
 
 

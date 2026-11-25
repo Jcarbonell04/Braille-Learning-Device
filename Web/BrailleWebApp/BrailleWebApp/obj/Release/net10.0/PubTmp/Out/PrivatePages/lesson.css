@@ -1,0 +1,56 @@
+﻿.lesson-container 
+{
+    max-width: 700px;
+    margin: 40px auto;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.target-sequence 
+{
+    font-size: 35px;
+    letter-spacing: 8px;
+    margin: 30px 0;
+}
+
+.sequence-letter 
+{
+    color: gray;
+}
+
+.active-letter 
+{
+    color: blue;
+    background-color: lightblue;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.completed-letter 
+{
+    color: green;
+}
+
+.lesson-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+}
+
+.stat {
+    padding: 15px;
+}
+
+    .stat h2 {
+        margin-bottom: 5px;
+    }
+
+progress {
+    width: 100%;
+    height: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+}

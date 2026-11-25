@@ -6,9 +6,22 @@ $(() =>
 
     $('#Logout').on('click', Logout);
     MakeAjaxCall(baseUrl + "/GetLessons", "GET", {}, "JSON", LessonsSucess, errorHandler);
-    $('#lessonTable').on('click', '.startLesson', StartLessons)
+    
+
+    $('#lessonTable').on('click', '.startLesson', StartLessons);
+    LoadUsername();
 });
 
+
+function LoadUsername()
+{
+    MakeAjaxCall(baseUrl + "/GetCurrentUser","GET",null,"JSON",
+        function (response) {
+            $('#welcomeMessage').text("Welcome, " + response.userName + "!");
+        },
+        errorHandler
+    );
+}
 function StartLessons()
 {
    let lessonId = $(this).data('lesson-id');
@@ -119,6 +132,7 @@ function errorHandler(jqXHR, textStatus, errorThrown)
         // If no JSON error message exists, display the AJAX error.
         console.error("AJAX error:", textStatus, errorThrown);
 }
+
 function MakeAjaxCall(serverURL, reqMethod, clientData, severRepnseType, success, errorHandler)
 {
     console.log("Inside MakeAjaxCall function");

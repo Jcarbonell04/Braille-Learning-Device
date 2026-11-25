@@ -1,0 +1,144 @@
+﻿
+
+/* 
+   GENERAL PAGE STYLING
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f7fb;
+    color: #263445;
+    min-height: 100vh;
+    padding: 40px;
+}
+
+/* 
+   MAIN PAGE CONTAINER
+*/
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 
+   PAGE HEADING
+*/
+
+h1 {
+    font-size: 36px;
+    color: #1e3a5f;
+    margin-top: 40px;
+    margin-bottom: 35px;
+    font-weight: 700;
+}
+
+/*
+   LESSON TABLE CONTAINER
+ */
+
+#lessonTable {
+    width: 100%;
+    max-width: 950px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+/* 
+   LESSON TABLE
+ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background-color: #1e4976;
+    color: white;
+}
+
+th {
+    padding: 18px 15px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+td {
+    padding: 18px 15px;
+    border-bottom: 1px solid #e5eaf0;
+    font-size: 15px;
+}
+
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+    tbody tr:hover {
+        background-color: #f1f6fc;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+/* 
+   START LESSON BUTTON
+ */
+
+.startLesson {
+    background-color: #2878c7;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+    .startLesson:hover {
+        background-color: #175b9e;
+        transform: translateY(-2px);
+    }
+
+    .startLesson:active {
+        transform: translateY(0);
+    }
+
+/*
+   LOGOUT BUTTON
+*/
+
+#Logout {
+    margin-top: 30px;
+    align-self: flex-end;
+    margin-right: max(calc((100% - 950px) / 2), 0px);
+    background-color: #dc4545;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+    #Logout:hover {
+        background-color: #b92e2e;
+    }
+
+
