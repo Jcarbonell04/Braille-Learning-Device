@@ -7,28 +7,24 @@
       "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\privatepages\\lessons.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\main\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\models\\userprogress.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\models\\userprogress.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\main\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\privatepages\\lesson.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\privatepages\\lesson.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\main\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\controllers\\progresscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\controllers\\progresscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\main\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\controllers\\esp32controller.cs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\controllers\\esp32controller.cs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\main\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\main\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\main\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\main\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\controllers\\esp32controller.cs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\controllers\\esp32controller.cs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|c:\\users\\aseye\\source\\repos\\main\\braille-learning-device\\web\\braillewebapp\\braillewebapp\\controllers\\progresscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DEA3494-B9A1-129D-3D62-381E1EFA7F4D}|BrailleWebApp\\BrailleWebApp.csproj|solutionrelative:braillewebapp\\controllers\\progresscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,32 +34,19 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "lesson.html",
               "DocumentMoniker": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\PrivatePages\\lesson.html",
               "RelativeDocumentMoniker": "BrailleWebApp\\PrivatePages\\lesson.html",
               "ToolTip": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\PrivatePages\\lesson.html",
               "RelativeToolTip": "BrailleWebApp\\PrivatePages\\lesson.html",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIoAAAA3AAAAAAAAAA==",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAAAJsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2026-11-24T20:54:25.467Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "UserProgress.cs",
-              "DocumentMoniker": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Models\\UserProgress.cs",
-              "RelativeDocumentMoniker": "BrailleWebApp\\Models\\UserProgress.cs",
-              "ToolTip": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Models\\UserProgress.cs",
-              "RelativeToolTip": "BrailleWebApp\\Models\\UserProgress.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAgwBEAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T20:10:42.906Z",
               "EditorCaption": ""
             },
             {
@@ -72,9 +55,9 @@
               "Title": "lessons.js",
               "DocumentMoniker": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\PrivatePages\\lessons.js",
               "RelativeDocumentMoniker": "BrailleWebApp\\PrivatePages\\lessons.js",
-              "ToolTip": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\PrivatePages\\lessons.js",
-              "RelativeToolTip": "BrailleWebApp\\PrivatePages\\lessons.js",
-              "ViewState": "AgIAAA0BAAAAAAAAAAAgwNgDAAAAAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\PrivatePages\\lessons.js*",
+              "RelativeToolTip": "BrailleWebApp\\PrivatePages\\lessons.js*",
+              "ViewState": "AgIAAAMBAAAAAAAAAAAQwCwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-11-24T19:05:39.857Z",
               "EditorCaption": ""
@@ -87,37 +70,40 @@
               "RelativeDocumentMoniker": "BrailleWebApp\\Controllers\\Esp32Controller.cs.cs",
               "ToolTip": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Controllers\\Esp32Controller.cs.cs",
               "RelativeToolTip": "BrailleWebApp\\Controllers\\Esp32Controller.cs.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAowGoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAUwGoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T17:28:33.741Z"
+              "WhenOpened": "2026-11-23T17:28:33.741Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 3,
               "Title": "AccountController.cs",
               "DocumentMoniker": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "BrailleWebApp\\Controllers\\AccountController.cs",
               "ToolTip": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Controllers\\AccountController.cs",
               "RelativeToolTip": "BrailleWebApp\\Controllers\\AccountController.cs",
-              "ViewState": "AgIAAJQAAAAAAAAAAAAkwOQAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAABsBAAAAAAAAAAAAAC0BAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T17:21:03.265Z"
+              "WhenOpened": "2026-11-23T17:21:03.265Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 2,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Program.cs",
               "RelativeDocumentMoniker": "BrailleWebApp\\Program.cs",
               "ToolTip": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Program.cs",
               "RelativeToolTip": "BrailleWebApp\\Program.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAMEAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAAFQAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T17:19:03.169Z"
+              "WhenOpened": "2026-11-23T17:19:03.169Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "ProgressController.cs",
               "DocumentMoniker": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\Controllers\\ProgressController.cs",
               "RelativeDocumentMoniker": "BrailleWebApp\\Controllers\\ProgressController.cs",
@@ -125,8 +111,7 @@
               "RelativeToolTip": "BrailleWebApp\\Controllers\\ProgressController.cs",
               "ViewState": "AgIAADIAAAAAAAAAAAAgwDgAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T17:16:58.933Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-23T17:16:58.933Z"
             }
           ]
         }

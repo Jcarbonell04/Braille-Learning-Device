@@ -43,8 +43,8 @@ let endTime = null;
 let isLessonCompleted = false;
 
 
-$(() =>
-{
+
+$(() => {
 
     console.log("Lesson page loaded.");
 
@@ -57,7 +57,8 @@ $(() =>
 
 
     // Check whether a lesson was selected.
-    if (!lessonId || !Number.isInteger(Number(lessonId)) ||
+    if (!lessonId ||
+        !Number.isInteger(Number(lessonId)) ||
         Number(lessonId) <= 0) {
 
         $("#lessonTitle").text("No valid lesson selected.");
@@ -68,6 +69,11 @@ $(() =>
 
     // Hide completion section initially.
     $("#lessonCompletion").prop("hidden", true);
+
+
+    // Hide navigation buttons initially.
+    $("#previousLesson").hide();
+    $("#nextLesson").hide();
 
 
     // Load the selected lesson.
@@ -92,9 +98,12 @@ $(() =>
     $("#logout").on("click", Logout);
 
 
+    // Previous lesson.
+    $("#previousLesson").on("click", PreviousLesson);
+
+
     // Next lesson.
-    // Navigation can be connected once the next-lesson
-    // selection logic is implemented.
+    $("#nextLesson").on("click", NextLesson);
 
 });
 
@@ -103,6 +112,51 @@ $(() =>
 // LOAD LESSON
 
 function LoadLesson() {
+
+    // Reset lesson progress.
+    currentPosition = 0;
+    correctAttempts = 0;
+    incorrectAttempts = 0;
+    totalAttempts = 0;
+
+    startTime = null;
+    endTime = null;
+
+    isLessonCompleted = false;
+
+
+    // Stop existing timers.
+    StopLessonTimers();
+
+
+    // Reset feedback.
+    $("#feedback")
+        .text("Waiting for your first attempt...")
+        .css("color", "");
+
+    $("#receivedCharacter").text("");
+
+
+    // Reset timer display.
+    $("#timer").text("00:00");
+
+
+    // Reset lesson statistics.
+    $("#accuracy").text("0%");
+    $("#wpm").text("0.0");
+
+
+    // Reset progress bar.
+    $("#progressBar").val(0);
+
+
+    // Hide completion section.
+    $("#lessonCompletion").prop("hidden", true);
+
+
+    // Restore back button text.
+    $("#backButton").text("Back to Lessons");
+
 
     MakeAjaxCall(
 
@@ -169,6 +223,10 @@ function LoadLesson() {
             UpdateProgress();
 
 
+            // Update Previous and Next button visibility.
+            UpdateLessonNavigationFromServer();
+
+
             // Initialize ESP32 character polling.
             InitializeCharacterPolling();
 
@@ -192,8 +250,263 @@ function LoadLesson() {
 
 
 
-// DISPLAY TARGET SEQUENCE
+// PREVIOUS LESSON
 
+function PreviousLesson() {
+
+    console.log("Previous lesson button has been pressed.");
+
+
+    MakeAjaxCall(
+
+        baseUrl + "/GetLessons",
+
+        "GET",
+
+        null,
+
+        "json",
+
+        function (lessons) {
+
+            // Validate lessons response.
+            if (!Array.isArray(lessons)) {
+
+                console.error("Invalid lessons response.");
+
+                return;
+            }
+
+
+            // Find the current lesson.
+            let currentIndex = lessons.findIndex(function (lesson) {
+
+                return Number(lesson.lessonId) === Number(lessonId);
+
+            });
+
+
+            // Check whether the current lesson exists.
+            if (currentIndex === -1) {
+
+                console.error("Current lesson not found.");
+
+                return;
+            }
+
+
+            // Check whether a previous lesson exists.
+            if (currentIndex === 0) {
+
+                return;
+            }
+
+
+            // Get the previous lesson ID.
+            lessonId = lessons[currentIndex - 1].lessonId;
+
+
+            console.log("Loading previous lesson:", lessonId);
+
+
+            // Load the previous lesson.
+            LoadLesson();
+
+        },
+
+
+        function (xhr) {
+
+            console.error(
+                "Unable to retrieve lessons:",
+                xhr.responseText
+            );
+
+        }
+
+    );
+
+}
+
+
+
+// NEXT LESSON
+
+function NextLesson() {
+
+    console.log("Next lesson button has been pressed.");
+
+
+    MakeAjaxCall(
+
+        baseUrl + "/GetLessons",
+
+        "GET",
+
+        null,
+
+        "json",
+
+        function (lessons) {
+
+            // Validate lessons response.
+            if (!Array.isArray(lessons)) {
+
+                console.error("Invalid lessons response.");
+
+                return;
+            }
+
+
+            // Find the current lesson.
+            let currentIndex = lessons.findIndex(function (lesson) {
+
+                return Number(lesson.lessonId) === Number(lessonId);
+
+            });
+
+
+            // Check whether the current lesson exists.
+            if (currentIndex === -1) {
+
+                console.error("Current lesson not found.");
+
+                return;
+            }
+
+
+            // Check whether another lesson exists.
+            if (currentIndex >= lessons.length - 1) {
+
+                return;
+            }
+
+
+            // Get the next lesson ID.
+            lessonId = lessons[currentIndex + 1].lessonId;
+
+
+            console.log("Loading next lesson:", lessonId);
+
+
+            // Load the next lesson.
+            LoadLesson();
+
+        },
+
+
+        function (xhr) {
+
+            console.error(
+                "Unable to retrieve lessons:",
+                xhr.responseText
+            );
+
+        }
+
+    );
+
+}
+
+
+
+// UPDATE LESSON NAVIGATION
+
+function UpdateLessonNavigation(lessons, currentIndex) {
+
+    // Hide Previous on the first lesson.
+    if (currentIndex === 0) {
+
+        $("#previousLesson").hide();
+
+    }
+    else {
+
+        $("#previousLesson").show();
+
+    }
+
+
+    // Hide Next on the last lesson.
+    if (currentIndex === lessons.length - 1) {
+
+        $("#nextLesson").hide();
+
+    }
+    else {
+
+        $("#nextLesson").show();
+
+    }
+
+}
+
+
+
+// UPDATE LESSON NAVIGATION FROM SERVER
+
+function UpdateLessonNavigationFromServer() {
+
+    MakeAjaxCall(
+
+        baseUrl + "/GetLessons",
+
+        "GET",
+
+        null,
+
+        "json",
+
+        function (lessons) {
+
+            // Validate lessons response.
+            if (!Array.isArray(lessons)) {
+
+                console.error("Invalid lessons response.");
+
+                return;
+            }
+
+
+            // Find the current lesson.
+            let currentIndex = lessons.findIndex(function (lesson) {
+
+                return Number(lesson.lessonId) === Number(lessonId);
+
+            });
+
+
+            // Check whether the current lesson exists.
+            if (currentIndex === -1) {
+
+                console.error("Current lesson not found.");
+
+                return;
+            }
+
+
+            // Update navigation button visibility.
+            UpdateLessonNavigation(lessons, currentIndex);
+
+        },
+
+
+        function (xhr) {
+
+            console.error(
+                "Unable to retrieve lessons:",
+                xhr.responseText
+            );
+
+        }
+
+    );
+
+}
+
+
+
+// DISPLAY TARGET SEQUENCE
 
 function DisplaySequence() {
 
@@ -222,6 +535,7 @@ function DisplaySequence() {
     HighlightNextLetter();
 
 }
+
 
 
 // HIGHLIGHT NEXT CHARACTER
@@ -255,7 +569,6 @@ function HighlightNextLetter() {
 
 // INITIALIZE ESP32 CHARACTER POLLING
 
-
 function InitializeCharacterPolling() {
 
     console.log("Initializing character polling.");
@@ -282,7 +595,6 @@ function InitializeCharacterPolling() {
 
 
 // INITIALIZE CHARACTER POLLING SUCCESS
-
 
 function InitializeCharacterSuccess(characters) {
 
@@ -320,6 +632,7 @@ function InitializeCharacterSuccess(characters) {
 }
 
 
+
 // INITIALIZE CHARACTER POLLING ERROR
 
 function InitializeCharacterError(xhr) {
@@ -334,7 +647,6 @@ function InitializeCharacterError(xhr) {
 
 
 // START CHARACTER POLLING
-
 
 function StartCharacterPolling() {
 
@@ -365,13 +677,14 @@ function StartCharacterPolling() {
 }
 
 
-// GET NEW ESP32 CHARACTERS
 
+// GET NEW ESP32 CHARACTERS
 
 function GetNewCharacters() {
 
     // Prevent overlapping requests.
-    if (isPolling || isLessonCompleted ||
+    if (isPolling ||
+        isLessonCompleted ||
         currentPosition >= requiredCharacters) {
 
         return;
@@ -409,7 +722,6 @@ function GetNewCharacters() {
 
 
 // PROCESS NEW ESP32 CHARACTERS
-
 
 function CharactersSuccess(characters) {
 
@@ -466,7 +778,6 @@ function CharactersSuccess(characters) {
 
 // CHARACTER POLLING ERROR
 
-
 function CharactersError(xhr) {
 
     console.error(
@@ -477,8 +788,8 @@ function CharactersError(xhr) {
 }
 
 
-// CHECK RECEIVED CHARACTER
 
+// CHECK RECEIVED CHARACTER
 
 function CheckCharacter(character) {
 
@@ -581,7 +892,6 @@ function CheckCharacter(character) {
 
 // CALCULATE ELAPSED LESSON TIME
 
-
 function GetElapsedTime() {
 
     if (startTime === null) {
@@ -604,7 +914,6 @@ function GetElapsedTime() {
 
 // FORMAT TIME
 
-
 function FormatTime(seconds) {
 
     let minutes = Math.floor(seconds / 60);
@@ -620,7 +929,6 @@ function FormatTime(seconds) {
 
 
 // UPDATE LESSON PROGRESS
-
 
 function UpdateProgress() {
 
@@ -697,8 +1005,8 @@ function UpdateProgress() {
 }
 
 
-// COMPLETE LESSON
 
+// COMPLETE LESSON
 
 function CompleteLesson() {
 
@@ -837,8 +1145,8 @@ function CompleteLesson() {
 }
 
 
-// RETRY LESSON
 
+// RETRY LESSON
 
 function RetryLesson() {
 
@@ -903,6 +1211,7 @@ function RetryLesson() {
 }
 
 
+
 // STOP ALL LESSON TIMERS
 
 function StopLessonTimers() {
@@ -931,7 +1240,6 @@ function StopLessonTimers() {
 
 
 // LOGOUT
-
 
 function Logout() {
 
@@ -982,7 +1290,6 @@ function Logout() {
 
 
 // CENTRALIZED AJAX FUNCTION
-
 
 function MakeAjaxCall(
 
