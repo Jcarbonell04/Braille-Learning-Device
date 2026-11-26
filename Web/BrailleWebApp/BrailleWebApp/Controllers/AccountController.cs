@@ -23,9 +23,7 @@ public class AccountController : ControllerBase
     private readonly AppDbContext _db;
     private readonly ILogger<AccountController> _logger;
 
-    public AccountController(
-        AppDbContext db,
-        ILogger<AccountController> logger)
+    public AccountController(AppDbContext db,ILogger<AccountController> logger)
     {
         _db = db;
         _logger = logger;
@@ -35,32 +33,19 @@ public class AccountController : ControllerBase
     [HttpPost("register")]
     [AllowAnonymous]
     [EnableRateLimiting("RegisterLimit")]
-    public async Task<IActionResult> Register(
-        [FromBody] RegistrationData rd)
+    public async Task<IActionResult> Register([FromBody] RegistrationData rd)
     {
         if (string.IsNullOrWhiteSpace(rd.UserName))
-            return BadRequest(new
-            {
-                message = "Username can't be empty."
-            });
+            return BadRequest(new{ message = "Username can't be empty."});
 
         if (string.IsNullOrWhiteSpace(rd.FirstName))
-            return BadRequest(new
-            {
-                message = "First name can't be empty."
-            });
+            return BadRequest(new{ message = "First name can't be empty."});
 
         if (string.IsNullOrWhiteSpace(rd.LastName))
-            return BadRequest(new
-            {
-                message = "Last name can't be empty."
-            });
+            return BadRequest(new{message = "Last name can't be empty."});
 
         if (string.IsNullOrWhiteSpace(rd.Password))
-            return BadRequest(new
-            {
-                message = "Password can't be empty."
-            });
+            return BadRequest(new{message = "Password can't be empty."});
 
         string userName = rd.UserName.Trim();
         string firstName = rd.FirstName.Trim();
@@ -70,26 +55,16 @@ public class AccountController : ControllerBase
         string? usernameError = ValidateUsername(userName);
 
         if (usernameError != null)
-            return BadRequest(new
-            {
-                message = usernameError
-            });
+            return BadRequest(new{message = usernameError});
 
         string? passwordError = ValidatePassword(password);
 
         if (passwordError != null)
-            return BadRequest(new
-            {
-                message = passwordError
-            });
+            return BadRequest(new {message = passwordError});
 
-        if (await _db.Users.AnyAsync(
-            u => u.UserName.ToLower() == userName.ToLower()))
+        if (await _db.Users.AnyAsync(u => u.UserName.ToLower() == userName.ToLower()))
         {
-            return Conflict(new
-            {
-                message = "Username is already taken."
-            });
+            return Conflict(new{message = "Username is already taken."});
         }
 
         string passwordHash = PasswordHasher.HashPassword(password);
@@ -110,37 +85,24 @@ public class AccountController : ControllerBase
 
             var claims = new List<Claim>
             {
-                new Claim(
-                    ClaimTypes.NameIdentifier,
-                    user.UserId.ToString()),
+                new Claim(ClaimTypes.NameIdentifier,user.UserId.ToString()),
 
-                new Claim(
-                    ClaimTypes.Name,
-                    user.UserName)
+                new Claim(ClaimTypes.Name,user.UserName)
             };
 
-            var identity = new ClaimsIdentity(
-                claims,
-                CookieAuthenticationDefaults.AuthenticationScheme);
+            var identity = new ClaimsIdentity(claims,CookieAuthenticationDefaults.AuthenticationScheme);
 
             var principal = new ClaimsPrincipal(identity);
 
-            await HttpContext.SignInAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme,
-                principal);
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
 
-            return Ok(new
-            {
-                message = "Registration successful."
-            });
+            return Ok(new{message = "Registration successful."});
         }
         catch (DbUpdateException ex)
         {
             _logger.LogError(ex, "Registration database error");
 
-            return Problem(
-                detail : "Registration could not be completed.",
-                statusCode : StatusCodes.Status500InternalServerError);
+            return Problem(detail : "Registration could not be completed.",statusCode : StatusCodes.Status500InternalServerError);
         }
     }
 
@@ -148,8 +110,7 @@ public class AccountController : ControllerBase
     [HttpPost("login")]
     [AllowAnonymous]
     [EnableRateLimiting("LoginLimit")]
-    public async Task<IActionResult> Login(
-        [FromBody] LoginData ld)
+    public async Task<IActionResult> Login([FromBody] LoginData ld)
     {
         if (string.IsNullOrWhiteSpace(ld.UserName))
             return BadRequest(new
@@ -238,11 +199,7 @@ public class AccountController : ControllerBase
     {
         string? username = User.Identity?.Name;
 
-        return Ok(new
-        {
-            message = "Access granted.",
-            username
-        });
+        return Ok(new{message = "Access granted.",username});
     }
 
     // USERNAME VALIDATION

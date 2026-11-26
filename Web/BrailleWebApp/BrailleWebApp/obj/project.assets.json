@@ -2137,23 +2137,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\aseye\\.nuget\\packages\\": {},
+    "C:\\Users\\Saklamanu1\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj",
+      "projectUniqueName": "C:\\Users\\Saklamanu1\\Desktop\\Braille project\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj",
       "projectName": "BrailleWebApp",
-      "projectPath": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj",
-      "packagesPath": "C:\\Users\\aseye\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\aseye\\source\\repos\\Main\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\obj\\",
+      "projectPath": "C:\\Users\\Saklamanu1\\Desktop\\Braille project\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\BrailleWebApp.csproj",
+      "packagesPath": "C:\\Users\\Saklamanu1\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Saklamanu1\\Desktop\\Braille project\\Braille-Learning-Device\\Web\\BrailleWebApp\\BrailleWebApp\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\aseye\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Saklamanu1\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -2182,7 +2182,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "10.0.300"
     },
     "frameworks": {
       "net10.0": {
@@ -2231,7 +2231,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

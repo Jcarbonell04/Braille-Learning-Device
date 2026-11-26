@@ -7,9 +7,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.EntityFrameworkCore;
-using System.IO;
 using System.Security.Claims;
-using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,13 +15,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 // Read the PostgreSQL connection string from configuration.
-var connectionString =
-    builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException(
-        "DefaultConnection is missing from appsettings.json");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("DefaultConnection is missing from appsettings.json");
 
-builder.Services.AddDbContext<AppDbContext>(
-    options => options.UseNpgsql(connectionString));
+builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 // Configure cookie-based authentication.
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -88,9 +83,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("FrontendOnly", policy =>
     {
         policy
-            .WithOrigins(
-                "https://brailleproject-001-site1.dtempurl.com"
-            )
+            .WithOrigins("https://brailleproject-001-site1.dtempurl.com")
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials();
@@ -141,10 +134,9 @@ app.MapGet("/PrivatePages/{**filePath}", (string? filePath) =>
     string relativePath = Path.GetRelativePath(privateFolder, fullPath);
 
     // Reject paths that escape the private directory.
-    if (Path.IsPathRooted(relativePath) 
-    || relativePath == ".." 
-    || relativePath.StartsWith(".." + Path.DirectorySeparatorChar,StringComparison.Ordinal) ||
-        relativePath.StartsWith(".." + Path.AltDirectorySeparatorChar, StringComparison.Ordinal))
+    if (Path.IsPathRooted(relativePath) || relativePath == ".." 
+    || relativePath.StartsWith(".." + Path.DirectorySeparatorChar,StringComparison.Ordinal) 
+    ||relativePath.StartsWith(".." + Path.AltDirectorySeparatorChar, StringComparison.Ordinal))
         return Results.NotFound();
     
 
@@ -196,10 +188,7 @@ app.MapGet("/GetCurrentUser", (ClaimsPrincipal user) =>
 {
     string? username = user.FindFirst(ClaimTypes.Name)?.Value;
 
-    return Results.Ok(new
-    {
-        userName = username
-    });
+    return Results.Ok(new{userName = username});
 
 }).RequireAuthorization();
 
@@ -214,16 +203,11 @@ app.MapGet("/api/health/database", async (AppDbContext db) =>
 
         await db.Database.CloseConnectionAsync();
 
-        return Results.Ok(new
-        {
-            message = "Database connected successfully."
-        });
+        return Results.Ok(new{message = "Database connected successfully."});
     }
     catch (Exception ex)
     {
         app.Logger.LogError(ex, "Database connection error");
-
-        
         return Results.Problem(detail: ex.GetType().Name + ": " + ex.Message,statusCode: 500);
     }
 })

@@ -44,7 +44,8 @@ let isLessonCompleted = false;
 
 
 
-$(() => {
+$(() =>
+{
 
     console.log("Lesson page loaded.");
 
@@ -57,9 +58,8 @@ $(() => {
 
 
     // Check whether a lesson was selected.
-    if (!lessonId ||
-        !Number.isInteger(Number(lessonId)) ||
-        Number(lessonId) <= 0) {
+    if (!lessonId || !Number.isInteger(Number(lessonId)) || Number(lessonId) <= 0)
+    {
 
         $("#lessonTitle").text("No valid lesson selected.");
 
@@ -81,10 +81,9 @@ $(() => {
 
 
     // Return to the lessons page.
-    $("#backButton").on("click", function () {
-
+    $("#backButton").on("click", function ()
+    {
         StopLessonTimers();
-
         window.location.href = "/PrivatePages/start.html";
 
     });
@@ -111,7 +110,8 @@ $(() => {
 
 // LOAD LESSON
 
-function LoadLesson() {
+function LoadLesson()
+{
 
     // Reset lesson progress.
     currentPosition = 0;
@@ -158,15 +158,7 @@ function LoadLesson() {
     $("#backButton").text("Back to Lessons");
 
 
-    MakeAjaxCall(
-
-        baseUrl + "/GetLesson/" + encodeURIComponent(lessonId),
-
-        "GET",
-
-        null,
-
-        "json",
+    MakeAjaxCall( baseUrl + "/GetLesson/" + encodeURIComponent(lessonId), "GET", null, "json",
 
         function (lesson) {
 
@@ -252,7 +244,8 @@ function LoadLesson() {
 
 // PREVIOUS LESSON
 
-function PreviousLesson() {
+function PreviousLesson()
+{
 
     console.log("Previous lesson button has been pressed.");
 
@@ -267,10 +260,12 @@ function PreviousLesson() {
 
         "json",
 
-        function (lessons) {
+        function (lessons)
+        {
 
             // Validate lessons response.
-            if (!Array.isArray(lessons)) {
+            if (!Array.isArray(lessons))
+            {
 
                 console.error("Invalid lessons response.");
 
@@ -279,7 +274,8 @@ function PreviousLesson() {
 
 
             // Find the current lesson.
-            let currentIndex = lessons.findIndex(function (lesson) {
+            let currentIndex = lessons.findIndex(function (lesson)
+            {
 
                 return Number(lesson.lessonId) === Number(lessonId);
 
@@ -287,7 +283,8 @@ function PreviousLesson() {
 
 
             // Check whether the current lesson exists.
-            if (currentIndex === -1) {
+            if (currentIndex === -1)
+            {
 
                 console.error("Current lesson not found.");
 
@@ -296,7 +293,8 @@ function PreviousLesson() {
 
 
             // Check whether a previous lesson exists.
-            if (currentIndex === 0) {
+            if (currentIndex === 0)
+            {
 
                 return;
             }
@@ -315,12 +313,10 @@ function PreviousLesson() {
         },
 
 
-        function (xhr) {
+        function (xhr)
+        {
 
-            console.error(
-                "Unable to retrieve lessons:",
-                xhr.responseText
-            );
+            console.error("Unable to retrieve lessons:",xhr.responseText);
 
         }
 
@@ -332,7 +328,8 @@ function PreviousLesson() {
 
 // NEXT LESSON
 
-function NextLesson() {
+function NextLesson()
+{
 
     console.log("Next lesson button has been pressed.");
 
@@ -415,29 +412,28 @@ function NextLesson() {
 function UpdateLessonNavigation(lessons, currentIndex) {
 
     // Hide Previous on the first lesson.
-    if (currentIndex === 0) {
+    if (currentIndex === 0) 
 
         $("#previousLesson").hide();
-
-    }
-    else {
+    else 
 
         $("#previousLesson").show();
 
-    }
+    
 
 
     // Hide Next on the last lesson.
-    if (currentIndex === lessons.length - 1) {
+    if (currentIndex === lessons.length - 1)
+    
 
         $("#nextLesson").hide();
 
-    }
-    else {
+    
+    else 
 
         $("#nextLesson").show();
 
-    }
+    
 
 }
 
@@ -892,19 +888,15 @@ function CheckCharacter(character) {
 
 // CALCULATE ELAPSED LESSON TIME
 
-function GetElapsedTime() {
+function GetElapsedTime()
+{
 
-    if (startTime === null) {
+    if (startTime === null)
 
         return 0;
-    }
-
-
+    
     // Use endTime when the lesson is completed.
-    let currentTime = endTime !== null
-        ? endTime
-        : Date.now();
-
+    let currentTime = endTime !== null ? endTime: Date.now();
 
     return Math.floor((currentTime - startTime) / 1000);
 
@@ -921,8 +913,7 @@ function FormatTime(seconds) {
     let remainingSeconds = seconds % 60;
 
 
-    return String(minutes).padStart(2, "0") + ":" +
-        String(remainingSeconds).padStart(2, "0");
+    return String(minutes).padStart(2, "0") + ":" +String(remainingSeconds).padStart(2, "0");
 
 }
 
@@ -938,11 +929,10 @@ function UpdateProgress() {
 
 
     // Calculate accuracy.
-    if (totalAttempts > 0) {
+    if (totalAttempts > 0) 
+     accuracy = (correctAttempts / totalAttempts) * 100;
 
-        accuracy = (correctAttempts / totalAttempts) * 100;
-
-    }
+    
 
 
     // Calculate elapsed time.

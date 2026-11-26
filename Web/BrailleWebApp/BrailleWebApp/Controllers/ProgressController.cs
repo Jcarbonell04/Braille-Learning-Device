@@ -21,8 +21,7 @@ public class ProgressController : ControllerBase
     }
 
     [HttpPost("complete")]
-    public async Task<IActionResult> CompleteLesson(
-        [FromBody] ProgressRequest request)
+    public async Task<IActionResult> CompleteLesson([FromBody] ProgressRequest request)
     {
         // Get the logged-in user's ID from their authentication claim.
         string? userIdClaim =
@@ -30,20 +29,15 @@ public class ProgressController : ControllerBase
 
         if (!long.TryParse(userIdClaim, out long userId))
         {
-            return Unauthorized(new
-            {
-                message = "Unable to identify the logged-in user."
-            });
+            return Unauthorized(new{message = "Unable to identify the logged-in user." });
         }
 
         // Check that the lesson exists.
-        var lesson = await _db.Lessons
-            .FirstOrDefaultAsync(l => l.LessonId == request.LessonId);
+        var lesson = await _db.Lessons.FirstOrDefaultAsync(l => l.LessonId == request.LessonId);
 
         if (lesson == null)
         {
-            return NotFound(new
-            {
+            return NotFound(new{
                 message = "Lesson not found."
             });
         }
