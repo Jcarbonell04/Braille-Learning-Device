@@ -196,6 +196,9 @@ function LoadLesson()
             $("#lessonTitle").text(lesson.title || "Braille Lesson");
 
 
+            // Speak the lesson instructions.
+            SpeakLessonInstructions(targetLetter);
+
             // Generate the required character sequence.
             targetSequence = targetLetter.repeat(requiredCharacters);
 
@@ -853,6 +856,10 @@ function CheckCharacter(character) {
             .text("Correct! Well done!")
             .css("color", "green");
 
+        // Speak when the answer is correct.
+        if (currentPosition < requiredCharacters) {
+            SpeakCorrect();
+        }
 
         // Highlight the next required character.
         HighlightNextLetter();
@@ -867,6 +874,10 @@ function CheckCharacter(character) {
         $("#feedback")
             .text("Incorrect. Try again!")
             .css("color", "red");
+
+
+        // Speak when the answer is incorrect.
+        SpeakIncorrect();
 
     }
 
@@ -1082,6 +1093,7 @@ function CompleteLesson() {
         .text("Congratulations! You completed this lesson!")
         .css("color", "green");
 
+    SpeakLessonCompleted();
 
     // Display completed sequence.
     $("#targetSequence").text(targetSequence);
@@ -1184,6 +1196,9 @@ function RetryLesson() {
     DisplaySequence();
 
 
+    // Announce that the lesson is restarting.
+    SpeakRetry(targetLetter);
+
     // Reset progress statistics.
     UpdateProgress();
 
@@ -1224,6 +1239,9 @@ function StopLessonTimers() {
         progressTimer = null;
 
     }
+
+
+    StopAudio();
 
 }
 

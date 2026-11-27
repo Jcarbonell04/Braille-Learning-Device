@@ -21,11 +21,11 @@
 
 
 // Wi-Fi credentials
-#define WIFI_SSID       "CNT-IoT"
-#define WIFI_PASSWORD   ""
+// #define WIFI_SSID       "CNT-IoT"
+// #define WIFI_PASSWORD   ""
 
-//  #define WIFI_SSID       "Weizor"
-//  #define WIFI_PASSWORD   "miagborfa"
+ #define WIFI_SSID       "Weizor"
+ #define WIFI_PASSWORD   "miagborfa"
 
 // Hosted ASP.NET Core backend
 #define SERVER_URL \
@@ -65,8 +65,7 @@
 // The first three pins are reordered here so that
 // the bit positions match the Braille lookup table.
 
-static const gpio_num_t buttonPins[BUTTON_COUNT] =
-{
+static const gpio_num_t buttonPins[BUTTON_COUNT] = {
     GPIO_NUM_7,
     GPIO_NUM_6,
     GPIO_NUM_5,
@@ -77,8 +76,7 @@ static const gpio_num_t buttonPins[BUTTON_COUNT] =
 
 // Six solenoid outputs
 
-static const gpio_num_t controlPins[SOLENOID_COUNT] = 
-{
+static const gpio_num_t controlPins[SOLENOID_COUNT] = {
     GPIO_NUM_40,
     GPIO_NUM_39,
     GPIO_NUM_38,
@@ -104,8 +102,7 @@ static QueueHandle_t characterQueue = NULL;
 
 // BRAILLE ALPHABET
 // Button order: 1, 2, 3, 4, 5, 6
-static const int braille[26][6] = 
-{
+static const int braille[26][6] = {
     {1,0,0,0,0,0},  // a
     {1,1,0,0,0,0},  // b
     {1,0,0,1,0,0},  // c
@@ -237,14 +234,26 @@ static void setupGPIO(void)
 
     for (int i = 0; i < SOLENOID_COUNT; i++)
     {
-        ESP_ERROR_CHECK( gpio_reset_pin(controlPins[i]));
+        ESP_ERROR_CHECK(
+            gpio_reset_pin(controlPins[i])
+        );
 
-        ESP_ERROR_CHECK( gpio_set_direction(controlPins[i],GPIO_MODE_OUTPUT));
+        ESP_ERROR_CHECK(
+            gpio_set_direction(
+                controlPins[i],
+                GPIO_MODE_OUTPUT
+            )
+        );
 
-        ESP_ERROR_CHECK(gpio_set_level(controlPins[i], 0));
+        ESP_ERROR_CHECK(
+            gpio_set_level(controlPins[i], 0)
+        );
     }
 
-    ESP_LOGI(TAG, "GPIO initialization completed");
+    ESP_LOGI(
+        TAG,
+        "GPIO initialization completed"
+    );
 }
 
 
@@ -287,10 +296,15 @@ static void ProcessCombination(int combination)
 
     for (int i = 0; i < BUTTON_COUNT; i++)
     {
-        pattern[i] =(combination & (1 << i)) ? 1 : 0;
+        pattern[i] =
+            (combination & (1 << i)) ? 1 : 0;
     }
 
-    ESP_LOGI( TAG,"Button combination: %d", combination);
+    ESP_LOGI(
+        TAG,
+        "Button combination: %d",
+        combination
+    );
 
     // Find matching letter
 
@@ -298,13 +312,21 @@ static void ProcessCombination(int combination)
 
     if (index == -1)
     {
-        ESP_LOGW(TAG,"No matching Braille letter");
+        ESP_LOGW(
+            TAG,
+            "No matching Braille letter"
+        );
+
         return;
     }
 
     char character = alphabet[index];
 
-    ESP_LOGI( TAG,"Recognized character: %c",character);
+    ESP_LOGI(
+        TAG,
+        "Recognized character: %c",
+        character
+    );
 
     // Display the Braille character
 
@@ -334,9 +356,7 @@ static void ProcessCombination(int combination)
 }
 
 
-
 // WI-FI EVENT HANDLER
-
 static void wifi_event_handler(
     void *arg,
     esp_event_base_t event_base,
@@ -391,17 +411,29 @@ static void wifi_event_handler(
 
     // Successfully obtained an IP address
 
-    else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP)
+    else if (event_base == IP_EVENT &&
+             event_id == IP_EVENT_STA_GOT_IP)
     {
-        ip_event_got_ip_t *event = (ip_event_got_ip_t *)event_data;
+        ip_event_got_ip_t *event =
+            (ip_event_got_ip_t *)event_data;
 
         wifi_connected = true;
 
-        ESP_LOGI(WIFI_TAG,"Wi-Fi connected successfully!");
+        ESP_LOGI(
+            WIFI_TAG,
+            "Wi-Fi connected successfully!"
+        );
 
-        ESP_LOGI( WIFI_TAG, "IP Address: " IPSTR,IP2STR(&event->ip_info.ip));
+        ESP_LOGI(
+            WIFI_TAG,
+            "IP Address: " IPSTR,
+            IP2STR(&event->ip_info.ip)
+        );
 
-        ESP_LOGI( WIFI_TAG,"Braille keyboard is ready!");
+        ESP_LOGI(
+            WIFI_TAG,
+            "Braille keyboard is ready!"
+        );
     }
 }
 
@@ -411,15 +443,23 @@ static void wifi_event_handler(
 
 static void wifi_init_sta(void)
 {
-    ESP_ERROR_CHECK( esp_netif_init());
+    ESP_ERROR_CHECK(
+        esp_netif_init()
+    );
 
-    ESP_ERROR_CHECK(esp_event_loop_create_default());
+    ESP_ERROR_CHECK(
+        esp_event_loop_create_default()
+    );
 
     esp_netif_create_default_wifi_sta();
 
-    wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
+    wifi_init_config_t cfg =
+        WIFI_INIT_CONFIG_DEFAULT();
 
-    ESP_ERROR_CHECK(esp_wifi_init(&cfg));
+    ESP_ERROR_CHECK(
+        esp_wifi_init(&cfg)
+    );
+
     // Register Wi-Fi events
 
     ESP_ERROR_CHECK(

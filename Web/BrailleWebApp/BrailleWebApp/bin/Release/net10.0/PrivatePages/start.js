@@ -1,165 +1,198 @@
-﻿//let baseUrl = "http://localhost:5275";
+﻿
+// Name: Samuel Aklamanu
+// Project: Braille Learning Web App
+
 const baseUrl = window.location.origin;
-$(() =>
-{
+
+$(() => {
     console.log("page load");
 
+    // Bind button events.
     $('#Logout').on('click', Logout);
-    MakeAjaxCall(baseUrl + "/GetLessons", "GET", {}, "JSON", LessonsSucess, errorHandler);
-    
 
+    // Load lessons from the server.
+    MakeAjaxCall(
+        baseUrl + "/GetLessons",
+        "GET",
+        {},
+        "JSON",
+        LessonsSucess,
+        errorHandler
+    );
+
+    // Handle lesson start buttons.
     $('#lessonTable').on('click', '.startLesson', StartLessons);
+
+    // Load the logged-in user's username.
     LoadUsername();
 });
 
 
-function LoadUsername()
-{
-    MakeAjaxCall(baseUrl + "/GetCurrentUser","GET",null,"JSON",
+// LOAD USERNAME
+function LoadUsername() {
+    MakeAjaxCall(
+        baseUrl + "/GetCurrentUser",
+        "GET",
+        null,
+        "JSON",
         function (response) {
-            $('#welcomeMessage').text("Welcome, " + response.userName + "!");
+            $('#welcomeMessage').text(
+                "Welcome, " + response.userName + "!"
+            );
         },
         errorHandler
     );
 }
-function StartLessons()
-{
-   let lessonId = $(this).data('lesson-id');
+
+
+// START LESSON
+function StartLessons() {
+    let lessonId = $(this).data('lesson-id');
 
     console.log("Lesson ID:", lessonId);
-    console.log("Navigating to:", `/PrivatePages/lesson.html?lessonId=${lessonId}`);
 
-    window.location.href = `/PrivatePages/lesson.html?lessonId=${lessonId}`;
+    window.location.href =
+        `/PrivatePages/lesson.html?lessonId=${lessonId}`;
 }
 
-function Logout()
-{
-    console.log('login button has been clicked');
 
-    MakeAjaxCall(`${baseUrl}/logout`,
-        'POST',
+// LOGOUT
+function Logout() {
+    console.log("Logout button has been clicked");
+
+    MakeAjaxCall(
+        baseUrl + "/logout",
+        "POST",
         null,
-        'JSON',
+        "JSON",
         function (response) {
-            console.log('Logout successful:', response);
+            console.log("Logout successful:", response);
             window.location.replace('/index.html');
         },
         function (xhr) {
-            console.error('Logout failed:', xhr.status);
-            alert('Unable to log out. Please try again.');
+            console.error("Logout failed:", xhr.status);
+            alert("Unable to log out. Please try again.");
         }
-    )
+    );
 }
 
-function LessonsSucess(serverData, serverStatus)
-{
-    console.log(serverData)
-    console.log(serverStatus)
-    CreateLessonsTable(serverData)
+
+// LESSONS SUCCESS
+function LessonsSucess(serverData, serverStatus) {
+    console.log(serverData);
+    console.log(serverStatus);
+
+    CreateLessonsTable(serverData);
 }
 
-function CreateLessonsTable(classes)
-{
 
+// CREATE LESSONS TABLE
+function CreateLessonsTable(classes) {
     let tablediv = $("#lessonTable");
+
     tablediv.empty();
-    let table = $('<table>')
+
+    let table = $('<table>');
     let thead = $('<thead>');
     let headerRow = $('<tr>');
+
+    // Table headings.
     headerRow.append($('<th>').text('Start Lesson'));
     headerRow.append($('<th>').text('Lesson Title'));
     headerRow.append($('<th>').text('Lesson Description'));
+    headerRow.append($('<th>').text('Completion Status'));
+    headerRow.append($('<th>').text('Last Completed'));
+
     thead.append(headerRow);
     table.append(thead);
 
     let tbody = $('<tbody>');
-    $.each(classes, function (index, item)
-    {
+
+    $.each(classes, function (index, item) {
+        // Create Start button.
         let button = $('<button>')
             .text('Start')
             .addClass('startLesson')
             .attr('data-lesson-id', item.lessonId);
 
+        // Determine completion status.
+        let status = item.isCompleted
+            ? "Completed"
+            : "Not Completed";
+
+        // Determine the last completion date.
+        let lastCompleted = item.lastCompletedAt
+            ? new Date(item.lastCompletedAt).toLocaleString()
+            : "Never";
+
+        // Create table row.
         let row = $('<tr>');
+
         row.append($('<td>').append(button));
         row.append($('<td>').text(item.title));
         row.append($('<td>').text(item.description));
+        row.append($('<td>').text(status));
+        row.append($('<td>').text(lastCompleted));
+
         tbody.append(row);
     });
 
     table.append(tbody);
 
     tablediv.append(table);
-
 }
 
 
 /*************************************************
  * Function: errorHandler()
- * Purpose : Handles errors that occur during AJAX
- *           requests to the server.
- * Inputs  : jqXHR - Contains the server response
- *                   and HTTP status information.
- *           textStatus - Describes the type of error.
- *           errorThrown - Contains the error message.
- * Outputs : Logs the HTTP status, error details,
- *           and server response to the console.
- *           Displays the server's error message if
- *           one is available in the JSON response.
+ * Purpose : Handles errors during AJAX requests.
  *************************************************/
-function errorHandler(jqXHR, textStatus, errorThrown)
-{
-    console.log("Inside err");
+function errorHandler(jqXHR, textStatus, errorThrown) {
+    console.log("Inside errorHandler");
 
-    // Display the HTTP status code returned by the server.
     console.log("HTTP Status:", jqXHR.status);
-
-    //Display the status of the AJAX request.
     console.log("Text Status:", textStatus);
-
-    //Display the error message, if one was provided.
     console.log("Error Thrown:", errorThrown);
 
-    //Display the full response received from the server.
-    console.log("Response Text:", jqXHR.responseText.message);
-
     // Check whether the server returned a JSON error message.
-    if (jqXHR.responseJSON && jqXHR.responseJSON.message)
-        // Print the error message provided by the server.
+    if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
         console.log("Error:", jqXHR.responseJSON.message);
-       // $('#displayMessage').text(jqXHR.responseJSON.message);
-    else
-        // If no JSON error message exists, display the AJAX error.
+    }
+    else {
         console.error("AJAX error:", textStatus, errorThrown);
+    }
 }
 
-function MakeAjaxCall(serverURL, reqMethod, clientData, severRepnseType, success, errorHandler)
-{
+
+// AJAX REQUEST
+function MakeAjaxCall(
+    serverURL,
+    reqMethod,
+    clientData,
+    serverResponseType,
+    success,
+    errorHandler) {
     console.log("Inside MakeAjaxCall function");
 
-    // Create an object for AJAX options
     let ajaxOptions = {};
 
     ajaxOptions['url'] = serverURL;
-
-    // Set the HTTP method (e.g., POST)
     ajaxOptions['type'] = reqMethod;
 
-    // Tell the server that the request body contains JSON
-    ajaxOptions['contentType'] = "application/json; charset=utf-8";
+    ajaxOptions['contentType'] =
+        "application/json; charset=utf-8";
 
-    // Convert the JavaScript object into a JSON string
     ajaxOptions['data'] = JSON.stringify(clientData);
 
-    // Specify the expected response format
-    ajaxOptions['dataType'] = severRepnseType;
+    ajaxOptions['dataType'] = serverResponseType;
 
-    // Set the success callback
     ajaxOptions['success'] = success;
-
-    // Set the error callback
     ajaxOptions['error'] = errorHandler;
 
-    // Perform the AJAX request
+    // Include cookies with requests for authentication.
+    ajaxOptions['xhrFields'] = {
+        withCredentials: true
+    };
+
     $.ajax(ajaxOptions);
 }

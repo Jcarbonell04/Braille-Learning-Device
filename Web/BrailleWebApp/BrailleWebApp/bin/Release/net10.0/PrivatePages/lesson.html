@@ -7,6 +7,7 @@
     <title>Braille Typing Lesson</title>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="audio.js"></script>
     <script src="lessons.js"></script>
     <link rel="stylesheet" href="lesson.css">
 </head>
@@ -19,12 +20,12 @@
 
         <p>Type the following letters using your Braille keyboard:</p>
 
-        <!--<div class="audio-controls">
+        <div class="audio-controls">
             <label for="audioEnabled">
                 <input type="checkbox" id="audioEnabled" checked>
                 Enable Audio
             </label>
-        </div>-->
+        </div>
 
 
         <div id="targetSequence" class="target-sequence"></div>
@@ -96,7 +97,6 @@
             <button id="previousLesson">Previous Lesson</button>
 
             <button id="nextLesson">Next Lesson</button>
-
 
         </div>
 

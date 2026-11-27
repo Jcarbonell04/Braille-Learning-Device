@@ -371,7 +371,6 @@ C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\Brail
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\rjsmrazor.dswa.cache.json
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\rjsmcshtml.dswa.cache.json
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\scopedcss\bundle\BrailleWebApp.styles.css
-C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\compressed\vs3drak6tx-{0}-xr9f3uv7tm-xr9f3uv7tm.gz
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\compressed\wk53bnctks-{0}-bvfpzqcqwx-bvfpzqcqwx.gz
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\compressed\m6syrev6ke-{0}-sow8f5get5-sow8f5get5.gz
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\staticwebassets.build.json
@@ -389,3 +388,5 @@ C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\Brail
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\Lesson.css
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\start.css
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\start.js
+C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\audio.js
+C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\compressed\vs3drak6tx-{0}-mq5jnr58j9-mq5jnr58j9.gz

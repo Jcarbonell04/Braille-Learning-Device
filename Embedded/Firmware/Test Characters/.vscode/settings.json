@@ -33,6 +33,6 @@
     "--query-driver=**",
     "--compile-commands-dir=c:\\Users\\aseye\\source\\repos\\CMPE2965\\Braille-Learning-Device\\Embedded\\Firmware\\Test Characters\\build"
   ],
-  "idf.port": "COM5",
+  "idf.port": "COM7",
   "idf.flashType": "UART"
 }
