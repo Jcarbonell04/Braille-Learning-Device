@@ -24,7 +24,8 @@ $(() => {
  *           if any input is invalid; otherwise,
  *           sends a POST request to the server.
  *******************************************/
-function register() {
+function register()
+{
     // Get the values entered by the user.
     let userName = ($('#rUsername').val() || "").trim();
     let firstName = ($('#FirstName').val() || "").trim();
@@ -38,21 +39,24 @@ function register() {
     let usernameError = validateUsername(userName);
 
     // Stop registration if the username is invalid.
-    if (usernameError !== null) {
+    if (usernameError !== null)
+    {
         $('#rUsername').focus();
         displayMessage.text(usernameError);
         return;
     }
 
     // Check whether the first name is empty.
-    if (firstName === "") {
+    if (firstName === "")
+    {
         $('#FirstName').focus();
         displayMessage.text("First name can't be empty.");
         return;
     }
 
     // Check whether the last name is empty.
-    if (lastName === "") {
+    if (lastName === "")
+    {
         $('#LastName').focus();
         displayMessage.text("Last name can't be empty.");
         return;
@@ -62,7 +66,8 @@ function register() {
     let passwordError = checkPasswordStrength(password);
 
     // Stop registration if the password is invalid.
-    if (passwordError !== null) {
+    if (passwordError !== null)
+    {
         $('#rPassword').focus();
         displayMessage.text(passwordError);
         return;
@@ -79,14 +84,8 @@ function register() {
     };
 
     // Send the registration information to the server.
-    makeAjaxCall(
-        baseUrl + "/register",
-        "POST",
-        data,
-        "JSON",
-        authenticationSuccess,
-        errorHandler
-    );
+    makeAjaxCall(baseUrl + "/register", "POST", data, "JSON", authenticationSuccess, errorHandler);
+   
 }
 
 
@@ -101,7 +100,8 @@ function register() {
  *           inputs are missing; otherwise,
  *           sends a POST request to the server.
  *******************************************/
-function login() {
+function login()
+{
     // Get the username and remove leading/trailing spaces.
     let userName = ($('#lUsername').val() || "").trim();
 
@@ -112,14 +112,16 @@ function login() {
     let displayMessage = $('#displayMessage');
 
     // Check whether the username is empty.
-    if (userName === "") {
+    if (userName === "")
+    {
         $('#lUsername').focus();
         displayMessage.text("Username is required.");
         return;
     }
 
     // Check whether the password is empty.
-    if (password === "") {
+    if (password === "")
+    {
         $('#lPassword').focus();
         displayMessage.text("Password is required.");
         return;
@@ -134,14 +136,8 @@ function login() {
     };
 
     // Send the login credentials to the server.
-    makeAjaxCall(
-        baseUrl + "/login",
-        "POST",
-        data,
-        "JSON",
-        authenticationSuccess,
-        errorHandler
-    );
+    makeAjaxCall(baseUrl + "/login", "POST", data, "JSON", authenticationSuccess, errorHandler);
+    
 }
 
 
@@ -194,7 +190,8 @@ function checkPasswordStrength(password) {
  *           username is invalid, or null if
  *           the username is valid.
  *******************************************/
-function validateUsername(userName) {
+function validateUsername(userName)
+{
     // Check whether the username is empty.
     if (!userName)
         return "Username is required.";
@@ -210,15 +207,13 @@ function validateUsername(userName) {
         return "Username can only contain letters, numbers, dots, and underscores.";
 
     // Prevent usernames from starting or ending with a dot or underscore.
-    if (userName.startsWith('.') || userName.startsWith('_') ||
-        userName.endsWith('.') || userName.endsWith('_')) {
+    if (userName.startsWith('.') || userName.startsWith('_') || userName.endsWith('.') || userName.endsWith('_'))
+    
         return "Username cannot start or end with a dot or underscore.";
-    }
 
     // Username passed all validation checks.
     return null;
 }
-
 
 /*******************************************
  * Function: authenticationSuccess()
@@ -229,7 +224,8 @@ function validateUsername(userName) {
  *           data returned by the server.
  * Output  : Redirects the user to the start page.
  *******************************************/
-function authenticationSuccess(serverData) {
+function authenticationSuccess(serverData)
+{
     // Display the message returned by the server.
     $('#displayMessage').text(serverData.message);
 
@@ -250,21 +246,19 @@ function authenticationSuccess(serverData) {
  *           one is available; otherwise, displays
  *           a general error message.
  *************************************************/
-function errorHandler(jqXHR, textStatus, errorThrown) {
+function errorHandler(jqXHR, textStatus, errorThrown)
+{
     // Display error information in the browser console.
     console.log("HTTP Status:", jqXHR.status);
     console.log("Text Status:", textStatus);
     console.log("Error Thrown:", errorThrown);
 
     // Check whether the server returned a JSON error message.
-    if (jqXHR.responseJSON?.message) {
+    if (jqXHR.responseJSON?.message)
         $('#displayMessage').text(jqXHR.responseJSON.message);
-    }
-    else {
-        $('#displayMessage').text(
-            "Server error. Please try again later."
-        );
-    }
+    else
+        $('#displayMessage').text("Server error. Please try again later.");
+    
 }
 
 
@@ -281,14 +275,8 @@ function errorHandler(jqXHR, textStatus, errorThrown) {
  *    errorHandler - Function called on failure.
  * Output  : Sends an AJAX request to the server.
  *******************************************/
-function makeAjaxCall(
-    serverURL,
-    reqMethod,
-    clientData,
-    serverResponseType,
-    success,
-    errorHandler
-) {
+function makeAjaxCall(serverURL, reqMethod, clientData, serverResponseType, success, errorHandler)
+{
     $.ajax({
         url: serverURL,
         type: reqMethod,

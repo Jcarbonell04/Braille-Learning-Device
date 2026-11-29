@@ -216,13 +216,9 @@ public class AccountController : ControllerBase
         if (!Regex.IsMatch(username, @"^[a-zA-Z0-9._]+$"))
             return "Username can only contain letters, numbers, dots, and underscores.";
 
-        if (username.StartsWith('.') ||
-            username.StartsWith('_') ||
-            username.EndsWith('.') ||
-            username.EndsWith('_'))
-        {
+        if (username.StartsWith('.') || username.StartsWith('_') || username.EndsWith('.') || username.EndsWith('_'))
             return "Username cannot start or end with a dot or underscore.";
-        }
+
 
         return null;
     }
@@ -253,12 +249,9 @@ public class AccountController : ControllerBase
 }
 
 // REQUEST MODELS
-public record RegistrationData(
-    string UserName,
-    string FirstName,
-    string LastName,
-    string Password);
+public record RegistrationData(string UserName, string FirstName, string LastName, string Password);
 
-public record LoginData(
-    string UserName,
-    string Password);
+
+public record LoginData(string UserName, string Password);
+
+
