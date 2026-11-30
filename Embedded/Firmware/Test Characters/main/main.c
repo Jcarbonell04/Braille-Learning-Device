@@ -24,8 +24,11 @@
 // #define WIFI_SSID       "CNT-IoT"
 // #define WIFI_PASSWORD   ""
 
-#define WIFI_SSID       "Weizor"
- #define WIFI_PASSWORD   "miagborfa"
+// #define WIFI_SSID       "Weizor"
+//  #define WIFI_PASSWORD   "miagborfa"
+
+#define WIFI_SSID       "BLITE0081"
+ #define WIFI_PASSWORD   "cv6KGV4kRMDF"
 
 // Hosted ASP.NET Core backend
 #define SERVER_URL \
@@ -773,7 +776,6 @@ void app_main(void)
 
 
     // Application startup complete
-
 
     ESP_LOGI(TAG,"=================================");
 

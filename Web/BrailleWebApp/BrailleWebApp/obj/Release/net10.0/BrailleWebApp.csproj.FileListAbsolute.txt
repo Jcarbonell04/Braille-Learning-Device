@@ -389,4 +389,4 @@ C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\Brail
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\start.css
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\start.js
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\audio.js
-C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\compressed\vs3drak6tx-{0}-mq5jnr58j9-mq5jnr58j9.gz
+C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\compressed\vs3drak6tx-{0}-kkyryg2ks9-kkyryg2ks9.gz

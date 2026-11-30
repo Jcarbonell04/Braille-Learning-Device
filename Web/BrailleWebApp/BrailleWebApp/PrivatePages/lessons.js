@@ -130,9 +130,7 @@ function LoadLesson()
 
 
     // Reset feedback.
-    $("#feedback")
-        .text("Waiting for your first attempt...")
-        .css("color", "");
+    $("#feedback").text("Waiting for your first attempt...").css("color", "");
 
     $("#receivedCharacter").text("");
 
@@ -191,6 +189,8 @@ function LoadLesson()
                 return;
             }
 
+            // Highlight the correct keyboard buttons.
+            drawBrailleCharacter(targetLetter);
 
             // Display lesson title.
             $("#lessonTitle").text(lesson.title || "Braille Lesson");
@@ -834,6 +834,9 @@ function CheckCharacter(character) {
     // Display received character.
     $("#receivedCharacter").text("You entered: " + character);
 
+    // Keep showing the Braille pattern for the target lesson letter.
+    drawBrailleCharacter(targetLetter);
+
 
     // Retrieve expected character.
     let expectedCharacter = targetSequence[currentPosition];
@@ -1215,8 +1218,59 @@ function RetryLesson() {
 
 }
 
+const brailleAlphabet =
+{
+    A: [1, 0, 0, 0, 0, 0],
+    B: [1, 1, 0, 0, 0, 0],
+    C: [1, 0, 0, 1, 0, 0],
+    D: [1, 0, 0, 1, 1, 0],
+    E: [1, 0, 0, 0, 1, 0],
+    F: [1, 1, 0, 1, 0, 0],
+    G: [1, 1, 0, 1, 1, 0],
+    H: [1, 1, 0, 0, 1, 0],
+    I: [0, 1, 0, 1, 0, 0],
+    J: [0, 1, 0, 1, 1, 0],
+    K: [1, 0, 1, 0, 0, 0],
+    L: [1, 1, 1, 0, 0, 0],
+    M: [1, 0, 1, 1, 0, 0],
+    N: [1, 0, 1, 1, 1, 0],
+    O: [1, 0, 1, 0, 1, 0],
+    P: [1, 1, 1, 1, 0, 0],
+    Q: [1, 1, 1, 1, 1, 0],
+    R: [1, 1, 1, 0, 1, 0],
+    S: [0, 1, 1, 1, 0, 0],
+    T: [0, 1, 1, 1, 1, 0],
+    U: [1, 0, 1, 0, 0, 1],
+    V: [1, 1, 1, 0, 0, 1],
+    W: [0, 1, 0, 1, 1, 1],
+    X: [1, 0, 1, 1, 0, 1],
+    Y: [1, 0, 1, 1, 1, 1],
+    Z: [1, 0, 1, 0, 1, 1]
+};
 
+function drawBrailleCharacter(character) {
 
+    character = character.toUpperCase();
+
+    const pattern = brailleAlphabet[character];
+
+    if (!pattern) return;
+
+    // Display the target letter.
+    $("#brailleLetter").text(character);
+
+    // Highlight the correct physical keyboard buttons.
+    $("#keyboard .key[data-dot]").each(function () {
+
+        const dotNumber = Number($(this).attr("data-dot"));
+
+        const shouldPress = pattern[dotNumber - 1] === 1;
+
+        $(this).toggleClass("active", shouldPress);
+
+    });
+
+}
 // STOP ALL LESSON TIMERS
 
 function StopLessonTimers() {

@@ -1,5 +1,7 @@
 ﻿
-/* GENERAL PAGE */
+/* =====================================
+   GENERAL PAGE
+===================================== */
 
 body {
     margin: 0;
@@ -7,6 +9,7 @@ body {
     background-color: #f4f6f9;
     font-family: Arial, sans-serif;
     color: #333;
+    box-sizing: border-box;
 }
 
 .lesson-container {
@@ -19,7 +22,9 @@ body {
     text-align: center;
 }
 
-/* HEADINGS */
+/* =====================================
+   HEADINGS
+===================================== */
 
 h1 {
     margin-bottom: 15px;
@@ -30,7 +35,9 @@ h2 {
     color: #333;
 }
 
-/* AUDIO CONTROLS */
+/* =====================================
+   AUDIO CONTROLS
+===================================== */
 
 .audio-controls {
     display: flex;
@@ -50,7 +57,9 @@ h2 {
         cursor: pointer;
     }
 
-/* TARGET SEQUENCE */
+/* =====================================
+   TARGET SEQUENCE
+===================================== */
 
 .target-sequence {
     font-size: 35px;
@@ -74,7 +83,9 @@ h2 {
     color: green;
 }
 
-/* LESSON STATISTICS */
+/* =====================================
+   LESSON STATISTICS
+===================================== */
 
 .lesson-stats {
     display: flex;
@@ -99,7 +110,9 @@ h2 {
         margin-top: 5px;
     }
 
-/* PROGRESS */
+/* =====================================
+   PROGRESS
+===================================== */
 
 .lesson-progress {
     margin: 30px 0;
@@ -111,7 +124,9 @@ progress {
     accent-color: green;
 }
 
-/* FEEDBACK */
+/* =====================================
+   FEEDBACK
+===================================== */
 
 .lesson-feedback {
     margin: 25px 0;
@@ -129,7 +144,9 @@ progress {
     font-weight: bold;
 }
 
-/* COMPLETION PANEL */
+/* =====================================
+   COMPLETION PANEL
+===================================== */
 
 .lesson-completion {
     margin-top: 30px;
@@ -153,7 +170,9 @@ progress {
         border-bottom: 1px solid #d5e5d9;
     }
 
-/* BUTTONS */
+/* =====================================
+   BUTTONS
+===================================== */
 
 button {
     padding: 10px 20px;
@@ -174,7 +193,9 @@ button {
         transform: scale(0.98);
     }
 
-/* NAVIGATION */
+/* =====================================
+   NAVIGATION
+===================================== */
 
 .navigation-buttons,
 .completion-buttons {
@@ -185,3 +206,159 @@ button {
     margin-top: 25px;
 }
 
+/* =====================================
+   BRAILLE KEYBOARD DISPLAY
+===================================== */
+
+.braille-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    /* Move keyboard higher on the page */
+    margin: 10px 0 30px;
+}
+
+#brailleLetter {
+    font-size: 70px;
+    font-weight: bold;
+    color: #2563eb;
+    margin: 0;
+}
+
+/* =====================================
+   KEYBOARD CONTAINER
+===================================== */
+
+.keyboard-container {
+    width: 100%;
+    overflow-x: auto;
+    padding: 10px 0;
+    box-sizing: border-box;
+}
+
+/* =====================================
+   EIGHT PHYSICAL KEY POSITIONS
+
+   Layout:
+   X | 3 | 2 | 1 | GAP | 4 | 5 | 6 | X
+
+   The fifth grid column is the empty gap.
+===================================== */
+
+.keyboard-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(55px, 1fr)) 35px repeat(4, minmax(55px, 1fr));
+    gap: 8px;
+    min-width: 550px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+    /* First four buttons occupy columns 1-4 automatically */
+
+    /* Place the remaining four buttons after the gap */
+
+    .keyboard-row > .key:nth-child(5) {
+        grid-column: 6;
+    }
+
+    .keyboard-row > .key:nth-child(6) {
+        grid-column: 7;
+    }
+
+    .keyboard-row > .key:nth-child(7) {
+        grid-column: 8;
+    }
+
+    .keyboard-row > .key:nth-child(8) {
+        grid-column: 9;
+    }
+
+/* =====================================
+   INDIVIDUAL KEY BUTTONS
+===================================== */
+
+.key {
+    width: 100%;
+    min-width: 0;
+    min-height: 85px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background: #d1d5db;
+    border: 2px solid #9ca3af;
+    border-radius: 10px;
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+    .key span {
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    .key small {
+        font-size: 11px;
+    }
+
+    /* =====================================
+   ACTIVE BRAILLE KEYS
+===================================== */
+
+    .key.active {
+        background: #16a34a;
+        border-color: #15803d;
+        color: white;
+        box-shadow: 0 0 10px rgba(22, 163, 74, 0.4);
+    }
+
+    /* =====================================
+   UNUSED OUTSIDE KEYS
+===================================== */
+
+    .key.unused {
+        background: #e5e7eb;
+        border: 2px dashed #9ca3af;
+        color: #9ca3af;
+    }
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .lesson-container {
+        padding: 15px;
+        margin: 10px auto;
+    }
+
+    .lesson-stats {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 10px;
+    }
+
+    .target-sequence {
+        font-size: 28px;
+        letter-spacing: 5px;
+    }
+
+    #brailleLetter {
+        font-size: 55px;
+    }
+
+    /* Allow horizontal scrolling on smaller screens */
+    .keyboard-row {
+        min-width: 550px;
+    }
+}

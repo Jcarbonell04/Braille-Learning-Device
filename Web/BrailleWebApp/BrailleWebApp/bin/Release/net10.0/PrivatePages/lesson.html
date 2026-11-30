@@ -20,6 +20,8 @@
 
         <p>Type the following letters using your Braille keyboard:</p>
 
+        
+
         <div class="audio-controls">
             <label for="audioEnabled">
                 <input type="checkbox" id="audioEnabled" checked>
@@ -27,8 +29,10 @@
             </label>
         </div>
 
+        
 
         <div id="targetSequence" class="target-sequence"></div>
+
 
         <div class="lesson-stats">
 
@@ -49,6 +53,82 @@
 
         </div>
 
+       
+
+        <div class="braille-display">
+
+            <h2>Press These Keyboard Buttons</h2>
+
+            <div id="brailleLetter">?</div>
+
+            <div class="keyboard-container">
+
+                <div id="keyboard" class="keyboard-row">
+
+
+                    <div class="key unused">
+                        <span>X</span>
+                        <small>Unused</small>
+                    </div>
+
+                   
+
+                    <div class="key" data-dot="3">
+                        <span>3</span>
+                        <small>Key 3</small>
+                    </div>
+
+                    
+
+                    <div class="key" data-dot="2">
+                        <span>2</span>
+                        <small>Key 2</small>
+                    </div>
+
+
+                    <div class="key" data-dot="1">
+                        <span>1</span>
+                        <small>Key 1</small>
+                    </div>
+
+                    
+
+                    <div class="key" data-dot="4">
+                        <span>4</span>
+                        <small>Key 4</small>
+                    </div>
+
+                 
+
+                    <div class="key" data-dot="5">
+                        <span>5</span>
+                        <small>Key 5</small>
+                    </div>
+
+              
+
+                    <div class="key" data-dot="6">
+                        <span>6</span>
+                        <small>Key 6</small>
+                    </div>
+
+                   
+
+                    <div class="key unused">
+                        <span>X</span>
+                        <small>Unused</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p>Green buttons indicate which keys to press.</p>
+
+        </div>
+
+       
+
         <div class="lesson-progress">
 
             <h2>Progress</h2>
@@ -61,6 +141,7 @@
 
         </div>
 
+
         <div class="lesson-feedback">
 
             <p id="feedback">Waiting for your first attempt...</p>
@@ -69,6 +150,7 @@
 
         </div>
 
+       
 
         <div id="lessonCompletion" class="lesson-completion" hidden>
 
@@ -99,7 +181,6 @@
             <button id="nextLesson">Next Lesson</button>
 
         </div>
-
 
 
         <button id="backButton">Back to Lessons</button>

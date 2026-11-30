@@ -4,7 +4,8 @@
 
 const baseUrl = window.location.origin;
 
-$(() => {
+$(() =>
+{
     console.log("page load");
 
     // Bind button events.
