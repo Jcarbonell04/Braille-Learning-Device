@@ -1,6 +1,0 @@
-"-specs=C:/Users/jcarb/OneDrive/Documents/GitHub/Braille-Learning-Device/Embedded/Firmware/FreeTyping_Nav/build/bootloader/specs/picolibc.specs"
--mlongcalls
--fno-builtin-memcpy
--fno-builtin-memset
--fno-builtin-bzero
--fno-rtti
