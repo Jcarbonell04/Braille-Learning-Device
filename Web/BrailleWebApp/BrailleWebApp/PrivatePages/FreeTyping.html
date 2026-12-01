@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Typing</title>
+
+    <link rel="stylesheet" href="FreeTyping.css">
+</head>
+<body>
+    <h1>Free Typing</h1>
+
+    <div class="typing-container">
+        <p>Type using your physical Braille keyboard. Your text will appear below.</p>
+
+        <textarea id="typedText" readonly placeholder="Your Braille typing will appear here..."></textarea>
+
+        <p id="status">Connecting to the Braille keyboard...</p>
+
+        <div class="buttons">
+            <button id="clearButton" type="button">Clear Text</button>
+            <button id="backButton" type="button">Back to Lessons</button>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="FreeTyping.js"></script>
+</body>
+</html>

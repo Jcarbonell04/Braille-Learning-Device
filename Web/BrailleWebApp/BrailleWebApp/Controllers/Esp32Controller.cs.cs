@@ -1,6 +1,6 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System.Collections.Concurrent;
+using System.Linq;
 using System.Threading;
 
 namespace BrailleWebApp.Controllers;
@@ -15,6 +15,16 @@ public class Esp32Controller : ControllerBase
     // Give every received character a unique ID.
     private static long nextCharacterId = 0;
 
+    // Keyboard commands the ESP32 can send besides single letters.
+    private static readonly string[] SpecialCommands =
+    {
+        "BACKSPACE",
+        "ENTER",
+        "SPACE",
+        "LEFT",
+        "RIGHT"
+    };
+
     // Test ESP32 connection.
     [HttpGet("test")]
     public IActionResult TestConnection()
@@ -25,11 +35,11 @@ public class Esp32Controller : ControllerBase
         });
     }
 
-    // Receive a character from ESP32.
-    [HttpPost("character")]
+    // Receive a character or command from ESP32.
+    [HttpPost("characters")]
     public IActionResult ReceiveCharacter([FromBody] CharacterRequest request)
     {
-        if (string.IsNullOrWhiteSpace(request.Character))
+        if (request == null || string.IsNullOrWhiteSpace(request.Character))
         {
             return BadRequest(new
             {
@@ -39,11 +49,14 @@ public class Esp32Controller : ControllerBase
 
         string character = request.Character.Trim().ToUpperInvariant();
 
-        if (character.Length != 1 || !char.IsLetter(character[0]))
+        bool isCommand = SpecialCommands.Contains(character);
+        bool isLetter = character.Length == 1 && char.IsLetter(character[0]);
+
+        if (!isCommand && !isLetter)
         {
             return BadRequest(new
             {
-                message = "Please send a single letter."
+                message = "Send a single letter, BACKSPACE, SPACE, ENTER, LEFT, or RIGHT."
             });
         }
 
@@ -63,7 +76,7 @@ public class Esp32Controller : ControllerBase
             receivedCharacters.TryDequeue(out _);
         }
 
-        Console.WriteLine($"Received character: {character}");
+        Console.WriteLine($"Received: {character}");
 
         return Ok(newCharacter);
     }
