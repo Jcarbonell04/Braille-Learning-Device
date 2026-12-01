@@ -371,7 +371,6 @@ C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\Brail
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\rjsmrazor.dswa.cache.json
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\rjsmcshtml.dswa.cache.json
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\scopedcss\bundle\BrailleWebApp.styles.css
-C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\compressed\wk53bnctks-{0}-bvfpzqcqwx-bvfpzqcqwx.gz
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\compressed\m6syrev6ke-{0}-sow8f5get5-sow8f5get5.gz
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\staticwebassets.build.json
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\staticwebassets.build.json.cache
@@ -389,7 +388,6 @@ C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\Brail
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\start.css
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\start.js
 C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\audio.js
-C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\compressed\vs3drak6tx-{0}-kkyryg2ks9-kkyryg2ks9.gz
 C:\Users\jcarb\OneDrive\Documents\GitHub\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\appsettings.Development.json
 C:\Users\jcarb\OneDrive\Documents\GitHub\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\appsettings.json
 C:\Users\jcarb\OneDrive\Documents\GitHub\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\audio.js
@@ -525,3 +523,8 @@ C:\Users\jcarb\OneDrive\Documents\GitHub\Braille-Learning-Device\Web\BrailleWebA
 C:\Users\jcarb\OneDrive\Documents\GitHub\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\BrailleWebApp.pdb
 C:\Users\jcarb\OneDrive\Documents\GitHub\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\BrailleWebApp.genruntimeconfig.cache
 C:\Users\jcarb\OneDrive\Documents\GitHub\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\ref\BrailleWebApp.dll
+C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\FreeTyping.css
+C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\FreeTyping.html
+C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\bin\Release\net10.0\PrivatePages\FreeTyping.js
+C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\compressed\wk53bnctks-{0}-w446883dr5-w446883dr5.gz
+C:\Users\aseye\source\repos\Main\Braille-Learning-Device\Web\BrailleWebApp\BrailleWebApp\obj\Release\net10.0\compressed\vs3drak6tx-{0}-5rgqt1s2im-5rgqt1s2im.gz

@@ -21,18 +21,15 @@
 
 
 // Wi-Fi credentials
-// #define WIFI_SSID       "CNT-IoT"
-// #define WIFI_PASSWORD   ""
+#define WIFI_SSID       "CNT-IoT"
+#define WIFI_PASSWORD   ""
 
-// #define WIFI_SSID       "Weizor"
-//  #define WIFI_PASSWORD   "miagborfa"
 
-#define WIFI_SSID       "BLITE0081"
- #define WIFI_PASSWORD   "cv6KGV4kRMDF"
+
 
 // Hosted ASP.NET Core backend
 #define SERVER_URL \
-    "https://brailleproject-001-site1.dtempurl.com/api/esp32/character"
+"https://brailleproject-001-site1.dtempurl.com/api/esp32/characters"
 
 
 // Number of buttons and solenoids

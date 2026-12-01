@@ -18,11 +18,10 @@
 #include "esp_timer.h"
 #include "nvs_flash.h"
 
-// Wi-Fi credentials
-//#define WIFI_SSID       "Weizor"
-//#define WIFI_PASSWORD   "miagborfa"
-#define WIFI_SSID       "jar"
-#define WIFI_PASSWORD   "boiboiboi"
+
+
+#define WIFI_SSID       "CNT-IoT"
+#define WIFI_PASSWORD   ""
 
 // Hosted ASP.NET Core backend (POST /characters, matches the controller)
 #define SERVER_URL "https://brailleproject-001-site1.dtempurl.com/api/esp32/characters"

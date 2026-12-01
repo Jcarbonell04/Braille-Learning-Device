@@ -9,86 +9,64 @@ $(() =>
     console.log("page load");
 
     // Bind button events.
-    $('#Logout').on('click', Logout);
+    $('#logout').on('click', logout);
 
     // Load lessons from the server.
-    MakeAjaxCall(
-        baseUrl + "/GetLessons",
-        "GET",
-        {},
-        "JSON",
-        LessonsSucess,
-        errorHandler
-    );
+    makeAjaxCall(baseUrl + "/GetLessons", "GET", null, "JSON", lessonSuccess,errorHandler);
 
     // Handle lesson start buttons.
-    $('#lessonTable').on('click', '.startLesson', StartLessons);
+    $('#lessonTable').on('click', '.startLesson', startLessons);
 
     // Load the logged-in user's username.
-    LoadUsername();
+    loadUsername();
 });
 
 
 // LOAD USERNAME
-function LoadUsername() {
-    MakeAjaxCall(
-        baseUrl + "/GetCurrentUser",
-        "GET",
-        null,
-        "JSON",
-        function (response) {
-            $('#welcomeMessage').text(
-                "Welcome, " + response.userName + "!"
-            );
-        },
-        errorHandler
-    );
+function loadUsername()
+{
+    MakeAjaxCall(baseUrl + "/GetCurrentUser", "GET", null, "JSON", nameSuccess, errorHandler);
 }
 
 
 // START LESSON
-function StartLessons() {
+function startLessons()
+{
     let lessonId = $(this).data('lesson-id');
 
     console.log("Lesson ID:", lessonId);
 
-    window.location.href =
-        `/PrivatePages/lesson.html?lessonId=${lessonId}`;
+    window.location.href = `/PrivatePages/lesson.html?lessonId=${lessonId}`;
 }
 
 
 // LOGOUT
-function Logout() {
-    console.log("Logout button has been clicked");
+function logout()
+{
 
-    MakeAjaxCall(
-        baseUrl + "/logout",
-        "POST",
-        null,
-        "JSON",
-        function (response) {
-            console.log("Logout successful:", response);
-            window.location.replace('/index.html');
-        },
-        function (xhr) {
-            console.error("Logout failed:", xhr.status);
-            alert("Unable to log out. Please try again.");
-        }
-    );
+    makeAjaxCall(baseUrl + "/logout", "POST", null, "JSON", logoutSuccess,errorHandler);
 }
 
+function logoutSuccess(serverData, serverStatus)
+{
+    console.log("Logout successful:", response);
+    window.location.replace('/index.html');
+}
+function nameSuccess(serverData, serverStatus)
+{
+    $('#welcomeMessage').text("Welcome, " + serverData.userName + "!");
+}
 
 // LESSONS SUCCESS
-function LessonsSucess(serverData, serverStatus) {
-    console.log(serverData);
-    console.log(serverStatus);
-
-    CreateLessonsTable(serverData);
+function lessonSuccess(serverData, serverStatus)
+{
+    createLessonsTable(serverData);
 }
 
 
 // CREATE LESSONS TABLE
-function CreateLessonsTable(classes) {
+function createLessonsTable(classes)
+{
     let tablediv = $("#lessonTable");
 
     tablediv.empty();
@@ -109,7 +87,8 @@ function CreateLessonsTable(classes) {
 
     let tbody = $('<tbody>');
 
-    $.each(classes, function (index, item) {
+    $.each(classes, function (index, item)
+    {
         // Create Start button.
         let button = $('<button>')
             .text('Start')
@@ -148,7 +127,8 @@ function CreateLessonsTable(classes) {
  * Function: errorHandler()
  * Purpose : Handles errors during AJAX requests.
  *************************************************/
-function errorHandler(jqXHR, textStatus, errorThrown) {
+function errorHandler(jqXHR, textStatus, errorThrown)
+{
     console.log("Inside errorHandler");
 
     console.log("HTTP Status:", jqXHR.status);
@@ -156,23 +136,17 @@ function errorHandler(jqXHR, textStatus, errorThrown) {
     console.log("Error Thrown:", errorThrown);
 
     // Check whether the server returned a JSON error message.
-    if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
+    if (jqXHR.responseJSON && jqXHR.responseJSON.message) 
         console.log("Error:", jqXHR.responseJSON.message);
-    }
-    else {
+    else 
         console.error("AJAX error:", textStatus, errorThrown);
-    }
+    
 }
 
 
 // AJAX REQUEST
-function MakeAjaxCall(
-    serverURL,
-    reqMethod,
-    clientData,
-    serverResponseType,
-    success,
-    errorHandler) {
+function makeAjaxCall(serverURL, reqMethod, clientData, serverResponseType, success, errorHandler)
+{
     console.log("Inside MakeAjaxCall function");
 
     let ajaxOptions = {};
@@ -180,8 +154,7 @@ function MakeAjaxCall(
     ajaxOptions['url'] = serverURL;
     ajaxOptions['type'] = reqMethod;
 
-    ajaxOptions['contentType'] =
-        "application/json; charset=utf-8";
+    ajaxOptions['contentType'] = "application/json; charset=utf-8";
 
     ajaxOptions['data'] = JSON.stringify(clientData);
 
@@ -191,7 +164,8 @@ function MakeAjaxCall(
     ajaxOptions['error'] = errorHandler;
 
     // Include cookies with requests for authentication.
-    ajaxOptions['xhrFields'] = {
+    ajaxOptions['xhrFields'] =
+    {
         withCredentials: true
     };
 

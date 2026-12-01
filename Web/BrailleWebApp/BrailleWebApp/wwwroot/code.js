@@ -3,9 +3,10 @@
 const baseUrl = window.location.origin;
 
 // Run when the document has finished loading.
-$(() => {
+$(() =>
+{
     // Call login() when the Login button is clicked.
-    $('#Loginbttn').on('click', login);
+    $('#loginbttn').on('click', login);
 
     // Call register() when the Register button is clicked.
     $('#registerbttn').on('click', register);
@@ -101,7 +102,8 @@ function register()
  *           sends a POST request to the server.
  *******************************************/
 function login()
-{
+{ 
+    console.log('login button has been pressed');
     // Get the username and remove leading/trailing spaces.
     let userName = ($('#lUsername').val() || "").trim();
 
@@ -150,7 +152,8 @@ function login()
  * Output  : Returns an error message if a
  *           rule fails; otherwise, returns null.
  *******************************************/
-function checkPasswordStrength(password) {
+function checkPasswordStrength(password) 
+{
     // Check whether the password is empty.
     if (!password)
         return "Password is required.";
@@ -277,7 +280,8 @@ function errorHandler(jqXHR, textStatus, errorThrown)
  *******************************************/
 function makeAjaxCall(serverURL, reqMethod, clientData, serverResponseType, success, errorHandler)
 {
-    $.ajax({
+    $.ajax
+    ({
         url: serverURL,
         type: reqMethod,
         contentType: "application/json; charset=utf-8",
