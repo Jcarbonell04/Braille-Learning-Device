@@ -182,12 +182,12 @@ function LoadLesson()
 
 
             // Validate that the lesson contains one letter.
-            if (targetLetter.length !== 1) {
+            // if (targetLetter.length !== 1) {
 
-                $("#lessonTitle").text("Invalid lesson letter.");
+            //     $("#lessonTitle").text("Invalid lesson letter.");
 
-                return;
-            }
+            //     return;
+            // }
 
             // Highlight the correct keyboard buttons.
             drawBrailleCharacter(targetLetter);
