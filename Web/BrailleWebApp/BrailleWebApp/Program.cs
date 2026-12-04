@@ -1,7 +1,6 @@
 
 // Name: Samuel Aklamanu
 // Project: Braille Learning Web App
-
 using BrailleWebApp.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.RateLimiting;
@@ -15,11 +14,9 @@ builder.Services.AddControllers();
 
 // DATABASE CONNECTION
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException(
-        "DefaultConnection is missing from appsettings.json");
+    ?? throw new InvalidOperationException("DefaultConnection is missing from appsettings.json");
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(connectionString));
+builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 
 // AUTHENTICATION
 builder.Services
@@ -106,9 +103,7 @@ app.UseDefaultFiles();
 app.UseStaticFiles();
 
 // PRIVATE FILE CONFIGURATION
-var privateFolder = Path.Combine(
-    builder.Environment.ContentRootPath,
-    "PrivatePages");
+var privateFolder = Path.Combine(builder.Environment.ContentRootPath,"PrivatePages");
 
 Directory.CreateDirectory(privateFolder);
 
@@ -122,22 +117,14 @@ app.MapGet("/PrivatePages/{**filePath}", (string? filePath) =>
         return Results.NotFound();
 
     // Resolve the requested file path.
-    string fullPath = Path.GetFullPath(
-        Path.Combine(privateFolder, filePath));
+    string fullPath = Path.GetFullPath(Path.Combine(privateFolder, filePath));
 
     // Prevent access outside the PrivatePages directory.
-    string relativePath = Path.GetRelativePath(
-        privateFolder,
-        fullPath);
+    string relativePath = Path.GetRelativePath(privateFolder,fullPath);
 
-    if (Path.IsPathRooted(relativePath) ||
-        relativePath == ".." ||
-        relativePath.StartsWith(
-            ".." + Path.DirectorySeparatorChar,
-            StringComparison.Ordinal) ||
-        relativePath.StartsWith(
-            ".." + Path.AltDirectorySeparatorChar,
-            StringComparison.Ordinal))
+    if (Path.IsPathRooted(relativePath) ||relativePath == ".." ||
+        relativePath.StartsWith(".." + Path.DirectorySeparatorChar,StringComparison.Ordinal) ||
+        relativePath.StartsWith(".." + Path.AltDirectorySeparatorChar,StringComparison.Ordinal))
     {
         return Results.NotFound();
     }
@@ -147,8 +134,7 @@ app.MapGet("/PrivatePages/{**filePath}", (string? filePath) =>
         return Results.NotFound();
 
     // Determine the file's content type.
-    if (!contentTypeProvider.TryGetContentType(
-        fullPath, out string? contentType))
+    if (!contentTypeProvider.TryGetContentType(fullPath, out string? contentType))
     {
         contentType = "application/octet-stream";
     }
